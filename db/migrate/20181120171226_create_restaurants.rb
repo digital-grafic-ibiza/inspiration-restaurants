@@ -3,6 +3,7 @@ class CreateRestaurants < ActiveRecord::Migration[5.2]
     create_table :restaurants do |t|
       t.string :name
       t.string :address
+      t.string :zipcode
       t.string :phone
       t.string :email
       t.string :facebook

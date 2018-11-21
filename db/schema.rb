@@ -18,6 +18,7 @@ ActiveRecord::Schema.define(version: 2018_11_20_171226) do
   create_table "restaurants", force: :cascade do |t|
     t.string "name"
     t.string "address"
+    t.string "zipcode"
     t.string "phone"
     t.string "email"
     t.string "facebook"
