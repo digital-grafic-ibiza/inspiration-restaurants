@@ -1,0 +1,24 @@
+<div class="show-card">
+  <div>
+    <h2><%= @restaurant.name %></h2>
+    <p><%= @restaurant.description %></p>
+    <p><%= @restaurant.address %></p>
+    <p><%= @restaurant.zipcode %></p>
+    <p><%= @restaurant.phone %></p>
+    <p><%= @restaurant.email %></p>
+    <p><%= @restaurant.facebook %></p>
+    <p><%= @restaurant.instagram %></p>
+    <p><%= @restaurant.twitter %></p>
+    <button class="btn btn-success"><h3 style="margin-top:12.5px;">Make Reservation</h3></button>
+    <button class="btn btn-primary">
+      <h3 style="margin-top:12.5px;"><%= link_to "Edit restaurant", edit_restaurant_path(@restaurant) %>
+      </h3>
+    </button>
+    <button class="btn btn-danger">
+      <h3 style="margin-top:12.5px;"><%= link_to "Remove restaurant", restaurant_path(@restaurant), method: :delete %>
+      </h3>
+    </button>
+  </div>
+  <div>
+  </div>
+</div>

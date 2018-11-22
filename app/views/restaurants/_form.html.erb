@@ -1,0 +1,33 @@
+<div class="container" style="margin-bottom: 200px;">
+  <div class="row">
+    <div class="col-xs-6 col-sm-offset-3">
+      <div class="form-inputs">
+        <%= simple_form_for(@restaurant) do |f| %>
+          <% if @restaurant.errors.any? %>
+            <ul>
+              <% @restaurant.errors.full_messages.each do |message| %>
+              <li>
+                <%= message %>
+              </li>
+              <% end %>
+            </ul>
+          <% end %>
+          <%= f.input :name %>
+          <%= f.input :address %>
+          <%= f.input :zipcode %>
+          <%= f.input :phone %>
+          <%= f.input :email %>
+          <%= f.input :facebook %>
+          <%= f.input :instagram %>
+          <%= f.input :twitter %>
+          <%= f.input :style %>
+          <%= f.input :description %>
+      </div>
+      <div class="form-actions">
+          <%= f.submit class: "btn btn-success" %>
+          <%= link_to 'Back', restaurants_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+        <% end %>
+  </div>
+</div>

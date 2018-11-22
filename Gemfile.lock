@@ -70,7 +70,7 @@ GEM
     erubi (1.7.1)
     execjs (2.7.0)
     ffi (1.9.25)
-    font-awesome-sass (5.0.13)
+    font-awesome-sass (5.5.0.1)
       sassc (>= 1.11)
     globalid (0.4.1)
       activesupport (>= 4.2.0)
@@ -204,10 +204,10 @@ PLATFORMS
 DEPENDENCIES
   autoprefixer-rails
   bootsnap
-  bootstrap-sass (~> 3.3)
+  bootstrap-sass (~> 3.3.7)
   devise
   dotenv-rails
-  font-awesome-sass (~> 5.0.9)
+  font-awesome-sass (~> 5.5.0.1)
   jbuilder (~> 2.0)
   listen (~> 3.0.5)
   pg (~> 0.21)
