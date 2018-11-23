@@ -1,26 +1,62 @@
-<div class="show-card">
-  <div>
-    <div class="show-card-description">
-      <h2><%= @restaurant.name %></h2>
-      <p><%= @restaurant.description %></p>
-      <p><%= @restaurant.address %></p>
-      <p><%= @restaurant.zipcode %></p>
-      <p><%= @restaurant.phone %></p>
-      <p><%= @restaurant.email %></p>
-      <p><%= @restaurant.facebook %></p>
-      <p><%= @restaurant.instagram %></p>
-      <p><%= @restaurant.twitter %></p>
+<div class="card show-card">
+  <div class="card-body">
+    <h2><%= @restaurant.name %></h2>
+    <p><%= @restaurant.description %></p>
+    <p> <strong>Address</strong>
+      <br>
+      <%= @restaurant.address %>
+      <br>
+      <%= @restaurant.zipcode %>
+      <br>
+      <%= @restaurant.phone.nil? == true ? "" : @restaurant.phone %>
+      <br>
+      <%= @restaurant.email.nil? == true ? "" : @restaurant.email%>
+    </p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p> <strong>Style:</strong> <%= @restaurant.style %></p>
+    <p> <strong>Price:</strong> <%= @restaurant.price %></p>
+    <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
+    <h2>Opening and closing hours</h2>
+    <h3>Morning</h3>
+    <% if !@restaurant.opening_hours_morning.nil? %>
+      <p>Open <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %> - <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %></p>
+    <% else %>
+      <p>Closed</p>
+    <% end %>
+    <h3>Afternoon</h3>
+    <% if !@restaurant.opening_hours_afternoon.nil? %>
+      <p><%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %></p>
+    <% else %>
+      <p>Closed</p>
+    <% end %>
+    <% if @restaurant.facebook.present? %>
+      <%= link_to(@restaurant.facebook, target: "_blank") do %>
+        <i class="fab fa-facebook-square"></i>
+      <% end %>
+    <% end %>
+    <% if @restaurant.instagram.present? %>
+      <%= link_to(@restaurant.instagram, target: "_blank") do %>
+        <i class="fab fa-instagram"></i>
+      <% end %>
+    <% end %>
+    <% if @restaurant.twitter.present? %>
+      <%= link_to(@restaurant.twitter, target: "_blank") do %>
+        <i class="fab fa-twitter-square"></i>
+      <% end %>
+    <% end %>
+    <div style="padding: 10px 0px;">
       <button class="btn btn-success"><h3 style="margin-top:12.5px;">Make Reservation</h3></button>
       <button class="btn btn-primary">
         <h3 style="margin-top:12.5px;"><%= link_to "Edit restaurant", edit_restaurant_path(@restaurant) %>
         </h3>
       </button>
       <button class="btn btn-danger">
-        <h3 style="margin-top:12.5px;"><%= link_to "Remove restaurant", restaurant_path(@restaurant), method: :delete %>
+        <h3 style="margin-top:12.5px;"><%= link_to "Remove restaurant", restaurant_path(@restaurant), method: :delete, data: { confirm: "Are you sure?" } %>
         </h3>
       </button>
     </div>
-  </div>
-  <div>
   </div>
 </div>

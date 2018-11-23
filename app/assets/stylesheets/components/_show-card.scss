@@ -1,17 +1,21 @@
+.card-body {
+
+  padding-left: 15px;
+  margin-top: 15px 0px;
+  margin: 15px 0px;
+  padding: 15px 15px;
+  color: white;
+  .fab {
+    font-size: 40px;
+    padding: 4px;
+  }
+}
+
 .show-card {
   background: grey;
-  height: 350px;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-  color: white;
-  display: flex;
-  justify-content: left;
-  padding-left: 15px;
-  margin-top: 15px;
 }
 
-.show-card-description {
-  width: 29em;
-  word-wrap: break-word;
+.photo-card {
+  height: 175px;
+  margin-top: 10px;
 }
-
-

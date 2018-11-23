@@ -1,5 +1,5 @@
-<div class="index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
-  <div class="card-description">
+<div class="card index-card" >
+  <div class="card-body">
     <h2><%= restaurant.name %></h2>
     <p><%= truncate(restaurant.description, length: 100) %></p>
     <%= link_to 'See more', restaurant_path(restaurant) %>
