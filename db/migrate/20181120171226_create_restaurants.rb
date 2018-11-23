@@ -12,7 +12,7 @@ class CreateRestaurants < ActiveRecord::Migration[5.2]
       t.boolean :featured
       t.boolean :active
       t.string :style
-      t.integer :price
+      t.string :price
       t.integer :rating
       t.integer :longitude
       t.integer :latitude

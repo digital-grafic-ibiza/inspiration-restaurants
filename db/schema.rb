@@ -27,7 +27,7 @@ ActiveRecord::Schema.define(version: 2018_11_20_171226) do
     t.boolean "featured"
     t.boolean "active"
     t.string "style"
-    t.integer "price"
+    t.string "price"
     t.integer "rating"
     t.integer "longitude"
     t.integer "latitude"
