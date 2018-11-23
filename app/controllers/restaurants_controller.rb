@@ -1,6 +1,6 @@
 class RestaurantsController < ApplicationController
+  skip_before_action :authenticate_user!, only: [ :index, :show ]
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
-  skip_before_action :authenticate_user!#, only: [ :index, :show ]
 
   def index
     @restaurants = Restaurant.all
@@ -15,6 +15,7 @@ class RestaurantsController < ApplicationController
 
   def create
     @restaurant = Restaurant.new(restaurant_params)
+    @restaurant.user = current_user
     if @restaurant.save
       redirect_to restaurant_path(@restaurant)
     else
