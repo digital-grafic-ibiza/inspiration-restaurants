@@ -62,7 +62,11 @@ class RestaurantsController < ApplicationController
       :rating,
       :longitude,
       :latitude,
-      :description
+      :description,
+      :opening_hours_morning,
+      :closing_hours_morning,
+      :opening_hours_afternoon,
+      :closing_hours_afternoon
       )
   end
 end
