@@ -21,6 +21,18 @@ p {
   font-weight: 400;
 }
 
+a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+a:hover, a:focus {
+  color: #bababa;
+  text-decoration: none;
+}
+
+
 .btn {
   margin: 2px;
 
