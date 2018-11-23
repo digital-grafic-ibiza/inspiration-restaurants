@@ -32,6 +32,10 @@ ActiveRecord::Schema.define(version: 2018_11_20_171226) do
     t.integer "longitude"
     t.integer "latitude"
     t.text "description"
+    t.datetime "opening_hours_morning"
+    t.datetime "closing_hours_morning"
+    t.datetime "opening_hours_afternoon"
+    t.datetime "closing_hours_afternoon"
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

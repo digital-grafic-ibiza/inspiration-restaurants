@@ -17,6 +17,10 @@ class CreateRestaurants < ActiveRecord::Migration[5.2]
       t.integer :longitude
       t.integer :latitude
       t.text :description
+      t.datetime :opening_hours_morning
+      t.datetime :closing_hours_morning
+      t.datetime :opening_hours_afternoon
+      t.datetime :closing_hours_afternoon
       t.references :user, foreign_key: true
 
       t.timestamps
