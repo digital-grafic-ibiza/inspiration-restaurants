@@ -15,6 +15,7 @@ class RestaurantsController < ApplicationController
   end
 
   def show
+    @related_restaurants = @restaurant.find_related_tags
   end
 
   def new
