@@ -52,3 +52,8 @@
     </div>
   </div>
 </div>
+
+
+<% (0...@restaurant.images.count).each do |image| %>
+  <%= image_tag(@restaurant.images[image]) %>
+<% end %>

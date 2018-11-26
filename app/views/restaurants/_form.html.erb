@@ -30,6 +30,7 @@
           <%= f.input :opening_hours_afternoon, as: :time, html5: true  %>
           <%= f.input :closing_hours_afternoon, as: :time, html5: true  %>
           <%= f.input :tag_list %>
+          <%= f.file_field :images, multiple: true %>
       </div>
       <div class="form-actions">
           <%= f.submit class: "btn btn-success" %>
