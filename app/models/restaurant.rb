@@ -1,5 +1,6 @@
 class Restaurant < ApplicationRecord
   belongs_to :user
+  acts_as_taggable_on :tags
 
   # Validations
   validates :name, presence: true, uniqueness: true, length: { minimum: 2 }
