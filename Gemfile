@@ -18,6 +18,8 @@ gem 'uglifier'
 gem 'webpacker'
 gem 'validates_zipcode'
 gem 'acts-as-taggable-on', '~> 6.0'
+gem 'cloudinary'
+gem 'carrierwave', '~> 1.2'
 
 group :development do
   gem 'web-console', '>= 3.3.0'
