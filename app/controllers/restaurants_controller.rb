@@ -6,6 +6,14 @@ class RestaurantsController < ApplicationController
     @restaurants = Restaurant.all
   end
 
+  def tagged
+    if params[:tag].present?
+      @restaurants = Restaurant.tagged_with(params[:tag])
+    else
+      @restaurants = Restaurant.all
+    end
+  end
+
   def show
   end
 
@@ -66,7 +74,8 @@ class RestaurantsController < ApplicationController
       :opening_hours_morning,
       :closing_hours_morning,
       :opening_hours_afternoon,
-      :closing_hours_afternoon
+      :closing_hours_afternoon,
+      :tag_list
       )
   end
 end
