@@ -1,5 +1,6 @@
 class Restaurant < ApplicationRecord
   belongs_to :user
+  mount_uploaders :photos, PhotoUploader
   acts_as_taggable_on :tags
 
   # Validations
