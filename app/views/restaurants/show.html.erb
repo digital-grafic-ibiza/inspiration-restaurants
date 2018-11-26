@@ -31,6 +31,24 @@
           <h1>Map</h1>
         </div>
       </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="card show-card">
+            <div class="card-body">
+              <h2>Related Restaurants</h2>
+              <% @related_restaurants.each do |r| %>
+                <ul class="dashed">
+                  <li>
+                    <%= link_to restaurant_path(r) do %>
+                      <%= r.name %>
+                    <% end %>
+                  </li>
+                </ul>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

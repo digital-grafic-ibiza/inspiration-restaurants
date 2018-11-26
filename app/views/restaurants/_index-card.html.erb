@@ -3,6 +3,9 @@
     <h2><%= restaurant.name %></h2>
     <p><%= truncate(restaurant.description, length: 100) %></p>
     <%= link_to 'See more', restaurant_path(restaurant) %>
+    <p><% restaurant.tag_list.each do |tag| %>
+      <%= link_to tag, tagged_path(tag: tag) %>
+    <% end %></p>
   </div>
 <!--   <img class="card-user" src="https://kitt.lewagon.com/placeholder/users/tgenaitay">
   <a class="card-link" href="#" ></a> -->
