@@ -76,7 +76,8 @@ class RestaurantsController < ApplicationController
       :closing_hours_morning,
       :opening_hours_afternoon,
       :closing_hours_afternoon,
-      :tag_list
+      :tag_list,
+      images: []
       )
   end
 end

@@ -18,6 +18,8 @@ gem 'uglifier'
 gem 'webpacker'
 gem 'validates_zipcode'
 gem 'acts-as-taggable-on', '~> 6.0'
+gem 'aws-sdk-s3'
+gem 'mini_magick'
 
 group :development do
   gem 'web-console', '>= 3.3.0'
