@@ -54,6 +54,12 @@
 </div>
 
 
-<% (0...@restaurant.images.count).each do |image| %>
-  <%= image_tag(@restaurant.images[image]) %>
+<% if @restaurant.images.attached? %>
+<p>
+  <strong>Images:</strong>
+  <br>
+  <% @restaurant.images.each do |image| %>
+    <%= image_tag(image.variant(resize: "400x400")) %>
+  <% end %>
+</p>
 <% end %>
