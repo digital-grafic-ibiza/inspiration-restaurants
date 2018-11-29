@@ -19,10 +19,18 @@ restaurants.each do |restaurant|
     user_id: user.id,
     name: restaurant["empresa"],
     address: restaurant["direccion_principal"],
+    zipcode: "07800"
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: restaurant["facebook"],
-    instagram: restaurant["instagram"]
+    instagram: restaurant["instagram"],
+    twitter: "https://twitter.com",
+    price: "€",
+    rating: 4,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec ante eget massa placerat mollis. Sed a ipsum dapibus, interdum nulla id, ullamcorper augue. Donec at pulvinar lacus. Suspendisse potenti. Donec feugiat enim at accumsan eleifend. Donec consequat, quam a auctor consectetur, tellus nunc semper dui, at tempus urna justo non ex. Ut leo nisi, molestie vitae sem nec, placerat fringilla elit. Vivamus molestie enim est, id condimentum magna scelerisque in. Ut ac porta sem. Proin sed ligula eros. Sed eu ex leo. Suspendisse a dignissim arcu, non pulvinar arcu.",
+    website: "https://twitter.com",
+    city: "Ibiza",
+    island: "Ibiza"
   )
 
 end
