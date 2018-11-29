@@ -3,23 +3,43 @@
 <div class="container">
   <div class="row">
     <div class="col-sm-4">
-      <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.first) %>');">
-      </div>
+      <% if @restaurant.images.first.present? %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.first) %>');">
+        </div>
+      <% else %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        </div>
+      <% end %>
     </div>
     <div class="col-sm-4">
-      <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.second) %>');">
-      </div>
+      <% if @restaurant.images.second.present? %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.second) %>');">
+        </div>
+      <% else %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        </div>
+      <% end %>
     </div>
     <div class="col-sm-4">
-      <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.third) %>');">
-      </div>
+      <% if @restaurant.images.third.present? %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.third) %>');">
+        </div>
+      <% else %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        </div>
+      <% end %>
     </div>
 
   </div>
   <div class="row">
     <div class="col-sm-12">
-      <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.last) %>');height: 250px;">
-      </div>
+      <% if @restaurant.images.last.present? %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.last) %>');height: 250px;">
+        </div>
+      <% else %>
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        </div>
+      <% end %>
     </div>
   </div>
   <div class="row">

@@ -22,13 +22,13 @@
     <h2>Opening and closing hours</h2>
     <h3>Morning</h3>
     <% if !@restaurant.opening_hours_morning.nil? %>
-      <p>Open <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %> - <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %></p>
+      <p>Open <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_morning.strftime(" %l %M %p") %></p>
     <% else %>
       <p>Closed</p>
     <% end %>
     <h3>Afternoon</h3>
     <% if !@restaurant.opening_hours_afternoon.nil? %>
-      <p><%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %></p>
+      <p><%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_afternoon.strftime(" %l %M %p")%></p>
     <% else %>
       <p>Closed</p>
     <% end %>
