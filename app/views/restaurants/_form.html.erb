@@ -15,11 +15,14 @@
           <%= f.input :name %>
           <%= f.input :address %>
           <%= f.input :zipcode %>
+          <%= f.input :city %>
+          <%= f.input :island, collection: ["Ibiza", "Formentera"], selected: "Ibiza"  %>
           <%= f.input :phone %>
           <%= f.input :email %>
           <%= f.input :facebook %>
           <%= f.input :instagram %>
           <%= f.input :twitter %>
+          <%= f.input :website %>
           <%= f.input :description %>
           <%= f.input :style, collection: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'], selected: 'Steakhouse' %>
           <%= f.input :price, collection: ['€', '€€', '€€€'], selected: '€' %>
