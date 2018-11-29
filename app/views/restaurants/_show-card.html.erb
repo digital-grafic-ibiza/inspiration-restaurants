@@ -27,10 +27,12 @@
     <h2>Opening and closing hours</h2>
     <% range_morning = (@restaurant.opening_hours_morning...@restaurant.closing_hours_morning) %>
     <% range_afternoon = (@restaurant.opening_hours_afternoon...@restaurant.closing_hours_afternoon) %>
-    <% if range_morning.include?(Time.now) || range_afternoon.include?(range_afternoon) %>
-      <h2><u><strong>Open</strong></u></h2>
-    <% else %>
-      <h2><u><strong>Closed</strong></u></h2>
+    <% unless @restaurant.opening_hours_morning.nil? || @restaurant.opening_hours_afternoon.nil? %>
+      <% if range_morning.include?(Time.now) || range_afternoon.include?(range_afternoon) %>
+        <h2><u><strong>Open</strong></u></h2>
+      <% else %>
+        <h2><u><strong>Closed</strong></u></h2>
+      <% end %>
     <% end %>
     <h3>Morning</h3>
     <% if !@restaurant.opening_hours_morning.nil? %>
