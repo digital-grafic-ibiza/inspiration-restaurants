@@ -1,0 +1,11 @@
+<h1 class="text-center">Featured</h1>
+
+<div class="container">
+  <div class="row">
+    <% @restaurants.each do |r| %>
+      <div class="col-sm-8 col-sm-offset-2">
+        <%= render 'featured-card', restaurant: r %>
+      </div>
+    <% end %>
+  </div>
+</div>

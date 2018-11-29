@@ -1,0 +1,9 @@
+<div class="card" style="background: grey">
+  <%= image_tag(restaurant.images.first, class: "card-img-top", alt: "Card image cap", style: "    width: 100%;") %>
+
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    <%= link_to "See More", restaurant_path(restaurant), class: "btn btn-success" %>
+  </div>
+</div>

@@ -6,6 +6,10 @@ class RestaurantsController < ApplicationController
     @restaurants = Restaurant.all
   end
 
+  def featured
+    @restaurants = Restaurant.where(featured: true)
+  end
+
   def tagged
     if params[:tag].present?
       @restaurants = Restaurant.tagged_with(params[:tag])
