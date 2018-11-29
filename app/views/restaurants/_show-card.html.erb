@@ -20,6 +20,13 @@
     <p> <strong>Price:</strong> <%= @restaurant.price %></p>
     <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
     <h2>Opening and closing hours</h2>
+    <% range_morning = (@restaurant.opening_hours_morning...@restaurant.closing_hours_morning) %>
+    <% range_afternoon = (@restaurant.opening_hours_afternoon...@restaurant.closing_hours_afternoon) %>
+    <% if range_morning.include?(Time.now) || range_afternoon.include?(range_afternoon) %>
+      <h2><u><strong>Open</strong></u></h2>
+    <% else %>
+      <h2><u><strong>Closed</strong></u></h2>
+    <% end %>
     <h3>Morning</h3>
     <% if !@restaurant.opening_hours_morning.nil? %>
       <p>Open <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_morning.strftime(" %l %M %p") %></p>
@@ -28,7 +35,7 @@
     <% end %>
     <h3>Afternoon</h3>
     <% if !@restaurant.opening_hours_afternoon.nil? %>
-      <p><%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_afternoon.strftime(" %l %M %p")%></p>
+      <p>Open <%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_afternoon.strftime(" %l %M %p")%></p>
     <% else %>
       <p>Closed</p>
     <% end %>
