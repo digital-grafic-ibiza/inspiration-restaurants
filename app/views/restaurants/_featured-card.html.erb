@@ -1,9 +1,0 @@
-<div class="card" style="background: grey">
-  <%= image_tag(restaurant.images.first, class: "card-img-top", alt: "Card image cap", style: "    width: 100%; height: 450px;") %>
-
-  <div class="card-body">
-    <h5 class="card-title"><%= restaurant.name %></h5>
-    <p class="card-text"><%= truncate(restaurant.description, length: 100) %></p>
-    <%= link_to "See More", restaurant_path(restaurant), class: "btn btn-success" %>
-  </div>
-</div>

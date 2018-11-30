@@ -6,8 +6,15 @@ restaurants_serialized = open(url).read
 restaurants = JSON.parse(restaurants_serialized)
 
 puts 'Cleaning database...'
+puts 'Purging images'
+Restaurant.all.each do |r|
+  r.images.purge
+end
+puts 'Destroying restaurants'
 Restaurant.destroy_all
+puts 'Destroying users'
 User.destroy_all
+puts 'Creating admin user'
 user = User.first_or_initialize(email: "admin@admin.com", password: "admin1")
 user.save
 
@@ -15,7 +22,7 @@ user.save
 puts 'Creating restaurants...'
 
 restaurants.each do |restaurant|
-  restaurant = Restaurant.create(
+  restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
     address: restaurant["direccion_principal"],
@@ -33,13 +40,6 @@ restaurants.each do |restaurant|
     city: "Ibiza",
     island: restaurant["isla"]
   )
-  4.times do |i|
-    restaurant.images.attach(
-      io: File.open('../../practice/images/lily-banse-365344-unsplash.jpg'),
-      filename: 'lily-banse-365344-unsplash.jpg',
-      content_type: 'application/jpg'
-    )
-  end
 end
 
 
