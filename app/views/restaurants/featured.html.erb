@@ -2,43 +2,53 @@
 
 <div class="container containerFeatured">
   <div class="card body">
-    <div class="card-body" style="color: black;">
-      <h2>Restaurant Name</h2>
-      <p>Restaurant description</p>
-      <%= link_to 'See more' %>
-      <p>Restaurant tags</p>
+    <div class="card-body">
+      <h2><%= @restaurants.first.name %></h2>
+      <p><%= truncate(@restaurants.first.description, length: 50) %></p>
+      <%= link_to 'See more', restaurant_path(@restaurants.first) %>
+      <p>
+        <% @restaurants.first.tag_list.each do |tag| %>
+          <%= link_to tag, tagged_path(tag: tag) %>
+        <% end %>
+      </p>
     </div>
   </div>
-  <div class="card photo">
-    <div class="card-body" style="color: black;">
-      <h2>Restaurant Name</h2>
-      <p>Restaurant description</p>
-      <%= link_to 'See more' %>
-      <p>Restaurant tags</p>
+  <div class="card photo" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurants.first.images.first) %>');">
+  </div>
+  <div class="card small-a photo-background" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+    <div class="card-body">
+      <h2><%= @restaurants.second.name %></h2>
+      <p><%= truncate(@restaurants.second.description, length: 40) %></p>
+      <%= link_to 'See more', restaurant_path(@restaurants.second) %>
+      <p>
+        <% @restaurants.second.tag_list.each do |tag| %>
+          <%= link_to tag, tagged_path(tag: tag) %>
+        <% end %>
+      </p>
     </div>
   </div>
-  <div class="card small-a">
-    <div class="card-body" style="color: black;">
-      <h2>Restaurant Name</h2>
-      <p>Restaurant description</p>
-      <%= link_to 'See more' %>
-      <p>Restaurant tags</p>
+  <div class="card small-b photo-background" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+    <div class="card-body">
+      <h2><%= @restaurants.third.name %></h2>
+      <p><%= truncate(@restaurants.third.description, length: 40)%></p>
+      <%= link_to 'See more', restaurant_path(@restaurants.third) %>
+      <p>
+        <% @restaurants.third.tag_list.each do |tag| %>
+          <%= link_to tag, tagged_path(tag: tag) %>
+        <% end %>
+      </p>
     </div>
   </div>
-  <div class="card small-b">
-    <div class="card-body" style="color: black;">
-      <h2>Restaurant Name</h2>
-      <p>Restaurant description</p>
-      <%= link_to 'See more' %>
-      <p>Restaurant tags</p>
-    </div>
-  </div>
-  <div class="card small-c">
-    <div class="card-body" style="color: black;">
-      <h2>Restaurant Name</h2>
-      <p>Restaurant description</p>
-      <%= link_to 'See more' %>
-      <p>Restaurant tags</p>
+  <div class="card small-c photo-background" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+    <div class="card-body">
+      <h2><%= @restaurants.fourth.name %></h2>
+      <p><%= truncate(@restaurants.fourth.description, length: 40) %></p>
+      <%= link_to 'See more', restaurant_path(@restaurants.fourth) %>
+      <p>
+        <% @restaurants.fourth.tag_list.each do |tag| %>
+          <%= link_to tag, tagged_path(tag: tag) %>
+        <% end %>
+      </p>
     </div>
   </div>
 </div>
