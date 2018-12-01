@@ -1,6 +1,18 @@
 <% content_for(:title) do %>
   <%= 'Featured Restaurants' %>
 <% end %>
+
+<h1 class="text-center">Where do you want to go?</h1>
+
+<div class="text-center">
+  <form action="" class="form-inline">
+    <%= link_to 'Ibiza', root_path, class: 'btn btn-lg btn-success', style: 'width: 240px;'%>
+    <%= link_to 'Formentera', root_path, class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+  </form>
+
+</div>
+
+
 <h1 class="text-center">Featured</h1>
 
 <div class="container containerFeatured">
