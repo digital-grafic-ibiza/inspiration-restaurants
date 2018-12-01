@@ -1,11 +1,1 @@
-<h1 class="text-center">Restaurants</h1>
-
-<div class="container">
-  <div class="row">
-    <% @restaurants.each do |r| %>
-    <div class="col-sm-4 offset-sm-4">
-      <%= render 'index-card', restaurant: r %>
-    </div>
-    <% end %>
-  </div>
-</div>
+<%= render 'shared/index' %>
