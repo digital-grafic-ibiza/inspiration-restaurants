@@ -6,8 +6,15 @@ restaurants_serialized = open(url).read
 restaurants = JSON.parse(restaurants_serialized)
 
 puts 'Cleaning database...'
+puts 'Purging images'
+Restaurant.all.each do |r|
+  r.images.purge
+end
+puts 'Destroying restaurants'
 Restaurant.destroy_all
+puts 'Destroying users'
 User.destroy_all
+puts 'Creating admin user'
 user = User.first_or_initialize(email: "admin@admin.com", password: "admin1")
 user.save
 
@@ -15,24 +22,24 @@ user.save
 puts 'Creating restaurants...'
 
 restaurants.each do |restaurant|
-  Restaurant.create!(
+  restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
     address: restaurant["direccion_principal"],
-    zipcode: "07800"
+    zipcode: "07800",
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
-    facebook: restaurant["facebook"],
-    instagram: restaurant["instagram"],
-    twitter: "https://twitter.com",
+    facebook: "https://www.facebook.com/#{restaurant['facebook']}",
+    instagram: "https://www.instagram.com/#{restaurant['instagram']}",
+    twitter: "https://www.twitter.com/#{restaurant['twitter']}",
+    active: restaurant["activo"],
     price: "€",
     rating: 4,
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec ante eget massa placerat mollis. Sed a ipsum dapibus, interdum nulla id, ullamcorper augue. Donec at pulvinar lacus. Suspendisse potenti. Donec feugiat enim at accumsan eleifend. Donec consequat, quam a auctor consectetur, tellus nunc semper dui, at tempus urna justo non ex. Ut leo nisi, molestie vitae sem nec, placerat fringilla elit. Vivamus molestie enim est, id condimentum magna scelerisque in. Ut ac porta sem. Proin sed ligula eros. Sed eu ex leo. Suspendisse a dignissim arcu, non pulvinar arcu.",
-    website: "https://twitter.com",
+    website: restaurant["web"],
     city: "Ibiza",
-    island: "Ibiza"
+    island: restaurant["isla"]
   )
-
 end
 
 

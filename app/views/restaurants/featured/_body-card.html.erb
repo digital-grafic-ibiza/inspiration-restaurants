@@ -1,0 +1,10 @@
+<div class="card-body">
+  <h2><%= @restaurants.first.name %></h2>
+  <p><%= truncate(@restaurants.first.description, length: 50) %></p>
+  <%= link_to 'See more', restaurant_path(@restaurants.first) %>
+  <p>
+    <% @restaurants.first.tag_list.each do |tag| %>
+      <%= link_to tag, tagged_path(tag: tag) %>
+    <% end %>
+  </p>
+</div>

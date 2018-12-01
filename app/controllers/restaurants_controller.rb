@@ -1,9 +1,13 @@
 class RestaurantsController < ApplicationController
-  skip_before_action :authenticate_user!, only: [ :index, :show ]
+  skip_before_action :authenticate_user!, only: [ :index, :show, :featured ]
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @restaurants = Restaurant.all
+    @restaurants = Restaurant.all.order(:name)
+  end
+
+  def featured
+    @restaurants = Restaurant.where(featured: true)
   end
 
   def tagged
