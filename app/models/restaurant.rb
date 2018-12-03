@@ -20,4 +20,5 @@ class Restaurant < ApplicationRecord
       message: "only allows url links" } , allow_blank: true
   validates :twitter, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
     message: "only allows url links" }, allow_blank: true
+  validates :images, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg']
 end
