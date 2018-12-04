@@ -9,15 +9,6 @@
 </div>
 
 <div class="container index-container">
-  <h2>Recommendations</h2>
-  <div class="row">
-    <% @recommendations.each do |r| %>
-    <div class="col-sm-4">
-      <%= render 'index-card', restaurant: r %>
-    </div>
-    <% end %>
-  </div>
-  <h2>Index</h2>
   <div class="row">
     <% @restaurants.each do |r| %>
     <div class="col-sm-4">
