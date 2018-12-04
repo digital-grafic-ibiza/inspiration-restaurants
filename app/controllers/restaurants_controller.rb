@@ -17,6 +17,7 @@ class RestaurantsController < ApplicationController
     else
       @restaurants = Restaurant.where(island: 'Ibiza')
     end
+    @recommendations = Restaurant.where(featured: true)
   end
 
   def formentera
@@ -25,6 +26,7 @@ class RestaurantsController < ApplicationController
     else
       @restaurants = Restaurant.where(island: 'Formentera')
     end
+    @recommendations = Restaurant.where(featured: true)
   end
 
   def featured
