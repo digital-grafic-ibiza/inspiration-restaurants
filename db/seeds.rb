@@ -48,7 +48,8 @@ restaurants.each do |restaurant|
     city: restaurant["poblacion_principal"],
     island: restaurant["isla"].capitalize,
     mobile: restaurant["movil_principal"],
-    category: "restaurant"
+    category: "restaurant",
+    featured: true
   )
 
   # 4.times do
@@ -131,6 +132,7 @@ cafes.each do |restaurant|
   #   )
   # end
 end
+
 
 
 puts 'Finished!'
