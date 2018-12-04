@@ -7,11 +7,11 @@ class RestaurantsController < ApplicationController
   end
 
   def ibiza
-    @restaurants = Restaurant.where(island: 'ibiza')
+    @restaurants = Restaurant.where(island: 'Ibiza')
   end
 
   def formentera
-    @restaurants = Restaurant.where(island: 'formentera')
+    @restaurants = Restaurant.where(island: 'Formentera')
   end
 
   def featured
