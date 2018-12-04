@@ -3,17 +3,18 @@ class Restaurant < ApplicationRecord
   has_many_attached :images
   acts_as_taggable_on :tags
 
-  # # Validations
-  # validates :name, presence: true, uniqueness: true, length: { minimum: 2 }
-  # validates :address, uniqueness: true
+  # Validations
+  validates :name, presence: true, length: { minimum: 2 }
+  validates :address, presence: true
   # validates :zipcode, zipcode: { country_code: :es }, presence: true
   # validates :city, presence: true
-  # validates :island, inclusion: { in: ["Ibiza", "Formentera"] }
-  # # validates :price, inclusion: { in: [1, 2, 3] }
+  # Will need geocoding for zipcode and city.
+  validates :island, inclusion: { in: ["Ibiza", "Formentera"] }
+  # validates :price, inclusion: { in: [1, 2, 3] }
   # validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" } , allow_blank: true
-  # validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
-  # validates :description, presence: true, allow_blank: false, length: { minimum: 100 }
+  validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
+  validates :description, presence: true, allow_blank: false, length: { minimum: 100 }
   # validates :facebook, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" } , allow_blank: true
   # validates :instagram, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
