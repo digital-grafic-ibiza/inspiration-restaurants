@@ -1,4 +1,4 @@
-<h1 class="text-center">Restaurants</h1>
+<h1 class="text-center page-title">Ibiza Restaurants</h1>
 
 <div class="text-center">
   <form action="" class="form-inline">
@@ -8,10 +8,10 @@
   </form>
 </div>
 
-<div class="container">
+<div class="container index-container">
   <div class="row">
     <% @restaurants.each do |r| %>
-    <div class="col-sm-4 offset-sm-4">
+    <div class="col-sm-4">
       <%= render 'index-card', restaurant: r %>
     </div>
     <% end %>
