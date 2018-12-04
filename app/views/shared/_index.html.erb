@@ -1,9 +1,17 @@
 <h1 class="text-center">Restaurants</h1>
 
+<div class="text-center">
+  <form action="" class="form-inline">
+    <%= link_to "Restaurant", restaurants_path(query: "restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    <%= link_to "Beach Restaurant", restaurants_path(query: "beach restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    <%= link_to "Cafe", restaurants_path(query: "cafe"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+  </form>
+</div>
+
 <div class="container">
   <div class="row">
     <% @restaurants.each do |r| %>
-    <div class="col-sm-4 offset-sm-4">
+    <div class="col-sm-4">
       <%= render 'index-card', restaurant: r %>
     </div>
     <% end %>
