@@ -51,15 +51,15 @@ restaurants.each do |restaurant|
     category: "restaurant"
   )
 
-  4.times do
-    image = Dir.children("../../practice/images").sample
-    d = Dir.new("../../practice/images/")
-    path = d.path + image
-    restaurants_without_images.images.attach(
-      io: File.open(path),
-      filename: image
-    )
-  end
+  # 4.times do
+  #   image = Dir.children("../../practice/images").sample
+  #   d = Dir.new("../../practice/images/")
+  #   path = d.path + image
+  #   restaurants_without_images.images.attach(
+  #     io: File.open(path),
+  #     filename: image
+  #   )
+  # end
 end
 
 puts 'Creating beach restaurants...'
@@ -86,15 +86,15 @@ beach_restaurants.each do |restaurant|
     category: "beach restaurant"
   )
 
-  4.times do
-    image = Dir.children("../../practice/images").sample
-    d = Dir.new("../../practice/images/")
-    path = d.path + image
-    restaurants_without_images.images.attach(
-      io: File.open(path),
-      filename: image
-    )
-  end
+  # 4.times do
+  #   image = Dir.children("../../practice/images").sample
+  #   d = Dir.new("../../practice/images/")
+  #   path = d.path + image
+  #   restaurants_without_images.images.attach(
+  #     io: File.open(path),
+  #     filename: image
+  #   )
+  # end
 end
 
 puts 'Creating beach cafes...'
@@ -121,15 +121,15 @@ cafes.each do |restaurant|
     category: "cafe"
   )
 
-  4.times do
-    image = Dir.children("../../practice/images").sample
-    d = Dir.new("../../practice/images/")
-    path = d.path + image
-    restaurants_without_images.images.attach(
-      io: File.open(path),
-      filename: image
-    )
-  end
+  # 4.times do
+  #   image = Dir.children("../../practice/images").sample
+  #   d = Dir.new("../../practice/images/")
+  #   path = d.path + image
+  #   restaurants_without_images.images.attach(
+  #     io: File.open(path),
+  #     filename: image
+  #   )
+  # end
 end
 
 
