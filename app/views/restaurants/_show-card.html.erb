@@ -6,7 +6,9 @@
       <br>
       <%= @restaurant.address %>
       <br>
-      <%= @restaurant.zipcode %>
+      <%= @restaurant.city %>
+      <br>
+      <%= @restaurant.island %>
       <br>
       <%= @restaurant.phone.nil? == true ? "" : @restaurant.phone %>
       <br>
@@ -24,6 +26,7 @@
     <p> <strong>Style:</strong> <%= @restaurant.style %></p>
     <p> <strong>Price:</strong> <%= @restaurant.price %></p>
     <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
+    <p> <strong>Category:</strong> <%= @restaurant.category %></p>
     <h2>Opening and closing hours</h2>
     <% range_morning = (@restaurant.opening_hours_morning...@restaurant.closing_hours_morning) %>
     <% range_afternoon = (@restaurant.opening_hours_afternoon...@restaurant.closing_hours_afternoon) %>
