@@ -3,15 +3,28 @@ class RestaurantsController < ApplicationController
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @restaurants = Restaurant.all.order(:name)
+
+    if params[:query].present?
+      @restaurants = Restaurant.where(category: params[:query])
+    else
+      @restaurants = Restaurant.all.order(:name)
+    end
   end
 
   def ibiza
-    @restaurants = Restaurant.where(island: 'Ibiza')
+    if params[:query].present?
+      @restaurants = Restaurant.where(island: 'Ibiza').where(category: params[:query])
+    else
+      @restaurants = Restaurant.where(island: 'Ibiza')
+    end
   end
 
   def formentera
-    @restaurants = Restaurant.where(island: 'Formentera')
+    if params[:query].present?
+      @restaurants = Restaurant.where(island: 'Formentera').where(category: params[:query])
+    else
+      @restaurants = Restaurant.where(island: 'Formentera')
+    end
   end
 
   def featured
