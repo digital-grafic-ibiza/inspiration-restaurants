@@ -50,11 +50,19 @@
       <%= render 'show-card' %>
     </div>
     <div class="col-sm-6">
-      <div class="map">
-        <div>
-          <h1>Map</h1>
+      <% if @restaurant.longitude.present? %>
+        <div
+          id="map" class="map"
+          data-markers="<%= @markers.to_json %>"
+          data-mapbox-api-key="<%= ENV['MAPBOX_API_KEY'] %>"
+        ></div>
+      <% else %>
+        <div >
+          <div class="map" style="display: flex;justify-content: space-around;align-items: center;">
+            <h1>No Map</h1>
+          </div>
         </div>
-      </div>
+      <% end %>
       <div class="row">
         <div class="col-sm-12">
           <div class="card show-card">
@@ -76,3 +84,7 @@
     </div>
   </div>
 </div>
+
+<%= content_for(:after_js) do %>
+  <%= javascript_pack_tag "map" %>
+<% end %>

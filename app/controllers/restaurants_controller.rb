@@ -43,6 +43,7 @@ class RestaurantsController < ApplicationController
 
   def show
     @related_restaurants = @restaurant.find_related_tags
+    @markers = [{ lng: @restaurant.longitude, lat: @restaurant.latitude }]
   end
 
   def new

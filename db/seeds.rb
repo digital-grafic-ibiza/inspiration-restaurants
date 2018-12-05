@@ -33,7 +33,7 @@ restaurants.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
-    address: restaurant["direccion_principal"],
+    address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
     # zipcode: "07800", # => need to us geocoding for this
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
@@ -69,7 +69,7 @@ beach_restaurants.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
-    address: restaurant["direccion_principal"],
+    address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
     # zipcode: "07800", # => need to us geocoding for this
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
@@ -104,7 +104,7 @@ cafes.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
-    address: restaurant["direccion_principal"],
+    address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
     # zipcode: "07800", # => need to us geocoding for this
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
