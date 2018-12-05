@@ -205,8 +205,6 @@ GEM
       thread_safe (~> 0.1)
     uglifier (4.1.20)
       execjs (>= 0.3.0, < 3)
-    validates_zipcode (0.1.1)
-      activemodel (>= 3.2.0)
     warden (1.2.8)
       rack (>= 2.0.6)
     web-console (3.7.0)
@@ -250,7 +248,6 @@ DEPENDENCIES
   spring
   spring-watcher-listen (~> 2.0.0)
   uglifier
-  validates_zipcode
   web-console (>= 3.3.0)
   webpacker
 
