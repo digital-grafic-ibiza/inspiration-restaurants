@@ -98,7 +98,7 @@ beach_restaurants.each do |restaurant|
   # end
 end
 
-puts 'Creating beach cafes...'
+puts 'Creating cafes...'
 
 cafes.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
