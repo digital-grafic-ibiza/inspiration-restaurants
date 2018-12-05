@@ -8,9 +8,6 @@ class Restaurant < ApplicationRecord
   # Validations
   validates :name, presence: true, length: { minimum: 2 }
   validates :address, presence: true
-  # validates :zipcode, zipcode: { country_code: :es }, presence: true
-  # validates :city, presence: true
-  # Will need geocoding for zipcode and city.
   validates :island, inclusion: { in: ["Ibiza", "Formentera"] }
   # validates :price, inclusion: { in: [1, 2, 3] }
   # validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,

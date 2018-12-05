@@ -34,7 +34,6 @@ restaurants.each do |restaurant|
     user_id: user.id,
     name: restaurant["empresa"],
     address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
-    # zipcode: "07800", # => need to us geocoding for this
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: "https://www.facebook.com/#{restaurant['facebook'].gsub(/\s+/, "")}",
@@ -70,7 +69,6 @@ beach_restaurants.each do |restaurant|
     user_id: user.id,
     name: restaurant["empresa"],
     address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
-    # zipcode: "07800", # => need to us geocoding for this
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: "https://www.facebook.com/#{restaurant['facebook'].gsub(/\s+/, "")}",
@@ -105,7 +103,6 @@ cafes.each do |restaurant|
     user_id: user.id,
     name: restaurant["empresa"],
     address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
-    # zipcode: "07800", # => need to us geocoding for this
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: "https://www.facebook.com/#{restaurant['facebook'].gsub(/\s+/, "")}",
