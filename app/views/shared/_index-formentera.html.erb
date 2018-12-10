@@ -8,7 +8,7 @@
   </form>
 </div>
 
-<div class="container index-container">
+<div class="container index-container content">
   <div class="row">
     <% @restaurants.each do |r| %>
     <div class="col-sm-4 offset-sm-4">
@@ -16,4 +16,5 @@
     </div>
     <% end %>
   </div>
+  <%= render 'shared/map' %>
 </div>

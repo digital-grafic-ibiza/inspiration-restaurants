@@ -8,6 +8,14 @@ class RestaurantsController < ApplicationController
     else
       @restaurants = Restaurant.all.order(:name)
     end
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil)
+
+       @markers = @restaurants.map do |restaurant|
+         {
+           lng: restaurant.longitude,
+           lat: restaurant.latitude
+         }
+       end
   end
 
   def ibiza
@@ -17,6 +25,14 @@ class RestaurantsController < ApplicationController
       @restaurants = Restaurant.where(island: 'Ibiza')
     end
     @recommendations = Restaurant.where(featured: true)
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil)
+
+       @markers = @restaurants.map do |restaurant|
+         {
+           lng: restaurant.longitude,
+           lat: restaurant.latitude
+         }
+       end
   end
 
   def formentera
@@ -26,6 +42,14 @@ class RestaurantsController < ApplicationController
       @restaurants = Restaurant.where(island: 'Formentera')
     end
     @recommendations = Restaurant.where(featured: true)
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil)
+
+       @markers = @restaurants.map do |restaurant|
+         {
+           lng: restaurant.longitude,
+           lat: restaurant.latitude
+         }
+       end
   end
 
   def featured
