@@ -19,37 +19,35 @@ class RestaurantsController < ApplicationController
   end
 
   def ibiza
-    if params[:query].present?
-      @restaurants = Restaurant.where(island: 'Ibiza').where(category: params[:query])
-    else
-      @restaurants = Restaurant.where(island: 'Ibiza')
-    end
-    @recommendations = Restaurant.where(featured: true)
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil)
+    @restaurants = Restaurant.where(featured: true)
+  end
 
-       @markers = @restaurants.map do |restaurant|
-         {
-           lng: restaurant.longitude,
-           lat: restaurant.latitude
-         }
-       end
+  def restaurant_ibiza
+    results_ibiza(@restaurants)
+  end
+
+  def beach_restaurant_ibiza
+    results_ibiza(@restaurants)
+  end
+
+  def cafe_ibiza
+    results_ibiza(@restaurants)
   end
 
   def formentera
-    if params[:query].present?
-      @restaurants = Restaurant.where(island: 'Formentera').where(category: params[:query])
-    else
-      @restaurants = Restaurant.where(island: 'Formentera')
-    end
-    @recommendations = Restaurant.where(featured: true)
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil)
+    @restaurants = Restaurant.where(featured: true)
+  end
 
-       @markers = @restaurants.map do |restaurant|
-         {
-           lng: restaurant.longitude,
-           lat: restaurant.latitude
-         }
-       end
+  def restaurant_formentera
+    results_formentera(@restaurants)
+  end
+
+  def beach_restaurant_formentera
+    results_formentera(@restaurants)
+  end
+
+  def cafe_formentera
+    results_formentera(@restaurants)
   end
 
   def featured
@@ -103,6 +101,34 @@ class RestaurantsController < ApplicationController
 
   def set_restaurant
     @restaurant = Restaurant.find(params[:id])
+  end
+
+  def results_ibiza(restaurants)
+    if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query]).present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query])
+        @markers = @restaurants.map do |restaurant|
+         {
+           lng: restaurant.longitude,
+           lat: restaurant.latitude
+         }
+        end
+    else
+      render :no_results
+    end
+  end
+
+  def results_formentera(restaurants)
+    if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query]).present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query])
+        @markers = @restaurants.map do |restaurant|
+         {
+           lng: restaurant.longitude,
+           lat: restaurant.latitude
+         }
+        end
+    else
+      render :no_results
+    end
   end
 
   def restaurant_params

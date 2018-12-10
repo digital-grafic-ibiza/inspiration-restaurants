@@ -2,19 +2,10 @@
 
 <div class="text-center">
   <form action="" class="form-inline">
-    <%= link_to "Restaurant", ibiza_restaurants_path(query: "restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
-    <%= link_to "Beach Restaurant", ibiza_restaurants_path(query: "beach restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
-    <%= link_to "Cafe", ibiza_restaurants_path(query: "cafe"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    <%= link_to "Restaurant", restaurant_ibiza_restaurants_path(query: "restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    <%= link_to "Beach Restaurant", beach_restaurant_ibiza_restaurants_path(query: "beach restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    <%= link_to "Cafe", cafe_ibiza_restaurants_path(query: "cafe"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
   </form>
 </div>
 
-<div class="container index-container content">
-  <div class="row">
-    <% @restaurants.each do |r| %>
-    <div class="col-sm-4">
-      <%= render 'index-card', restaurant: r %>
-    </div>
-    <% end %>
-  </div>
-  <%= render 'shared/map' %>
-</div>
+<%= render 'featured_restaurants' %>
