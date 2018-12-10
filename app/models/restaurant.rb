@@ -13,7 +13,7 @@ class Restaurant < ApplicationRecord
   # validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" } , allow_blank: true
   validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
-  validates :description, presence: true, allow_blank: false, length: { minimum: 50 }
+  # validates :description, presence: true, allow_blank: false, length: { minimum: 50 }
   # validates :facebook, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" } , allow_blank: true
   # validates :instagram, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
