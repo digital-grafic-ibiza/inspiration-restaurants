@@ -62,7 +62,11 @@ class RestaurantsController < ApplicationController
 
   def show
     @related_restaurants = @restaurant.find_related_tags
-    @markers = [{ lng: @restaurant.longitude, lat: @restaurant.latitude }]
+    @markers = [{
+      lng: @restaurant.longitude,
+      lat: @restaurant.latitude,
+      infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: @restaurant }) }
+    }]
   end
 
   def new
