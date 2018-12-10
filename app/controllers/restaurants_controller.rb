@@ -3,9 +3,9 @@ class RestaurantsController < ApplicationController
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
   def index
-
     if params[:query].present?
-      @restaurants = Restaurant.where(category: params[:query])
+      sql_query = "name @@ :query OR city @@ :query OR island @@ :query"
+      @restaurants = Restaurant.where(sql_query, query: "%#{params[:query]}%")
     else
       @restaurants = Restaurant.all.order(:name)
     end
