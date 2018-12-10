@@ -4,18 +4,16 @@ class RestaurantsController < ApplicationController
 
   def index
     if params[:query].present?
-      @restaurants = Restaurant.search_by_name_city_or_island(params[:query])
+      if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query]).present?
+        @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query])
+        markers(@restaurants)
+      else
+        render :no_results_search
+      end
     else
-      @restaurants = Restaurant.all.order(:name)
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
+      markers(@restaurants)
     end
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil)
-
-       @markers = @restaurants.map do |restaurant|
-         {
-           lng: restaurant.longitude,
-           lat: restaurant.latitude
-         }
-       end
   end
 
   def ibiza
@@ -106,13 +104,7 @@ class RestaurantsController < ApplicationController
   def results_ibiza(restaurants)
     if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query]).present?
       @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query])
-        @markers = @restaurants.map do |restaurant|
-         {
-           lng: restaurant.longitude,
-           lat: restaurant.latitude,
-           infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
-         }
-        end
+      markers(@restaurants)
     else
       render :no_results
     end
@@ -121,15 +113,19 @@ class RestaurantsController < ApplicationController
   def results_formentera(restaurants)
     if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query]).present?
       @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query])
-        @markers = @restaurants.map do |restaurant|
-         {
-           lng: restaurant.longitude,
-           lat: restaurant.latitude,
-           infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
-         }
-        end
+      markers(@restaurants)
     else
       render :no_results
+    end
+  end
+
+  def markers(restaurants)
+    @markers = @restaurants.map do |restaurant|
+      {
+       lng: restaurant.longitude,
+       lat: restaurant.latitude,
+       infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
+      }
     end
   end
 
