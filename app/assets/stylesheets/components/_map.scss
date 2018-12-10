@@ -1,5 +1,34 @@
-.map {
+.map-show {
   background: grey;
   height: 350px;
   margin-top: 15px;
+}
+
+.map-index {
+  width: 450px;
+  flex: 0 0 450px;
+  height: calc(100vh - 315px);
+  position: sticky !important;
+  top: 0 !important;
+  margin-left: 15px;
+  margin-top: 15px;
+}
+
+.content {
+  display: flex;
+}
+
+@media (min-width: 1400px) {
+  .content {
+      width: 1500px;
+  }
+}
+
+.mapboxgl-popup {
+  max-width: 200px;
+}
+
+.mapboxgl-popup-content {
+  text-align: center;
+  font-family: 'Open Sans', sans-serif;
 }

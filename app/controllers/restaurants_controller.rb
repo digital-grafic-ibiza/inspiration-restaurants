@@ -4,28 +4,48 @@ class RestaurantsController < ApplicationController
 
   def index
     if params[:query].present?
-      @restaurants = Restaurant.search_by_name_city_or_island(params[:query])
+      if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query]).present?
+        @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query])
+        markers(@restaurants)
+      else
+        render :no_results_search
+      end
     else
-      @restaurants = Restaurant.all.order(:name)
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
+      markers(@restaurants)
     end
   end
 
   def ibiza
-    if params[:query].present?
-      @restaurants = Restaurant.where(island: 'Ibiza').where(category: params[:query])
-    else
-      @restaurants = Restaurant.where(island: 'Ibiza')
-    end
-    @recommendations = Restaurant.where(featured: true)
+    @restaurants = Restaurant.where(featured: true)
+  end
+
+  def restaurant_ibiza
+    results_ibiza(@restaurants)
+  end
+
+  def beach_restaurant_ibiza
+    results_ibiza(@restaurants)
+  end
+
+  def cafe_ibiza
+    results_ibiza(@restaurants)
   end
 
   def formentera
-    if params[:query].present?
-      @restaurants = Restaurant.where(island: 'Formentera').where(category: params[:query])
-    else
-      @restaurants = Restaurant.where(island: 'Formentera')
-    end
-    @recommendations = Restaurant.where(featured: true)
+    @restaurants = Restaurant.where(featured: true)
+  end
+
+  def restaurant_formentera
+    results_formentera(@restaurants)
+  end
+
+  def beach_restaurant_formentera
+    results_formentera(@restaurants)
+  end
+
+  def cafe_formentera
+    results_formentera(@restaurants)
   end
 
   def featured
@@ -42,7 +62,11 @@ class RestaurantsController < ApplicationController
 
   def show
     @related_restaurants = @restaurant.find_related_tags
-    @markers = [{ lng: @restaurant.longitude, lat: @restaurant.latitude }]
+    @markers = [{
+      lng: @restaurant.longitude,
+      lat: @restaurant.latitude,
+      infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: @restaurant }) }
+    }]
   end
 
   def new
@@ -79,6 +103,34 @@ class RestaurantsController < ApplicationController
 
   def set_restaurant
     @restaurant = Restaurant.find(params[:id])
+  end
+
+  def results_ibiza(restaurants)
+    if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query]).present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query])
+      markers(@restaurants)
+    else
+      render :no_results
+    end
+  end
+
+  def results_formentera(restaurants)
+    if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query]).present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query])
+      markers(@restaurants)
+    else
+      render :no_results
+    end
+  end
+
+  def markers(restaurants)
+    @markers = @restaurants.map do |restaurant|
+      {
+       lng: restaurant.longitude,
+       lat: restaurant.latitude,
+       infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
+      }
+    end
   end
 
   def restaurant_params
