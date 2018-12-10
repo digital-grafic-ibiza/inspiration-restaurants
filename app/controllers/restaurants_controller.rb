@@ -4,8 +4,7 @@ class RestaurantsController < ApplicationController
 
   def index
     if params[:query].present?
-      sql_query = "name @@ :query OR city @@ :query OR island @@ :query"
-      @restaurants = Restaurant.where(sql_query, query: "%#{params[:query]}%")
+      @restaurants = Restaurant.search_by_name_city_or_island(params[:query])
     else
       @restaurants = Restaurant.all.order(:name)
     end

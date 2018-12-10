@@ -21,4 +21,10 @@ class Restaurant < ApplicationRecord
   # validates :twitter, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" }, allow_blank: true
   # validates :images, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg']
+  include PgSearch
+  pg_search_scope :search_by_name_city_or_island,
+      against: [ :name, :city, :island ],
+      using: {
+        tsearch: { prefix: true } # <-- now `superman batm` will return something!
+      }
 end

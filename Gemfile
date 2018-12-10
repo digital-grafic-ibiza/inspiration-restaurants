@@ -21,6 +21,7 @@ gem 'aws-sdk-s3'
 gem 'mini_magick'
 gem 'active_storage_validations'
 gem "geocoder"
+gem 'pg_search'
 
 group :development do
   gem 'web-console', '>= 3.3.0'
