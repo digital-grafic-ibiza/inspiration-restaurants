@@ -1,6 +1,6 @@
 <div class="container index-container content">
   <div class="row">
-    <% @restaurants.each do |r| %>
+    <% @restaurants.uniq(&:name).each do |r| %>
     <div class="col-sm-12">
       <%= render 'index-card', restaurant: r %>
     </div>
