@@ -23,8 +23,15 @@ class Restaurant < ApplicationRecord
   # validates :images, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg']
   include PgSearch
   pg_search_scope :search_by_name_city_or_island,
-      against: [ :name, :city, :island ],
-      using: {
-        tsearch: { prefix: true } # <-- now `superman batm` will return something!
-      }
+      :against => [ :name, :city, :island ],
+      :using => {
+        :tsearch => { :prefix => true },
+        :trigram => {
+          :threshold => 0.1,
+          :only => [ :name, :city, :island ]
+        }
+      },
+      :ignoring => :accents,
+      :ranked_by => ":trigram"
+
 end
