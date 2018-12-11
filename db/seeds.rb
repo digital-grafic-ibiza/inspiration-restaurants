@@ -33,7 +33,7 @@ restaurants.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
-    address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
+    address: restaurant["direccion_principal"],
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: "https://www.facebook.com/#{restaurant['facebook'].gsub(/\s+/, "")}",
@@ -48,6 +48,8 @@ restaurants.each do |restaurant|
     island: restaurant["isla"].capitalize,
     mobile: restaurant["movil_principal"],
     category: "restaurant",
+    longitude: restaurant["lon"],
+    latitude: restaurant["lat"],
     featured: true
   )
 
@@ -68,7 +70,7 @@ beach_restaurants.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
-    address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
+    address: restaurant["direccion_principal"],
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: "https://www.facebook.com/#{restaurant['facebook'].gsub(/\s+/, "")}",
@@ -82,7 +84,9 @@ beach_restaurants.each do |restaurant|
     city: restaurant["poblacion_principal"],
     island: restaurant["isla"].capitalize,
     mobile: restaurant["movil_principal"],
-    category: "beach restaurant"
+    category: "beach restaurant",
+    longitude: restaurant["lon"],
+    latitude: restaurant["lat"]
   )
 
   # 4.times do
@@ -102,7 +106,7 @@ cafes.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
     user_id: user.id,
     name: restaurant["empresa"],
-    address: "#{restaurant["direccion_principal"]}, #{restaurant["poblacion_principal"]}, #{restaurant["isla"].capitalize}",
+    address: restaurant["direccion_principal"],
     phone: restaurant["tel"],
     email: restaurant["email_principal"],
     facebook: "https://www.facebook.com/#{restaurant['facebook'].gsub(/\s+/, "")}",
@@ -116,7 +120,9 @@ cafes.each do |restaurant|
     city: restaurant["poblacion_principal"],
     island: restaurant["isla"].capitalize,
     mobile: restaurant["movil_principal"],
-    category: "cafe"
+    category: "cafe",
+    longitude: restaurant["lon"],
+    latitude: restaurant["lat"]
   )
 
   # 4.times do

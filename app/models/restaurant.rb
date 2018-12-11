@@ -1,6 +1,8 @@
 class Restaurant < ApplicationRecord
   geocoded_by :address
   after_validation :geocode, if: :will_save_change_to_address?
+  reverse_geocoded_by :latitude, :longitude
+  after_validation :reverse_geocode, if: :will_save_change_to_address?
   belongs_to :user
   has_many_attached :images
   acts_as_taggable_on :tags
@@ -12,7 +14,7 @@ class Restaurant < ApplicationRecord
   # validates :price, inclusion: { in: [1, 2, 3] }
   # validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" } , allow_blank: true
-  validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
+  # validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
   # validates :description, presence: true, allow_blank: false, length: { minimum: 50 }
   # validates :facebook, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
   #   message: "only allows url links" } , allow_blank: true
