@@ -4,20 +4,13 @@
     <p><%= @restaurant.description %></p>
     <p> <strong>Address</strong>
       <br>
-      <%= @restaurant.address %>
+      <%= @restaurant.address.nil? ? @restaurant.full_address : "" %>
       <br>
-      <%= @restaurant.city %>
+       <%= @restaurant.phone.nil? ? "" : "Phone: #{@restaurant.phone}" %>
       <br>
-      <%= @restaurant.island %>
+        <%= @restaurant.email.nil? ? "" : mail_to(@restaurant.email)%>
       <br>
-      <%= @restaurant.phone.nil? == true ? "" : @restaurant.phone %>
-      <br>
-      <%= @restaurant.email.nil? == true ? "" : mail_to(@restaurant.email)%>
-      <br>
-      <%= @restaurant.city.nil? == true ? "" : @restaurant.city %>,
-      <%= @restaurant.island.nil? == true ? "" : @restaurant.island %>
-      <br>
-      <%= @restaurant.website.nil? == true ? "" : link_to(@restaurant.website, "http://#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
+       <%= @restaurant.website.nil? ? "" : link_to(@restaurant.website, "http://#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
     </p>
     <p></p>
     <p></p>
@@ -50,18 +43,36 @@
       <p>Closed</p>
     <% end %>
     <% if @restaurant.facebook.present? %>
-      <%= link_to(@restaurant.facebook, target: "_blank") do %>
-        <i class="fab fa-facebook-square"></i>
+      <% if @restaurant.facebook.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
+        <%= link_to(@restaurant.facebook, target: "_blank") do %>
+          <i class="fab fa-facebook-square"></i>
+        <% end %>
+      <% else %>
+        <%= link_to(@restaurant.facebook, "https://#{@restaurant.facebook}.com") do %>
+          <i class="fab fa-facebook-square"></i>
+        <% end %>
       <% end %>
     <% end %>
     <% if @restaurant.instagram.present? %>
-      <%= link_to(@restaurant.instagram, target: "_blank") do %>
-        <i class="fab fa-instagram"></i>
+      <% if @restaurant.instagram.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
+        <%= link_to(@restaurant.instagram, target: "_blank") do %>
+          <i class="fab fa-instagram"></i>
+        <% end %>
+      <% else %>
+        <%= link_to(@restaurant.instagram, "https://#{@restaurant.instagram}.com") do %>
+          <i class="fab fa-instagram"></i>
+        <% end %>
       <% end %>
     <% end %>
     <% if @restaurant.twitter.present? %>
-      <%= link_to(@restaurant.twitter, target: "_blank") do %>
-        <i class="fab fa-twitter-square"></i>
+      <% if @restaurant.twitter.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
+        <%= link_to(@restaurant.twitter, target: "_blank") do %>
+          <i class="fab fa-twitter-square"></i>
+        <% end %>
+      <% else %>
+        <%= link_to(@restaurant.twitter, "https://#{@restaurant.twitter}.com") do %>
+          <i class="fab fa-twitter-square"></i>
+        <% end %>
       <% end %>
     <% end %>
     <div style="padding: 10px 0px;">
