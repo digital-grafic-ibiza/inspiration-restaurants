@@ -18,11 +18,6 @@
   display: flex;
 }
 
-@media (min-width: 1400px) {
-  .content {
-      width: 1500px;
-  }
-}
 
 .mapboxgl-popup {
   max-width: 200px;
