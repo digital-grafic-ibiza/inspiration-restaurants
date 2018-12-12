@@ -15,12 +15,12 @@
           <%= f.input :name %>
           <% if @restaurant.address.present? %>
             <%= f.input :address %>
-          <% elsif @restaurant.full_address.present? %>  <%= f.input :full_address, label: "Address" %>
+          <% elsif @restaurant.full_address.present? %>
+            <%= f.input :latitude, as: :float %>
+            <%= f.input :longitude, as: :float %>
           <% else %>
             <%= f.input :address %>
           <% end %>
-          <%= f.input :latitude, as: :float %>
-          <%= f.input :longitude, as: :float %>
           <%= f.input :island, collection: ["Ibiza", "Formentera"], selected: "Ibiza"  %>
           <%= f.input :phone %>
           <%= f.input :email %>

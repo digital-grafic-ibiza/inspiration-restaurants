@@ -4,7 +4,7 @@
     <p><%= @restaurant.description %></p>
     <p> <strong>Address</strong>
       <br>
-      <%= @restaurant.address.nil? ? @restaurant.full_address : "" %>
+      <%= @restaurant.address.nil? ? @restaurant.full_address : @restaurant.address %>
       <br>
        <%= @restaurant.phone.nil? ? "" : "Phone: #{@restaurant.phone}" %>
       <br>

@@ -151,6 +151,7 @@ class RestaurantsController < ApplicationController
     params.require(:restaurant).permit(
       :name,
       :address,
+      :full_address,
       :zipcode,
       :phone,
       :email,
