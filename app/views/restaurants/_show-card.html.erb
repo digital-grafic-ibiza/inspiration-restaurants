@@ -52,7 +52,7 @@
     <% end %>
     <% if @restaurant.facebook.present? %>
       <% if @restaurant.facebook.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
-        <%= link_to("https://#{@restaurant.facebook}", target: "_blank", rel: "nofollow") do %>
+        <%= link_to("#{@restaurant.facebook}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-facebook-square"></i>
         <% end %>
       <% else %>
@@ -63,7 +63,7 @@
     <% end %>
     <% if @restaurant.instagram.present? %>
       <% if @restaurant.instagram.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
-        <%= link_to("https://#{@restaurant.instagram}", target: "_blank", rel: "nofollow") do %>
+        <%= link_to("#{@restaurant.instagram}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-instagram"></i>
         <% end %>
       <% else %>
@@ -74,7 +74,7 @@
     <% end %>
     <% if @restaurant.twitter.present? %>
       <% if @restaurant.twitter.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
-        <%= link_to("https://#{@restaurant.twitter}", target: "_blank", rel: "nofollow") do %>
+        <%= link_to("#{@restaurant.twitter}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-twitter-square"></i>
         <% end %>
       <% else %>
