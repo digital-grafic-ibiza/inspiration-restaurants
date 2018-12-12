@@ -16,10 +16,18 @@
     <p></p>
     <p></p>
     <p></p>
-    <p> <strong>Style:</strong> <%= @restaurant.style %></p>
     <p> <strong>Price:</strong> <%= @restaurant.price %></p>
     <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
     <p> <strong>Category:</strong> <%= @restaurant.category %></p>
+    <% if @restaurant.tag_list.present? %>
+      <p><strong>Style: </strong> <% @restaurant.tag_list.each do |tag| %>
+        <ul>
+          <li>
+            <%= link_to tag, tagged_path(tag: tag) %>
+          </li>
+        </ul>
+      <% end %></p>
+    <% end %>
     <h2>Opening and closing hours</h2>
     <% range_morning = (@restaurant.opening_hours_morning...@restaurant.closing_hours_morning) %>
     <% range_afternoon = (@restaurant.opening_hours_afternoon...@restaurant.closing_hours_afternoon) %>
@@ -44,33 +52,33 @@
     <% end %>
     <% if @restaurant.facebook.present? %>
       <% if @restaurant.facebook.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
-        <%= link_to(@restaurant.facebook, target: "_blank") do %>
+        <%= link_to("https://#{@restaurant.facebook}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-facebook-square"></i>
         <% end %>
       <% else %>
-        <%= link_to(@restaurant.facebook, "https://#{@restaurant.facebook}.com") do %>
+        <%= link_to("https://www.facebook.com/#{@restaurant.facebook}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-facebook-square"></i>
         <% end %>
       <% end %>
     <% end %>
     <% if @restaurant.instagram.present? %>
       <% if @restaurant.instagram.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
-        <%= link_to(@restaurant.instagram, target: "_blank") do %>
+        <%= link_to("https://#{@restaurant.instagram}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-instagram"></i>
         <% end %>
       <% else %>
-        <%= link_to(@restaurant.instagram, "https://#{@restaurant.instagram}.com") do %>
+        <%= link_to("https://www.instagram.com/#{@restaurant.instagram}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-instagram"></i>
         <% end %>
       <% end %>
     <% end %>
     <% if @restaurant.twitter.present? %>
       <% if @restaurant.twitter.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
-        <%= link_to(@restaurant.twitter, target: "_blank") do %>
+        <%= link_to("https://#{@restaurant.twitter}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-twitter-square"></i>
         <% end %>
       <% else %>
-        <%= link_to(@restaurant.twitter, "https://#{@restaurant.twitter}.com") do %>
+        <%= link_to("https://www.twitter.com/#{@restaurant.twitter}", target: "_blank", rel: "nofollow") do %>
           <i class="fab fa-twitter-square"></i>
         <% end %>
       <% end %>

@@ -67,8 +67,10 @@ class RestaurantsController < ApplicationController
   def tagged
     if params[:tag].present?
       @restaurants = Restaurant.tagged_with(params[:tag])
+      markers(@restaurants)
     else
-      @restaurants = Restaurant.all
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
+      markers(@restaurants)
     end
   end
 
@@ -170,7 +172,7 @@ class RestaurantsController < ApplicationController
       :closing_hours_morning,
       :opening_hours_afternoon,
       :closing_hours_afternoon,
-      :tag_list,
+      tag_list: [],
       images: []
       )
   end

@@ -14,6 +14,8 @@
           <% end %>
           <%= f.input :name %>
           <%= f.input :address %>
+          <%= f.input :latitude, as: :float %>
+          <%= f.input :longitude, as: :float %>
           <%= f.input :island, collection: ["Ibiza", "Formentera"], selected: "Ibiza"  %>
           <%= f.input :phone %>
           <%= f.input :email %>
@@ -22,7 +24,7 @@
           <%= f.input :twitter %>
           <%= f.input :website %>
           <%= f.input :description %>
-          <%= f.input :style, collection: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'], selected: 'Steakhouse' %>
+          <%= f.input :tag_list, label: 'Style (multiple)', collection: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'], input_html: { style: "height: 210px;", multiple: true } %>
           <%= f.input :price, collection: ['€', '€€', '€€€'], selected: '€' %>
           <%= f.input :rating, collection: 1..5, selected: 1 %>
           <%= f.input :featured, as: :boolean %>
@@ -30,7 +32,6 @@
           <%= f.input :closing_hours_morning, as: :time, html5: true  %>
           <%= f.input :opening_hours_afternoon, as: :time, html5: true  %>
           <%= f.input :closing_hours_afternoon, as: :time, html5: true  %>
-          <%= f.input :tag_list %>
           <%= f.file_field :images, multiple: true %>
       </div>
       <div class="form-actions">
