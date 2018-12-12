@@ -10,7 +10,7 @@
       <br>
         <%= @restaurant.email.nil? ? "" : mail_to(@restaurant.email)%>
       <br>
-       <%= @restaurant.website.nil? ? "" : link_to(@restaurant.website, "http://#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
+       <%= @restaurant.website.nil? ? "" : link_to(@restaurant.website, "#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
     </p>
     <p></p>
     <p></p>
