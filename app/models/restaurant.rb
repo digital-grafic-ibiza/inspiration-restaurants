@@ -15,12 +15,6 @@ class Restaurant < ApplicationRecord
     message: "only allows url links" } , allow_blank: true, presence: false
   validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
   validates :description, presence: true, allow_blank: false
-  validates :facebook, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
-    message: "only allows url links" } , allow_blank: true, presence: false
-  validates :instagram, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
-      message: "only allows url links" } , allow_blank: true, presence: false
-  validates :twitter, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
-    message: "only allows url links" }, allow_blank: true, presence: false
   validates :images, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg'], allow_blank: true, presence: false
 
   include PgSearch
