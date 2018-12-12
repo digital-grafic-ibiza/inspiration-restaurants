@@ -7,10 +7,8 @@
   <!-- Right Navigation -->
   <div class="navbar-wagon-right hidden-xs hidden-sm">
     <!-- Search bar -->
-    <%= link_to restaurants_path(:query) do %>
-    <%= image_tag "zoom-2@2x.png", style: "height: 36px; padding-right: 6px;"%>
-    <% end %>
-    <%= form_tag restaurants_path, method: :get do %>
+    <%= form_tag restaurants_path, method: :get, class: "form-inline" do %>
+      <%= image_submit_tag "zoom-2@2x.png", class: "btn", style: "height: 47px; padding-right: 6px;"%>
       <%= text_field_tag :query,
         params[:query],
         class: "form-control",
