@@ -42,3 +42,12 @@ if (addressInput) {
     container: addressInput
   });
 }
+
+const fullAddressInput = document.getElementById('restaurant_full_address');
+
+if (fullAddressInput) {
+  const places = require('places.js');
+  const placesAutocomplete = places({
+    container: fullAddressInput
+  });
+}
