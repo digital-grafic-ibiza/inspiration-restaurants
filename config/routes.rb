@@ -3,6 +3,11 @@ Rails.application.routes.draw do
   get '/tagged', to: "restaurants#tagged", as: :tagged
   devise_for :users
 
+  require "sidekiq/web"
+  authenticate :user, lambda { |u| u.admin } do
+    mount Sidekiq::Web => '/sidekiq'
+  end
+
   resources :restaurants do
     collection do
       get 'featured', to: 'restaurants#featured'
