@@ -23,7 +23,7 @@ Restaurant.destroy_all
 puts 'Destroying users'
 User.destroy_all
 puts 'Creating admin user'
-user = User.first_or_initialize(email: "admin@admin.com", password: "admin1")
+user = User.first_or_initialize(email: "admin@admin.com", password: "admin1", admin: true)
 user.save
 
 
@@ -50,7 +50,8 @@ restaurants.each do |restaurant|
     category: "restaurant",
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
-    featured: true
+    featured: true,
+    api_id: restaurant["id"]
   )
 
   # 4.times do
@@ -86,7 +87,8 @@ beach_restaurants.each do |restaurant|
     mobile: restaurant["movil_principal"],
     category: "beach restaurant",
     longitude: restaurant["lon"],
-    latitude: restaurant["lat"]
+    latitude: restaurant["lat"],
+    api_id: restaurant["id"]
   )
 
   # 4.times do
@@ -122,7 +124,8 @@ cafes.each do |restaurant|
     mobile: restaurant["movil_principal"],
     category: "cafe",
     longitude: restaurant["lon"],
-    latitude: restaurant["lat"]
+    latitude: restaurant["lat"],
+    api_id: restaurant["id"]
   )
 
   # 4.times do
