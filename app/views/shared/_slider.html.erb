@@ -1,0 +1,15 @@
+<div class="container">
+  <h1>Ibiza Town</h1>
+  <div class="scrolling-wrapper">
+    <% @ibiza_town.uniq(&:name).each do |r| %>
+      <%= render 'ibiza_index_card', restaurant: r %>
+    <% end %>
+  </div>
+  <h1>San Jose</h1>
+  <div class="scrolling-wrapper">
+    <% @san_jose.uniq(&:name).each do |r| %>
+      <%= render 'ibiza_index_card', restaurant: r %>
+    <% end %>
+  </div>
+</div>
+

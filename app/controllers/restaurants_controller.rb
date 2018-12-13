@@ -30,6 +30,8 @@ class RestaurantsController < ApplicationController
 
   def ibiza
     @restaurants = Restaurant.where(featured: true)
+    @ibiza_town = Restaurant.near([38.907618, 1.429481], 4)
+    @san_jose = Restaurant.near([38.922673, 1.302094], 15)
   end
 
   def restaurant_ibiza
