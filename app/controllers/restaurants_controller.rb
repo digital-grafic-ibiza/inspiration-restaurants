@@ -10,7 +10,8 @@ class RestaurantsController < ApplicationController
     :cafe_ibiza,
     :restaurant_formentera,
     :beach_restaurant_formentera,
-    :cafe_formentera
+    :cafe_formentera,
+    :tagged
   ]
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
