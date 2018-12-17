@@ -1,15 +1,67 @@
 <div class="container">
-  <h1>Ibiza Town</h1>
-  <div class="scrolling-wrapper">
-    <% @ibiza_town.uniq(&:name).each do |r| %>
-      <%= render 'ibiza_index_card', restaurant: r %>
-    <% end %>
-  </div>
-  <h1>San Jose</h1>
-  <div class="scrolling-wrapper">
-    <% @san_jose.uniq(&:name).each do |r| %>
-      <%= render 'ibiza_index_card', restaurant: r %>
-    <% end %>
-  </div>
+  <% if @ibiza_town.present? %>
+    <h1>Ibiza Town</h1>
+    <div class="scrolling-wrapper">
+      <% @ibiza_town.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @santa_eulalia.present? %>
+    <h1>Santa Eulalia</h1>
+    <div class="scrolling-wrapper">
+      <% @santa_eulalia.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_jose.present? %>
+    <h1>San Jose</h1>
+    <div class="scrolling-wrapper">
+      <% @san_jose.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_antonio.present? %>
+    <h1>San Antonio</h1>
+    <div class="scrolling-wrapper">
+      <% @san_antonio.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_juan.present? %>
+    <h1>San Juan</h1>
+    <div class="scrolling-wrapper">
+      <% @san_juan.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_miguel.present? %>
+    <h1>San Miguel</h1>
+    <div class="scrolling-wrapper">
+      <% @san_miguel.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_rafeal.present? %>
+    <h1>San Rafael</h1>
+    <div class="scrolling-wrapper">
+      <% @san_rafeal.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @cala_llonga.present? %>
+    <h1>Cala Llonga</h1>
+    <div class="scrolling-wrapper">
+      <% @cala_llonga.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
 </div>
 

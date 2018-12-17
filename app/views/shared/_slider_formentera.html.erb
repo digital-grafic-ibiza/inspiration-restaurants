@@ -1,0 +1,35 @@
+<div class="container">
+  <% if @es_calo.present? %>
+    <h1>Es Calo</h1>
+    <div class="scrolling-wrapper">
+      <% @es_calo.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_francisco.present? %>
+    <h1>San Francisco</h1>
+    <div class="scrolling-wrapper">
+      <% @san_francisco.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @la_savina.present? %>
+    <h1>La Savina</h1>
+    <div class="scrolling-wrapper">
+      <% @la_savina.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @es_pujols.present? %>
+    <h1>Es Pujols</h1>
+    <div class="scrolling-wrapper">
+      <% @es_pujols.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+

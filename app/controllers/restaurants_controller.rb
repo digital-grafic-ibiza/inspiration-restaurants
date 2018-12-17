@@ -30,8 +30,14 @@ class RestaurantsController < ApplicationController
 
   def ibiza
     @restaurants = Restaurant.where(featured: true)
-    @ibiza_town = Restaurant.near([38.907618, 1.429481], 4)
-    @san_jose = Restaurant.near([38.922673, 1.302094], 15)
+    @ibiza_town = Restaurant.where(zipcode: "07800") || Restaurant.where(geo_city: 'Ibiza Town')
+    @santa_eulalia = Restaurant.where(zipcode: ["07840"])
+    @san_jose = Restaurant.where(zipcode: ["07817", "07818", "07829", "07830", "E-07830", "07839"])
+    @san_antonio = Restaurant.where(zipcode: ["07820"])
+    @san_juan = Restaurant.where(zipcode: ["07240", "07810"])
+    @san_miguel = Restaurant.where(zipcode: ["07815"])
+    @san_rafeal = Restaurant.where(zipcode: ["07816"])
+    @cala_llonga = Restaurant.where(zipcode: ["07849"])
   end
 
   def restaurant_ibiza
@@ -48,6 +54,10 @@ class RestaurantsController < ApplicationController
 
   def formentera
     @restaurants = Restaurant.where(featured: true)
+    @es_calo = Restaurant.where(zipcode: ["07872"])
+    @san_francisco = Restaurant.where(zipcode: ["07860"])
+    @la_savina = Restaurant.where(zipcode: ["07870"])
+    @es_pujols = Restaurant.where(zipcode: ["07871"])
   end
 
   def restaurant_formentera

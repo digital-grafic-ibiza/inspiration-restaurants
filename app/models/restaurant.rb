@@ -6,6 +6,12 @@ class Restaurant < ApplicationRecord
   after_validation :geocode, if: :will_save_change_to_address?
   reverse_geocoded_by :latitude, :longitude, address: :full_address
   after_validation :reverse_geocode
+  after_validation :save_city_zipcode
+
+  def save_city_zipcode
+    self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
+    self.geo_city = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["town"]
+  end
 
   # Validations
   validates :name, presence: true, length: { minimum: 2 }
