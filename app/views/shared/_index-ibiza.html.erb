@@ -1,11 +1,15 @@
-<h1 class="text-center page-title">Ibiza Restaurants</h1>
+<%= render 'shared/side_bar' %>
 
-<div class="text-center">
-  <form action="" class="form-inline">
-    <%= link_to "Restaurant", restaurant_ibiza_restaurants_path(query: "restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
-    <%= link_to "Beach Club", beach_restaurant_ibiza_restaurants_path(query: "beach restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
-    <%= link_to "Cafe", cafe_ibiza_restaurants_path(query: "cafe"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
-  </form>
+<div class="contentIsland">
+  <h1 class="text-center page-title">Ibiza Restaurants</h1>
+
+  <div class="text-center">
+    <form action="" class="form-inline">
+      <%= link_to "Restaurant", restaurant_ibiza_restaurants_path(query: "restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+      <%= link_to "Beach Club", beach_restaurant_ibiza_restaurants_path(query: "beach restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+      <%= link_to "Cafe", cafe_ibiza_restaurants_path(query: "cafe"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    </form>
+  </div>
+
+  <%= render 'shared/slider_ibiza' %>
 </div>
-
-<%= render 'shared/slider_ibiza' %>
