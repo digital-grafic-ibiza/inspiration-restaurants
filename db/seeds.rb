@@ -51,7 +51,8 @@ restaurants.each do |restaurant|
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
     featured: true,
-    api_id: restaurant["id"]
+    api_id: restaurant["id"],
+    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
   )
 
   # 4.times do
@@ -88,7 +89,8 @@ beach_restaurants.each do |restaurant|
     category: "beach restaurant",
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
-    api_id: restaurant["id"]
+    api_id: restaurant["id"],
+    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
   )
 
   # 4.times do
@@ -125,7 +127,8 @@ cafes.each do |restaurant|
     category: "cafe",
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
-    api_id: restaurant["id"]
+    api_id: restaurant["id"],
+    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
   )
 
   # 4.times do
