@@ -11,7 +11,9 @@ class RestaurantsController < ApplicationController
     :restaurant_formentera,
     :beach_restaurant_formentera,
     :cafe_formentera,
-    :tagged
+    :tagged,
+    :index_ibiza,
+    :index_formentera
   ]
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
@@ -26,6 +28,26 @@ class RestaurantsController < ApplicationController
     else
       @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
       markers(@restaurants)
+    end
+  end
+
+  def index_ibiza
+    @restaurants_ibiza = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:query])
+    if @restaurants_ibiza.present?
+      @restaurants_ibiza
+      markers(@restaurants)
+    else
+      render :no_results
+    end
+  end
+
+  def index_formentera
+    @restaurants_formentera = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:query])
+    if @restaurants_formentera.present?
+      @restaurants_formentera
+      markers(@restaurants)
+    else
+      render :no_results
     end
   end
 
@@ -151,12 +173,30 @@ class RestaurantsController < ApplicationController
   end
 
   def markers(restaurants)
-    @markers = @restaurants.map do |restaurant|
-      {
-       lng: restaurant.longitude,
-       lat: restaurant.latitude,
-       infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
-      }
+    if @restaurants
+      @markers = @restaurants.map do |restaurant|
+        {
+         lng: restaurant.longitude,
+         lat: restaurant.latitude,
+         infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
+        }
+      end
+    elsif @restaurants_ibiza
+      @markers = @restaurants_ibiza.map do |restaurant|
+        {
+         lng: restaurant.longitude,
+         lat: restaurant.latitude,
+         infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
+        }
+      end
+    else
+       @markers = @restaurants_formentera.map do |restaurant|
+        {
+         lng: restaurant.longitude,
+         lat: restaurant.latitude,
+         infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
+        }
+      end
     end
   end
 
