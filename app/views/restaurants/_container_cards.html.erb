@@ -1,3 +1,23 @@
+<div class="container index-container content" style="margin-bottom: 0px;">
+  <div class="row">
+    <div class="col-sm-12">
+      <form action="" class="form-inline">
+        <div class="form-group">
+          <%= form_tag index_ibiza_path, method: :get do %>
+            <%= select_tag(:tag_list) %>
+            <%= label_tag(:tag_list, 'Style') %>
+            <%= select_tag(:price) %>
+            <%= label_tag(:price, 'Price') %>
+            <%= select_tag(:zipcode) %>
+            <%= label_tag(:zipcode, 'Area') %>
+            <%= hidden_field_tag :query, params[:query], class: "form-control", placeholder: "Search for experience eg. 'Rome'" %>
+            <%= submit_tag "Filter" %>
+          <% end %>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 <div class="container index-container content">
   <div class="row">
     <% if @restaurants.present? %>
