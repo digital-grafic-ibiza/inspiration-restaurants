@@ -25,7 +25,14 @@ class Restaurant < ApplicationRecord
 
   include PgSearch
   pg_search_scope :search_by_name_city_or_island,
-      :against => [ :name, :city, :island ],
+      :against => {
+        :name => 'A',
+        :island => 'B',
+        :city => 'C'
+      },
+      :associated_against => {
+         :tags => [:name]
+        },
       :using => {
         :tsearch => { :prefix => true },
         :trigram => {
