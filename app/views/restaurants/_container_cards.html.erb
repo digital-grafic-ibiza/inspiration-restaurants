@@ -1,44 +1,13 @@
-<div class="container index-container content" style="margin-bottom: 0px;">
-  <div class="row">
-    <div class="col-sm-12">
-      <form action="" class="form-inline">
-        <div class="form-group">
-          <%= form_tag index_ibiza_path, method: :get do %>
-            <%= select_tag(:tag_list) %>
-            <%= label_tag(:tag_list, 'Style') %>
-            <%= select_tag(:price) %>
-            <%= label_tag(:price, 'Price') %>
-            <%= select_tag(:zipcode) %>
-            <%= label_tag(:zipcode, 'Area') %>
-            <%= hidden_field_tag :query, params[:query], class: "form-control", placeholder: "Search for experience eg. 'Rome'" %>
-            <%= submit_tag "Filter" %>
-          <% end %>
-        </div>
-      </form>
+<% if @restaurants.present? %>
+  <%= render 'filter_form' %>
+  <div class="container index-container content">
+    <div class="row">
+      <% @restaurants.uniq(&:name).each do |r| %>
+      <div class="col-sm-12">
+        <%= render 'index-card', restaurant: r %>
+      </div>
+      <% end %>
     </div>
+    <%= render 'shared/map' %>
   </div>
-</div>
-<div class="container index-container content">
-  <div class="row">
-    <% if @restaurants.present? %>
-        <% @restaurants.uniq(&:name).each do |r| %>
-        <div class="col-sm-12">
-          <%= render 'index-card', restaurant: r %>
-        </div>
-        <% end %>
-    <% elsif @restaurants_ibiza.present? %>
-      <% @restaurants_ibiza.uniq(&:name).each do |r| %>
-      <div class="col-sm-12">
-        <%= render 'index-card', restaurant: r %>
-      </div>
-      <% end %>
-    <% else %>
-      <% @restaurants_formentera.uniq(&:name).each do |r| %>
-      <div class="col-sm-12">
-        <%= render 'index-card', restaurant: r %>
-      </div>
-      <% end %>
-    <% end %>
-  </div>
-  <%= render 'shared/map' %>
-</div>
+<% end %>

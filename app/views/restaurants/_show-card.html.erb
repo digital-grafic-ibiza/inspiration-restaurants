@@ -6,6 +6,8 @@
       <br>
       <%= @restaurant.address.nil? ? @restaurant.full_address : @restaurant.address %>
       <br>
+      <%= @restaurant.municipal %>
+      <br>
        <%= @restaurant.phone.nil? ? "" : "Phone: #{@restaurant.phone}" %>
       <br>
         <%= @restaurant.email.nil? ? "" : mail_to(@restaurant.email)%>

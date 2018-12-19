@@ -53,17 +53,17 @@ class Restaurant < ApplicationRecord
   pg_search_scope :search_by_name_city_or_island,
       :against => {
         :name => 'A',
-        :island => 'B',
-        :city => 'C'
+        :municipal => 'B',
+        :price => 'C'
       },
       :associated_against => {
          :tags => [:name]
         },
       :using => {
-        :tsearch => { :prefix => true },
+        :tsearch => { :prefix => true, :dictionary => "simple" },
         :trigram => {
-          :threshold => 0.1,
-          :only => [ :name, :city, :island ]
+          :threshold => 0.5,
+          :only => [ :name, :price ]
         }
       },
       :ignoring => :accents,

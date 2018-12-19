@@ -32,22 +32,34 @@ class RestaurantsController < ApplicationController
   end
 
   def index_ibiza
-    @restaurants_ibiza = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:query])
-    if @restaurants_ibiza.present?
-      @restaurants_ibiza
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:municipal])
       markers(@restaurants)
     else
-      render :no_results
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').order(:name)
+      markers(@restaurants)
     end
   end
 
   def index_formentera
-    @restaurants_formentera = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:query])
-    if @restaurants_formentera.present?
-      @restaurants_formentera
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:municipal])
       markers(@restaurants)
     else
-      render :no_results
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').order(:name)
+      markers(@restaurants)
     end
   end
 
@@ -61,15 +73,48 @@ class RestaurantsController < ApplicationController
   end
 
   def restaurant_ibiza
-    results_ibiza(@restaurants)
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:municipal])
+      markers(@restaurants)
+    else
+      results_ibiza(@restaurants)
+    end
   end
 
   def beach_restaurant_ibiza
-    results_ibiza(@restaurants)
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:municipal])
+      markers(@restaurants)
+    else
+      results_ibiza(@restaurants)
+    end
   end
 
   def cafe_ibiza
-    results_ibiza(@restaurants)
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').search_by_name_city_or_island(params[:municipal])
+      markers(@restaurants)
+    else
+      results_ibiza(@restaurants)
+    end
   end
 
   def formentera
@@ -82,15 +127,49 @@ class RestaurantsController < ApplicationController
   end
 
   def restaurant_formentera
-    results_formentera(@restaurants)
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:municipal])
+      markers(@restaurants)
+    else
+      results_formentera(@restaurants)
+    end
   end
 
   def beach_restaurant_formentera
-    results_formentera(@restaurants)
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera')
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:municipal])
+      markers(@restaurants)
+    else
+      results_formentera(@restaurants)
+    end
   end
 
   def cafe_formentera
-    results_formentera(@restaurants)
+    if params[:tags].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present?
+      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').search_by_name_city_or_island(params[:municipal])
+      markers(@restaurants)
+    else
+      results_formentera(@restaurants)
+    end
   end
 
   def featured
@@ -224,6 +303,7 @@ class RestaurantsController < ApplicationController
       :closing_hours_morning,
       :opening_hours_afternoon,
       :closing_hours_afternoon,
+      :municipal,
       tag_list: [],
       images: []
       )
