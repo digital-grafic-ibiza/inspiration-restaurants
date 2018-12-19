@@ -66,7 +66,7 @@ restaurants.each do |restaurant|
   # end
 end
 
-puts 'Creating beach restaurants...'
+puts 'Creating beach clubs...'
 
 beach_restaurants.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
@@ -86,7 +86,7 @@ beach_restaurants.each do |restaurant|
     city: restaurant["poblacion_principal"],
     island: restaurant["isla"].capitalize,
     mobile: restaurant["movil_principal"],
-    category: "beach restaurant",
+    category: "beach club",
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
     api_id: restaurant["id"],
