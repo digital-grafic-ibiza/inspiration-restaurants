@@ -1,0 +1,43 @@
+<div class="container">
+  <% if @ibiza_town.present? %>
+    <h1><%= @ibiza_town.first.municipal %></h1>
+    <div class="scrolling-wrapper">
+      <% @ibiza_town.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @santa_eulalia.present? %>
+    <h1><%= @santa_eulalia.first.municipal %></h1>
+    <div class="scrolling-wrapper">
+      <% @santa_eulalia.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_jose.present? %>
+    <h1><%= @san_jose.first.municipal %></h1>
+    <div class="scrolling-wrapper">
+      <% @san_jose.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_antonio.present? %>
+    <h1><%= @san_antonio.first.municipal %></h1>
+    <div class="scrolling-wrapper">
+      <% @san_antonio.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if @san_juan.present? %>
+    <h1><%= @san_juan.first.municipal %></h1>
+    <div class="scrolling-wrapper">
+      <% @san_juan.uniq(&:name).each do |r| %>
+        <%= render 'ibiza_index_card', restaurant: r %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+

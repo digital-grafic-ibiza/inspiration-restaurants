@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   root to: 'restaurants#featured'
   get '/tagged', to: "restaurants#tagged", as: :tagged
+  get 'index_ibiza', to: "restaurants#index_ibiza", as: :index_ibiza
+  get 'index_formentera', to: "restaurants#index_formentera", as: :index_formentera
   devise_for :users
 
   require "sidekiq/web"

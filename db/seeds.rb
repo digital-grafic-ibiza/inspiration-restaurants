@@ -51,7 +51,8 @@ restaurants.each do |restaurant|
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
     featured: true,
-    api_id: restaurant["id"]
+    api_id: restaurant["id"],
+    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
   )
 
   # 4.times do
@@ -65,7 +66,7 @@ restaurants.each do |restaurant|
   # end
 end
 
-puts 'Creating beach restaurants...'
+puts 'Creating beach clubs...'
 
 beach_restaurants.each do |restaurant|
   restaurants_without_images = Restaurant.create!(
@@ -85,10 +86,11 @@ beach_restaurants.each do |restaurant|
     city: restaurant["poblacion_principal"],
     island: restaurant["isla"].capitalize,
     mobile: restaurant["movil_principal"],
-    category: "beach restaurant",
+    category: "beach club",
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
-    api_id: restaurant["id"]
+    api_id: restaurant["id"],
+    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
   )
 
   # 4.times do
@@ -125,7 +127,8 @@ cafes.each do |restaurant|
     category: "cafe",
     longitude: restaurant["lon"],
     latitude: restaurant["lat"],
-    api_id: restaurant["id"]
+    api_id: restaurant["id"],
+    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
   )
 
   # 4.times do

@@ -1,0 +1,15 @@
+<%= render 'side_bar_formentera' %>
+
+<div class="contentIsland">
+  <h1 class="text-center page-title">Formentera Restaurants</h1>
+
+  <div class="text-center">
+    <form action="" class="form-inline">
+      <%= link_to "Restaurant", restaurant_formentera_restaurants_path(query: "restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+      <%= link_to "Beach Club", beach_restaurant_formentera_restaurants_path(query: "beach restaurant"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+      <%= link_to "Cafe", cafe_formentera_restaurants_path(query: "cafe"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    </form>
+  </div>
+
+  <%= render 'slider_formentera' %>
+</div>

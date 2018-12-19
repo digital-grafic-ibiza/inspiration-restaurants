@@ -6,6 +6,38 @@ class Restaurant < ApplicationRecord
   after_validation :geocode, if: :will_save_change_to_address?
   reverse_geocoded_by :latitude, :longitude, address: :full_address
   after_validation :reverse_geocode
+  after_validation :save_city_zipcode, :assign_zipcode_to_municipal
+
+  def save_city_zipcode
+    self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
+  end
+
+  def assign_zipcode_to_municipal
+    case self.zipcode
+    when "07800"
+      return self.municipal = "Ibiza"
+    when "07840", "07849"
+      return self.municipal = "Santa Eulalia del Río"
+    when "07817", "07818", "07829", "07830", "E-07830", "07839"
+      return self.municipal = "San José"
+    when "07820", "07816"
+      return self.municipal = "San Antonio Abad"
+    when "07240", "07810", "07815"
+      return self.municipal = "San Juan Bautista"
+    when "07872"
+      return self.municipal = "Es Caló de Sant Agustí"
+    when "07860"
+      return self.municipal = "San Francisco Javier"
+    when "07870"
+      return self.municipal = "La Savina"
+    when "07871"
+      return self.municipal = "Es Pujols / Sant Ferran de Ses Roques"
+    when "07872"
+      return self.municipal = "El Pilar de La Mola"
+    else
+      return self.municipal = ""
+    end
+  end
 
   # Validations
   validates :name, presence: true, length: { minimum: 2 }
@@ -19,12 +51,19 @@ class Restaurant < ApplicationRecord
 
   include PgSearch
   pg_search_scope :search_by_name_city_or_island,
-      :against => [ :name, :city, :island ],
+      :against => {
+        :name => 'A',
+        :municipal => 'B',
+        :price => 'C'
+      },
+      :associated_against => {
+         :tags => [:name]
+        },
       :using => {
-        :tsearch => { :prefix => true },
+        :tsearch => { :prefix => true, :dictionary => "simple" },
         :trigram => {
-          :threshold => 0.1,
-          :only => [ :name, :city, :island ]
+          :threshold => 0.5,
+          :only => [ :name, :price ]
         }
       },
       :ignoring => :accents,

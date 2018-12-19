@@ -1,0 +1,42 @@
+.scrolling-wrapper {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  white-space: nowrap;
+  margin: 18px 0px;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+      display: none;
+    }
+
+  .card {
+    display: inline-block;
+    width: 32%;
+    margin-right: 10px;
+    user-select: none;
+    cursor: pointer;
+    transition: all 1s;
+    transform: scale(0.98);
+    will-change: transform;
+  }
+
+  .active {
+    background: rgba(255,255,255,0.3);
+    cursor: grabbing;
+    cursor: -webkit-grabbing;
+    transform: scale(1);
+  }
+}
+
+.ow {
+  text-overflow: ellipsis;
+  /* Required for text-overflow to do anything */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.scrolling-wrapper.active {
+  background: rgba(255,255,255,0.3);
+  cursor: grabbing;
+  cursor: -webkit-grabbing;
+  transform: scale(1);
+}

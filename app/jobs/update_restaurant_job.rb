@@ -26,8 +26,7 @@ class UpdateRestaurantJob < ApplicationJob
       island: ad["isla"].capitalize,
       mobile: ad["movil_principal"],
       longitude: ad["lon"],
-      latitude: ad["lat"],
-      featured: true
+      latitude: ad["lat"]
     )
     puts "Done! Updated #{restaurant.name}"
   end
