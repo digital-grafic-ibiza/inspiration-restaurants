@@ -1,0 +1,13 @@
+<% if @restaurants.present? %>
+  <%= render 'filter_form_formentera' %>
+  <div class="container index-container content">
+    <div class="row">
+      <% @restaurants.uniq(&:name).each do |r| %>
+      <div class="col-sm-12">
+        <%= render 'index-card', restaurant: r %>
+      </div>
+      <% end %>
+    </div>
+    <%= render 'shared/map' %>
+  </div>
+<% end %>
