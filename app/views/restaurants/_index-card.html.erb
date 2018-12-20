@@ -14,7 +14,7 @@
     <div class="card-body">
       <h2><%= restaurant.name %></h2>
       <p><%= truncate(restaurant.description, length: 100) %></p>
-      <p><%= restaurant.price %>, <%= restaurant.municipal %></p>
+      <p><%= restaurant.price %>, <%= restaurant.municipal %>, <%= restaurant.category %></p>
       <%= link_to 'See more', restaurant_path(restaurant) %>
       <p><% restaurant.tag_list.each do |tag| %>
         <%= link_to tag, tagged_path(tag: tag) %>
