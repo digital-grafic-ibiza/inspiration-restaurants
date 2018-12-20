@@ -90,8 +90,7 @@ class RestaurantsController < ApplicationController
       @restaurants = Restaurant.tagged_with(params[:tag])
       markers(@restaurants)
     else
-      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
-      markers(@restaurants)
+      filter(@restaurants)
     end
   end
 
@@ -182,6 +181,36 @@ class RestaurantsController < ApplicationController
     end
   end
 
+  def filter(restaurants)
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
+    if params[:tags].present? && params[:price] == "" && params[:municipal] == ""
+      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:price].present? && params[:tags] == "" && params[:municipal] == ""
+      @restaurants = @restaurants.where(price: params[:price])
+      markers(@restaurants)
+    elsif params[:municipal].present? && params[:tags] == "" && params[:price] == ""
+      @restaurants = @restaurants.where(municipal: params[:municipal])
+      markers(@restaurants)
+    elsif params[:tags].present? && params[:price].present? && params[:municipal] == ""
+      @restaurants = @restaurants.where(price: params[:price]).search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:tags].present? && params[:price] == "" && params[:municipal].present?
+      @restaurants = @restaurants.where(municipal: params[:municipal]).search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:tags] == "" && params[:price].present? && params[:municipal].present?
+      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price])
+      markers(@restaurants)
+    elsif params[:tags].present? && params[:price].present? && params[:municipal].present?
+      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price]).search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    elsif params[:tags].present?
+      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
+      markers(@restaurants)
+    else
+      @restaurants
+    end
+  end
 
   def filter_ibiza(restaurants)
     @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
