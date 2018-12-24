@@ -32,11 +32,21 @@ class RestaurantsController < ApplicationController
   end
 
   def index_ibiza
-    filter_ibiza(@restaurants)
+    @filter_ibiza = filter_ibiza(@restaurants)
+    if @filter_ibiza.nil? || @filter_ibiza.blank?
+      render :no_results
+    else
+      @filter_ibiza
+    end
   end
 
   def index_formentera
-    filter_formentera(@restaurants)
+    @filter_formentera = filter_formentera(@restaurants)
+    if @filter_formentera.nil? || @filter_formentera.blank?
+      render :no_results
+    else
+      @filter_formentera
+    end
   end
 
   def ibiza
@@ -49,15 +59,30 @@ class RestaurantsController < ApplicationController
   end
 
   def restaurant_ibiza
-    filter_ibiza(@restaurants)
+    @filter_ibiza = filter_ibiza(@restaurants)
+    if @filter_ibiza.nil? || @filter_ibiza.blank?
+      render :no_results
+    else
+      @filter_ibiza
+    end
   end
 
   def beach_restaurant_ibiza
-    filter_ibiza(@restaurants)
+    @filter_ibiza = filter_ibiza(@restaurants)
+    if @filter_ibiza.nil? || @filter_ibiza.blank?
+      render :no_results
+    else
+      @filter_ibiza
+    end
   end
 
   def cafe_ibiza
-    filter_ibiza(@restaurants)
+    @filter_ibiza = filter_ibiza(@restaurants)
+    if @filter_ibiza.nil? || @filter_ibiza.blank?
+      render :no_results
+    else
+      @filter_ibiza
+    end
   end
 
   def formentera
@@ -70,15 +95,30 @@ class RestaurantsController < ApplicationController
   end
 
   def restaurant_formentera
-    filter_formentera(results_formentera)
+    @filter_formentera = filter_formentera(@restaurants)
+    if @filter_formentera.nil? || @filter_formentera.blank?
+      render :no_results
+    else
+      @filter_formentera
+    end
   end
 
   def beach_restaurant_formentera
-    filter_formentera(@restaurants)
+    @filter_formentera = filter_formentera(@restaurants)
+    if @filter_formentera.nil? || @filter_formentera.blank?
+      render :no_results
+    else
+      @filter_formentera
+    end
   end
 
   def cafe_formentera
-    filter_formentera(@restaurants)
+    @filter_formentera = filter_formentera(@restaurants)
+    if @filter_formentera.nil? || @filter_formentera.blank?
+      render :no_results
+    else
+      @filter_formentera
+    end
   end
 
   def featured
@@ -90,7 +130,12 @@ class RestaurantsController < ApplicationController
       @restaurants = Restaurant.tagged_with(params[:tag])
       markers(@restaurants)
     else
-      filter(@restaurants)
+      @filter = filter(@restaurants)
+      if @filter.nil? || @filter.blank?
+        render :no_results
+      else
+        @filter
+      end
     end
   end
 
