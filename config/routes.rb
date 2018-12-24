@@ -1,8 +1,14 @@
 Rails.application.routes.draw do
+  get 'users/favorite'
+  get 'users/reservation'
+  get 'users/profile'
+  get 'users/edit'
+  get 'users/update_password'
   root to: 'restaurants#featured'
   get '/tagged', to: "restaurants#tagged", as: :tagged
   get 'index_ibiza', to: "restaurants#index_ibiza", as: :index_ibiza
   get 'index_formentera', to: "restaurants#index_formentera", as: :index_formentera
+  get '/profile', to: 'users#profile', as: :profile
   devise_for :users
 
   require "sidekiq/web"
