@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_12_24_112057) do
+ActiveRecord::Schema.define(version: 2018_12_26_173123) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_trgm"
@@ -36,6 +36,21 @@ ActiveRecord::Schema.define(version: 2018_12_24_112057) do
     t.string "checksum", null: false
     t.datetime "created_at", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "bookings", force: :cascade do |t|
+    t.string "full_name"
+    t.datetime "date"
+    t.datetime "time"
+    t.integer "number_of_persons"
+    t.string "phone_number"
+    t.text "special_requests"
+    t.bigint "user_id"
+    t.bigint "restaurant_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["restaurant_id"], name: "index_bookings_on_restaurant_id"
+    t.index ["user_id"], name: "index_bookings_on_user_id"
   end
 
   create_table "restaurants", force: :cascade do |t|
@@ -124,5 +139,7 @@ ActiveRecord::Schema.define(version: 2018_12_24_112057) do
     t.index ["voter_id", "voter_type", "vote_scope"], name: "index_votes_on_voter_id_and_voter_type_and_vote_scope"
   end
 
+  add_foreign_key "bookings", "restaurants"
+  add_foreign_key "bookings", "users"
   add_foreign_key "restaurants", "users"
 end

@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   end
 
   resources :restaurants do
+    resources :bookings, only: [ :new, :create ]
     collection do
       get 'featured', to: 'restaurants#featured'
       get 'ibiza', to: 'restaurants#ibiza'
@@ -28,5 +29,6 @@ Rails.application.routes.draw do
       put '/unvote', to: 'restaurants#unvote', as: :unvote
     end
   end
+
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 end

@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="row">
+    <div class="col-xs-6 col-sm-offset-3">
+      <div class="form-inputs">
+        <%= simple_form_for([@restaurant, @booking]) do |f| %>
+          <% if @booking.errors.any? %>
+            <ul>
+              <% @booking.errors.full_messages.each do |message|%>
+              <li>
+                <%= message %>
+              </li>
+              <% end %>
+            </ul>
+          <% end %>
+          <%= f.input :full_name %>
+          <%= f.input :date %>
+          <%= f.input :time %>
+          <%= f.input :number_of_persons %>
+          <%= f.input :phone_number %>
+          <%= f.input :special_requests %>
+      </div>
+      <div class="form-actions">
+        <%= f.submit class: "btn btn-success" %>
+        <%= link_to 'Back', restaurant_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+      <% end %>
+  </div>
+</div>
