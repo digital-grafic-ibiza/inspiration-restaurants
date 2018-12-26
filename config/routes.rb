@@ -1,9 +1,4 @@
 Rails.application.routes.draw do
-  get 'users/favorite'
-  get 'users/reservation'
-  get 'users/profile'
-  get 'users/edit'
-  get 'users/update_password'
   root to: 'restaurants#featured'
   get '/tagged', to: "restaurants#tagged", as: :tagged
   get 'index_ibiza', to: "restaurants#index_ibiza", as: :index_ibiza
@@ -27,6 +22,10 @@ Rails.application.routes.draw do
       get 'restaurant_formentera', to: 'restaurants#restaurant_formentera'
       get 'beach_restaurant_formentera', to: 'restaurants#beach_restaurant_formentera'
       get 'cafe_formentera', to: 'restaurants#cafe_formentera'
+    end
+    member do
+      put '/vote', to: 'restaurants#vote', as: :vote
+      put '/unvote', to: 'restaurants#unvote', as: :unvote
     end
   end
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html

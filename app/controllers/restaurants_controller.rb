@@ -15,7 +15,7 @@ class RestaurantsController < ApplicationController
     :index_ibiza,
     :index_formentera
   ]
-  before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_restaurant, only: [ :show, :edit, :update, :destroy, :vote, :unvote ]
 
   def index
     if params[:query].present?
@@ -137,6 +137,16 @@ class RestaurantsController < ApplicationController
         @filter
       end
     end
+  end
+
+  def vote
+    @restaurant.liked_by current_user
+    redirect_back fallback_location: root_path
+  end
+
+  def unvote
+    @restaurant.unliked_by current_user
+    redirect_back fallback_location: root_path
   end
 
   def show
