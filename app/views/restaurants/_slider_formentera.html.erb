@@ -3,7 +3,7 @@
     <h1><%= @es_calo.first.municipal %></h1>
     <div class="scrolling-wrapper">
       <% @es_calo.uniq(&:name).each do |r| %>
-        <%= render 'ibiza_index_card', restaurant: r %>
+        <%= render 'slider_index_card', restaurant: r %>
       <% end %>
     </div>
   <% end %>
@@ -11,7 +11,7 @@
     <h1><%= @san_francisco.first.municipal %></h1>
     <div class="scrolling-wrapper">
       <% @san_francisco.uniq(&:name).each do |r| %>
-        <%= render 'ibiza_index_card', restaurant: r %>
+        <%= render 'slider_index_card', restaurant: r %>
       <% end %>
     </div>
   <% end %>
@@ -19,7 +19,7 @@
     <h1><%= @la_savina.first.municipal %></h1>
     <div class="scrolling-wrapper">
       <% @la_savina.uniq(&:name).each do |r| %>
-        <%= render 'ibiza_index_card', restaurant: r %>
+        <%= render 'slider_index_card', restaurant: r %>
       <% end %>
     </div>
   <% end %>
@@ -27,7 +27,7 @@
     <h1><%= @es_pujols_sant_ferran.first.municipal %></h1>
     <div class="scrolling-wrapper">
       <% @es_pujols_sant_ferran.uniq(&:name).each do |r| %>
-        <%= render 'ibiza_index_card', restaurant: r %>
+        <%= render 'slider_index_card', restaurant: r %>
       <% end %>
     </div>
   <% end %>
