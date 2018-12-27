@@ -1,4 +1,3 @@
-
 function defaultOpen() {
   // Get the element with id="defaultOpen" and click on it
   document.getElementById("tabFavorites").click();
@@ -25,4 +24,22 @@ function openTab(evt, tabName) {
   evt.currentTarget.className += " active";
 }
 
-export { defaultOpen, openTab };
+const tabFavorites = document.getElementById("tabFavorites");
+tabFavorites.addEventListener("click", (event) => {
+  const clickEvent = event
+  const tabName = tabFavorites.name;
+  openTab(clickEvent, tabName);
+});
+
+const tabBookings = document.getElementById("tabBookings");
+tabBookings.addEventListener("click", (event) => {
+  const clickEvent = event
+  const tabName= tabBookings.name;
+  openTab(clickEvent, tabName);
+});
+defaultOpen();
+
+
+
+
+
