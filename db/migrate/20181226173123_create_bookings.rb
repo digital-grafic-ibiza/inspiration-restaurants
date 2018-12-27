@@ -2,6 +2,7 @@ class CreateBookings < ActiveRecord::Migration[5.2]
   def change
     create_table :bookings do |t|
       t.string :full_name
+      t.string :email
       t.datetime :date
       t.datetime :time
       t.integer :number_of_persons

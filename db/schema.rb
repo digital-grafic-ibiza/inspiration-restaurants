@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_12_26_173123) do
+ActiveRecord::Schema.define(version: 2018_12_27_191735) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_trgm"
@@ -40,6 +40,7 @@ ActiveRecord::Schema.define(version: 2018_12_26_173123) do
 
   create_table "bookings", force: :cascade do |t|
     t.string "full_name"
+    t.string "email"
     t.datetime "date"
     t.datetime "time"
     t.integer "number_of_persons"
@@ -121,6 +122,8 @@ ActiveRecord::Schema.define(version: 2018_12_26_173123) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "admin", default: false, null: false
+    t.string "first_name"
+    t.string "last_name"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
