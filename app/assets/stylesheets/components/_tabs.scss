@@ -37,3 +37,13 @@
   color: black;
 }
 /* Your tabs CSS code here */
+.tabcontent {
+  display: none;
+  animation: fadeEffect 1s;
+}
+
+/* Go from zero to full opacity */
+@keyframes fadeEffect {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}

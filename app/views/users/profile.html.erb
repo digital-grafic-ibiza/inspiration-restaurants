@@ -11,19 +11,19 @@
       <h1><%= @user.email %></h1>
     </div>
 
-    <!-- Insert your <div class="tabs"> here -->
+    <!-- Tab links -->
       <div class="tabs">
-        <a class="tab active" href="#">
+        <a id="defaultOpen" class="tab tablinks active" href="#" onclick="openTab(event, 'Favorites')">
           <h3>Favorites</h3>
         </a>
-        <a class="tab" href="#">
+        <a class="tab tablinks" href="#" onclick="openTab(event, 'Bookings')">
           <h3>Bookings</h3>
         </a>
       </div>
     </div>
   </div>
-  <!-- insert your profile header -->
-  <div class="product-wrapper">
+  <!-- Tab content - Favorites -->
+  <div id="Favorites" class="product-wrapper tabcontent">
     <div class="container">
       <% if current_user.votes.up.votables.present? %>
         <% current_user.votes.up.votables.each do |restaurant| %>
@@ -45,3 +45,60 @@
       <% else %>
         <h1 class="text-center">This list is empty.</h1>
       <% end %>
+    </div>
+  </div>
+  <!-- Tab content - Bookings -->
+  <div id="Bookings" class="product-wrapper tabcontent">
+    <div class="container">
+      <% if current_user.bookings.present? %>
+        <% current_user.bookings.each do |booking| %>
+          <div class="product">
+            <!-- You product code here -->
+            <% if booking.restaurant.images.present? %>
+              <img src="<%= rails_blob_url(booking.restaurant.images.first) %>" alt="kudoz" class="product-image">
+            <% else %>
+              <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+            <% end %>
+            <div class="product-body">
+              <h3><%= booking.restaurant.name %></h3>
+              <p>Name: <%= booking.full_name %></p>
+              <p>Date: <%= booking.date.strftime(" %A, %b %Y") %></p>
+              <p>Time: <%= booking.time.strftime(" %l:%M %p") %></p>
+              <p>Number Of Persons: <%= booking.number_of_persons %></p>
+              <p>Special Requests: <%= booking.special_requests %></p>
+              <p><%= link_to 'See more', restaurant_path(booking.restaurant) %></p>
+              <p><%= link_to "Remove booking", restaurant_booking_path(@user, booking), method: :delete, data: { confirm: "Are you sure?" } %></p>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <h1 class="text-center">This list is empty.</h1>
+      <% end %>
+    </div>
+  </div>
+
+<script>
+  // Get the element with id="defaultOpen" and click on it
+  document.getElementById("defaultOpen").click();
+
+  function openTab(evt, tabName) {
+    // Declare all variables
+    var i, tabcontent, tablinks;
+
+    // Get all elements with class="tabcontent" and hide them
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+      tabcontent[i].style.display = "none";
+    }
+
+    // Get all elements with class="tablinks" and remove the class "active"
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+      tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the current tab, and add an "active" class to the button that opened the tab
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+  }
+</script>
