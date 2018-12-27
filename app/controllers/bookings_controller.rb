@@ -18,18 +18,19 @@ class BookingsController < ApplicationController
     @booking.user = current_user
     @booking.restaurant = Restaurant.find(params[:restaurant_id])
     if @booking.save
-      redirect_to restaurant_path(params[:restaurant_id])
+      redirect_to profile_path
     else
       render :new
     end
   end
 
   def edit
+    @restaurant = Restaurant.find(params[:restaurant_id])
   end
 
   def update
     if @booking.update(booking_params)
-      redirect_to restaurant_path(params[:restaurant_id])
+      redirect_to profile_path
     else
       render :edit
     end
@@ -53,7 +54,8 @@ class BookingsController < ApplicationController
       :time,
       :number_of_persons,
       :phone_number,
-      :special_requests
+      :special_requests,
+      :email
     )
   end
 end

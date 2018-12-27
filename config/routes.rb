@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   end
 
   resources :restaurants do
-    resources :bookings, only: [ :new, :create, :destroy ]
+    resources :bookings, only: [ :new, :create, :edit, :update, :destroy ]
     collection do
       get 'featured', to: 'restaurants#featured'
       get 'ibiza', to: 'restaurants#ibiza'
