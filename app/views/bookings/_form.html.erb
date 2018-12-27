@@ -13,15 +13,15 @@
             </ul>
           <% end %>
           <%= f.input :full_name %>
-          <%= f.input :date %>
-          <%= f.input :time %>
+          <%= f.input :date, as: :date %>
+          <%= f.input :time, as: :time %>
           <%= f.input :number_of_persons %>
           <%= f.input :phone_number %>
           <%= f.input :special_requests %>
       </div>
       <div class="form-actions">
         <%= f.submit class: "btn btn-success" %>
-        <%= link_to 'Back', restaurant_path, class: "btn btn-primary" %>
+        <%= link_to 'Back', restaurant_path(@restaurant), class: "btn btn-primary" %>
       </div>
     </div>
       <% end %>
