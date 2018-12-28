@@ -3,21 +3,13 @@
     <div class="col-xs-6 col-sm-offset-3">
       <div class="form-inputs">
         <%= simple_form_for([@restaurant, @booking]) do |f| %>
-          <% if @booking.errors.any? %>
-            <ul>
-              <% @booking.errors.full_messages.each do |message|%>
-              <li>
-                <%= message %>
-              </li>
-              <% end %>
-            </ul>
-          <% end %>
-          <%= f.input :full_name %>
-          <%= f.input :email %>
+          <%= render 'layouts/error_messages', object: f.object %>
+          <%= f.input :full_name, input_html: {value: current_user.first_name + " " + current_user.last_name }, as: :hidden %>
+          <%= f.input :email, input_html: { value: current_user.email }, as: :hidden %>
           <%= f.input :date, as: :date %>
           <%= f.input :time, as: :time %>
           <%= f.input :number_of_persons %>
-          <%= f.input :phone_number %>
+          <%= f.input :phone_number, as: :tel %>
           <%= f.input :special_requests %>
       </div>
       <div class="form-actions">

@@ -1,5 +1,6 @@
 class BookingsController < ApplicationController
   before_action :set_booking, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_restaurant, only: [ :new, :create, :edit, :update ]
 
   def index
     @bookings = Booking.all.order(:date)
@@ -25,7 +26,6 @@ class BookingsController < ApplicationController
   end
 
   def edit
-    @restaurant = Restaurant.find(params[:restaurant_id])
   end
 
   def update
@@ -45,6 +45,10 @@ class BookingsController < ApplicationController
 
   def set_booking
     @booking = Booking.find(params[:id])
+  end
+
+  def set_restaurant
+    @restaurant = Restaurant.find(params[:restaurant_id])
   end
 
   def booking_params

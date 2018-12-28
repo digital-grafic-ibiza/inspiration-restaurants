@@ -59,8 +59,8 @@
 <!-- Tab content - Bookings -->
 <div id="Bookings" class="product-wrapper tabcontent">
   <div class="container">
-    <% if current_user.bookings.select { |b| b.date >= Time.now }.present? %>
-      <% current_user.bookings.select { |b| b.date >= Time.now }.each do |booking| %>
+    <% if current_user.bookings.select { |b| b.date >= Date.today }.present? %>
+      <% current_user.bookings.select { |b| b.date >= Date.today }.each do |booking| %>
         <div class="product">
           <!-- You product code here -->
           <% if booking.restaurant.images.present? %>
@@ -90,8 +90,8 @@
 <!-- Tab content - Old Bookings -->
 <div id="OldBookings" class="product-wrapper tabcontent">
   <div class="container">
-    <% if current_user.bookings.select { |b| b.date < Time.now }.present? %>
-      <% current_user.bookings.select { |b| b.date < Time.now }.each do |booking| %>
+    <% if current_user.bookings.select { |b| b.date < Date.today }.present? %>
+      <% current_user.bookings.select { |b| b.date < Date.today }.each do |booking| %>
         <div class="product">
           <!-- You product code here -->
           <% if booking.restaurant.images.present? %>
