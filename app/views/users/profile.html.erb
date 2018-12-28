@@ -108,8 +108,6 @@
             <p>Number Of Persons: <%= booking.number_of_persons %></p>
             <p>Special Requests: <%= booking.special_requests %></p>
             <p><%= link_to 'See Restaurant', restaurant_path(booking.restaurant) %></p>
-            <p><%= link_to "Edit Booking", edit_restaurant_booking_path(@user, booking) %></p>
-            <p><%= link_to "Delete Booking", restaurant_booking_path(@user, booking), method: :delete, data: { confirm: "Are you sure?" } %></p>
           </div>
         </div>
       <% end %>

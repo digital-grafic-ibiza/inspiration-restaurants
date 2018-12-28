@@ -19,7 +19,7 @@ class Booking < ApplicationRecord
 
   def time_cannot_be_in_the_past
     now_in_2_hours = Time.now + 120.minutes
-    if time.present? && time.strftime( '%l %M' ) < now_in_2_hours.strftime( '%l %M' )
+    if time.present? && time.utc.strftime( '%l %M' ) < now_in_2_hours.utc.strftime( '%l %M' )
       errors.add(:time, "must be at least 2 hours in the future")
     end
   end
