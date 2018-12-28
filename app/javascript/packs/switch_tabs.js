@@ -31,6 +31,13 @@ tabFavorites.addEventListener("click", (event) => {
   openTab(clickEvent, tabName);
 });
 
+const tabOldBookings = document.getElementById("tabOldBookings");
+tabOldBookings.addEventListener("click", (event) => {
+  const clickEvent = event
+  const tabName= tabOldBookings.name;
+  openTab(clickEvent, tabName);
+});
+
 const tabBookings = document.getElementById("tabBookings");
 tabBookings.addEventListener("click", (event) => {
   const clickEvent = event
