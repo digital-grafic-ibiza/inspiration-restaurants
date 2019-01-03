@@ -5,11 +5,17 @@
 .alert {
   margin: 0;
   text-align: center;
-  color: white;
+  color: black;
 }
 .alert-info {
   background: $green;
 }
 .alert-warning {
   background: $red;
+}
+
+.alert-danger {
+  background-color: #ecaeae;
+  border-color: #ebccd1;
+  color: black;
 }

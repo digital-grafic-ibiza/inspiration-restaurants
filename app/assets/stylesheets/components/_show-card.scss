@@ -1,5 +1,4 @@
 .card-body {
-
   padding-left: 15px;
   margin-top: 15px 0px;
   margin: 15px 0px;
@@ -18,4 +17,17 @@
 .photo-card {
   height: 175px;
   margin-top: 10px;
+}
+
+.show-card-star {
+  position: absolute;
+  left: 175px;
+  bottom: -8px;
+}
+
+.add-favorite {
+  margin-top: 0px;
+  position: relative;
+  left: 310px;
+  top: 4px;
 }

@@ -1,0 +1,120 @@
+<div class="profile-header-wrapper">
+  <div class="container profile-header-container text-center">
+
+    <!-- Avatar and username -->
+    <% if Time.now < Time.now.beginning_of_day + 13.hours  %>
+      <h1>Good Morning, Mr. <%= @user.last_name %></h1>
+    <% elsif Time.now >= Time.now.beginning_of_day + 13.hours && Time.now < Time.now.beginning_of_day + 17.hours%>
+      <h1>Good Afternoon, Mr. <%= @user.last_name %></h1>
+    <% else %>
+      <h1>Good Evening, Mr. <%= @user.last_name %></h1>
+    <% end %>
+    <div class="profile-header-infos">
+      <% if current_user.avatar.attached? %>
+        <%= image_tag current_user.avatar, class: "avatar dropdown-toggle", id: "navbar-wagon-menu", "data-toggle" => "dropdown" %>
+      <% else %>
+        <%= image_tag "avatar_owen", class: "avatar dropdown-toggle", id: "navbar-wagon-menu", "data-toggle" => "dropdown" %>
+      <% end %>
+    </div>
+
+  <!-- Tab links -->
+    <div class="tabs">
+      <a id="tabFavorites" class="tab tablinks active" href="#" name="Favorites">
+        <h3>Favorites</h3>
+      </a>
+      <a id="tabBookings" class="tab tablinks" href="#" name="Bookings">
+        <h3>Bookings</h3>
+      </a>
+      <a id="tabOldBookings" class="tab tablinks" href="#" name="OldBookings">
+        <h3>Past Bookings</h3>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- Tab content - Favorites -->
+<div id="Favorites" class="product-wrapper tabcontent">
+  <div class="container">
+    <% if current_user.votes.up.votables.present? %>
+      <% current_user.votes.up.votables.uniq(&:name).each do |restaurant| %>
+        <div class="product">
+          <!-- You product code here -->
+          <% if restaurant.images.present? %>
+            <img src="<%= rails_blob_url(restaurant.images.first) %>" alt="kudoz" class="product-image">
+          <% else %>
+            <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+          <% end %>
+          <div class="product-body">
+            <h3><%= restaurant.name %></h3>
+            <p><%= restaurant.description %></p>
+            <p><%= link_to 'See more', restaurant_path(restaurant) %></p>
+            <p><%= link_to "Remove", unvote_restaurant_path(restaurant), method: :put %></p>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <h1 class="text-center">This list is empty.</h1>
+    <% end %>
+  </div>
+</div>
+<!-- Tab content - Bookings -->
+<div id="Bookings" class="product-wrapper tabcontent">
+  <div class="container">
+    <% if current_user.bookings.select { |b| b.date >= Date.today }.present? %>
+      <% current_user.bookings.select { |b| b.date >= Date.today }.each do |booking| %>
+        <div class="product">
+          <!-- You product code here -->
+          <% if booking.restaurant.images.present? %>
+            <img src="<%= rails_blob_url(booking.restaurant.images.first) %>" alt="kudoz" class="product-image">
+          <% else %>
+            <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+          <% end %>
+          <div class="product-body">
+            <h3><%= booking.restaurant.name %></h3>
+            <p>Name: <%= booking.full_name %></p>
+            <p>Email: <%= booking.email %></p>
+            <p>Date: <%= booking.date.strftime("%A, %b %e, %Y") %></p>
+            <p>Time: <%= booking.time.strftime(" %l:%M %p") %></p>
+            <p>Number Of Persons: <%= booking.number_of_persons %></p>
+            <p>Special Requests: <%= booking.special_requests %></p>
+            <p><%= link_to 'See Restaurant', restaurant_path(booking.restaurant) %></p>
+            <p><%= link_to "Edit Booking", edit_restaurant_booking_path(@user, booking) %></p>
+            <p><%= link_to "Delete Booking", restaurant_booking_path(@user, booking), method: :delete, data: { confirm: "Are you sure?" } %></p>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <h1 class="text-center">This list is empty.</h1>
+    <% end %>
+  </div>
+</div>
+<!-- Tab content - Old Bookings -->
+<div id="OldBookings" class="product-wrapper tabcontent">
+  <div class="container">
+    <% if current_user.bookings.select { |b| b.date < Date.today }.present? %>
+      <% current_user.bookings.select { |b| b.date < Date.today }.each do |booking| %>
+        <div class="product">
+          <!-- You product code here -->
+          <% if booking.restaurant.images.present? %>
+            <img src="<%= rails_blob_url(booking.restaurant.images.first) %>" alt="kudoz" class="product-image">
+          <% else %>
+            <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+          <% end %>
+          <div class="product-body">
+            <h3><%= booking.restaurant.name %></h3>
+            <p>Name: <%= booking.full_name %></p>
+            <p>Email: <%= booking.email %></p>
+            <p>Date: <%= booking.date.strftime("%A, %b %e, %Y") %></p>
+            <p>Time: <%= booking.time.strftime(" %l:%M %p") %></p>
+            <p>Number Of Persons: <%= booking.number_of_persons %></p>
+            <p>Special Requests: <%= booking.special_requests %></p>
+            <p><%= link_to 'See Restaurant', restaurant_path(booking.restaurant) %></p>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <h1 class="text-center">This list is empty.</h1>
+    <% end %>
+  </div>
+</div>
+
+<%= javascript_pack_tag "switch_tabs" %>

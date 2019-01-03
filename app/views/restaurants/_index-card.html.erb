@@ -7,6 +7,15 @@
       <p><% restaurant.tag_list.each do |tag| %>
         <%= link_to tag, tagged_path(tag: tag) %>
       <% end %></p>
+      <% if restaurant.votes_for.size > 0 %>
+          <%= link_to(unvote_restaurant_path(restaurant), method: :put, class: "card-star") do %>
+            <%= image_tag "favorite-unvote", alt: "favorite-unvote" %>
+          <% end %>
+      <% else %>
+        <%= link_to(vote_restaurant_path(restaurant), method: :put, class: "card-star") do %>
+          <%= image_tag "favorite-vote", alt: "favorite-vote" %>
+        <% end %>
+      <% end %>
     </div>
   </div>
 <% else %>
@@ -19,6 +28,15 @@
       <p><% restaurant.tag_list.each do |tag| %>
         <%= link_to tag, tagged_path(tag: tag) %>
       <% end %></p>
+      <% if restaurant.votes_for.size > 0 %>
+          <%= link_to(unvote_restaurant_path(restaurant), method: :put, class: "card-star") do %>
+            <%= image_tag "favorite-unvote", alt: "favorite-unvote" %>
+          <% end %>
+      <% else %>
+        <%= link_to(vote_restaurant_path(restaurant), method: :put, class: "card-star") do %>
+          <%= image_tag "favorite-vote", alt: "favorite-vote" %>
+        <% end %>
+      <% end %>
     </div>
   </div>
 <% end %>

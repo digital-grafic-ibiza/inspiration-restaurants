@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   get '/tagged', to: "restaurants#tagged", as: :tagged
   get 'index_ibiza', to: "restaurants#index_ibiza", as: :index_ibiza
   get 'index_formentera', to: "restaurants#index_formentera", as: :index_formentera
+  get '/profile', to: 'users#profile', as: :profile
   devise_for :users
 
   require "sidekiq/web"
@@ -11,6 +12,7 @@ Rails.application.routes.draw do
   end
 
   resources :restaurants do
+    resources :bookings, only: [ :new, :create, :edit, :update, :destroy ]
     collection do
       get 'featured', to: 'restaurants#featured'
       get 'ibiza', to: 'restaurants#ibiza'
@@ -22,6 +24,11 @@ Rails.application.routes.draw do
       get 'beach_restaurant_formentera', to: 'restaurants#beach_restaurant_formentera'
       get 'cafe_formentera', to: 'restaurants#cafe_formentera'
     end
+    member do
+      put '/vote', to: 'restaurants#vote', as: :vote
+      put '/unvote', to: 'restaurants#unvote', as: :unvote
+    end
   end
+
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 end
