@@ -23,7 +23,8 @@ Restaurant.destroy_all
 puts 'Destroying users'
 User.destroy_all
 puts 'Creating admin user'
-user = User.first_or_initialize(email: "admin@admin.com", password: "admin1", admin: true)
+user = User.first_or_initialize(email: "admin@admin.com", password: "admin1", first_name: "Owen", last_name: "Moss", admin: true)
+user.avatar.attach(io: File.open("app/assets/images/avatar_owen.jpg"), filename: "avatar_owen.jpg")
 user.save
 
 
