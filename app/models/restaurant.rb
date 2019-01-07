@@ -10,6 +10,13 @@ class Restaurant < ApplicationRecord
   after_validation :reverse_geocode
   after_validation :save_city_zipcode, :assign_zipcode_to_municipal
 
+
+  enum price: [:cheap, :moderate, :expensive]
+
+  scope :price, -> (price) { where price: price }
+  scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
+  scope :keyword, -> (keyword) { where("name like ?", "%#{keyword}%") }
+
   def save_city_zipcode
     self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
   end
@@ -44,7 +51,7 @@ class Restaurant < ApplicationRecord
   # Validations
   validates :name, presence: true, length: { minimum: 2 }
   validates :island, inclusion: { in: ["Ibiza", "Formentera"] }
-  validates :price, inclusion: { in: ["€", "€€", "€€€"] }
+  validates :price, numericality: true
   validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
     message: "only allows url links" } , allow_blank: true, presence: false
   validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }

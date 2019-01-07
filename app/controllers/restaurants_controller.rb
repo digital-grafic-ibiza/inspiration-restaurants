@@ -18,17 +18,24 @@ class RestaurantsController < ApplicationController
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy, :vote, :unvote ]
 
   def index
-    if params[:query].present?
-      if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query]).present?
-        @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query])
-        markers(@restaurants)
-      else
-        render :no_results_search
-      end
-    else
-      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
+    @restaurants = Restaurant.where(nil) # creates an anonymous scope
+    filtering_params(params).each do |key, value|
+      @restaurants = @restaurants.public_send(key, value) if value.present?
       markers(@restaurants)
     end
+
+
+    # if params[:query].present?
+    #   if @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query]).present?
+    #     @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query])
+    #     markers(@restaurants)
+    #   else
+    #     render :no_results_search
+    #   end
+    # else
+    #   @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).all.order(:name)
+    #   markers(@restaurants)
+    # end
   end
 
   def index_ibiza
@@ -309,6 +316,10 @@ class RestaurantsController < ApplicationController
     else
       results_ibiza
     end
+  end
+
+  def filtering_params(params)
+    params.slice(:price, :keyword, :municipal, tag_list: [])
   end
 
   def restaurant_params
