@@ -1,16 +1,22 @@
-<div class="container index-container content" style="margin-bottom: 0px;">
-  <div class="row">
-    <div class="col-sm-12">
-      <form action="" class="form-inline">
-        <div class="form-group">
-          <%= form_tag index_ibiza_path, method: :post do %>
-            <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: true %>
-            <%= select_tag :price, options_for_select([ "€", "€€", "€€€"]), include_blank: true %>
-            <%= select_tag :municipal, options_for_select([ "Es Caló de Sant Agustí", "San Francisco Javier", "La Savina", "Es Pujols / Sant Ferran de Ses Roques", "El Pilar de La Mola" ]), include_blank: true %>
-            <%= submit_tag "Filter" %>
-          <% end %>
-        </div>
-      </form>
+<div class="filterbar-wagon">
+  <div class="dropdown">
+    <button class="filterBtn btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      Type Of Restaurant
+    </button>
+    <div class="dropdown-menu filterDropdown" aria-labelledby="dropdownMenuButton">
+      <%= link_to 'Restaurant', restaurant_formentera_restaurants_path, class: 'btn btn-success', style: 'width: 240px;'%>
+      <%= link_to 'Beach Club', beach_restaurant_formentera_restaurants_path, class: 'btn btn-success', style: 'width: 240px;'%>
+      <%= link_to 'Cafe', cafe_formentera_restaurants_path, class: 'btn btn-success', style: 'width: 240px;'%>
     </div>
   </div>
+  <form action="" class="form-inline">
+    <div class="form-group">
+      <%= form_tag index_ibiza_path, method: :post do %>
+        <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), prompt: "Type Of Food"%>
+        <%= select_tag :price, options_for_select([ "€", "€€", "€€€"]), prompt: "Price" %>
+        <%= select_tag :municipal, options_for_select([ "Es Caló de Sant Agustí", "San Francisco Javier", "La Savina", "Es Pujols / Sant Ferran de Ses Roques", "El Pilar de La Mola" ]), prompt: "Area"%>
+        <%= submit_tag "Filter" %>
+      <% end %>
+    </div>
+  </form>
 </div>
