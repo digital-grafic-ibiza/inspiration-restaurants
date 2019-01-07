@@ -32,30 +32,15 @@ class RestaurantsController < ApplicationController
   end
 
   def index_ibiza
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
+    markers(@restaurants)
     @filter_ibiza = filter_ibiza(@restaurants)
-    if @filter_ibiza.nil? || @filter_ibiza.blank?
-      render :no_results
-    else
-      @filter_ibiza
-    end
   end
 
   def index_formentera
+    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera')
+    markers(@restaurants)
     @filter_formentera = filter_formentera(@restaurants)
-    if @filter_formentera.nil? || @filter_formentera.blank?
-      render :no_results
-    else
-      @filter_formentera
-    end
-  end
-
-  def ibiza
-    @restaurants = Restaurant.where(featured: true)
-    @ibiza_town = Restaurant.where(zipcode: "07800") || Restaurant.where(geo_city: 'Ibiza Town')
-    @santa_eulalia = Restaurant.where(zipcode: ["07840", "07849"])
-    @san_jose = Restaurant.where(zipcode: ["07817", "07818", "07829", "07830", "E-07830", "07839"])
-    @san_antonio = Restaurant.where(zipcode: ["07820", "07816"])
-    @san_juan = Restaurant.where(zipcode: ["07240", "07810", "07815"])
   end
 
   def restaurant_ibiza
@@ -83,15 +68,6 @@ class RestaurantsController < ApplicationController
     else
       @filter_ibiza
     end
-  end
-
-  def formentera
-    @restaurants = Restaurant.where(featured: true)
-    @es_calo = Restaurant.where(zipcode: ["07872"])
-    @san_francisco = Restaurant.where(zipcode: ["07860"])
-    @la_savina = Restaurant.where(zipcode: ["07870"])
-    @es_pujols_sant_ferran = Restaurant.where(zipcode: ["07871"])
-    @el_pilar = Restaurant.where(zipcode: ["07872"])
   end
 
   def restaurant_formentera

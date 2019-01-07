@@ -15,8 +15,6 @@ Rails.application.routes.draw do
     resources :bookings, only: [ :new, :create, :edit, :update, :destroy ]
     collection do
       get 'featured', to: 'restaurants#featured'
-      get 'ibiza', to: 'restaurants#ibiza'
-      get 'formentera', to: 'restaurants#formentera'
       get 'restaurant_ibiza', to: 'restaurants#restaurant_ibiza'
       get 'beach_restaurant_ibiza', to: 'restaurants#beach_restaurant_ibiza'
       get 'cafe_ibiza', to: 'restaurants#cafe_ibiza'
