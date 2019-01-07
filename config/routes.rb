@@ -16,7 +16,7 @@ Rails.application.routes.draw do
     collection do
       get 'featured', to: 'restaurants#featured'
       get 'restaurant_ibiza', to: 'restaurants#restaurant_ibiza'
-      get 'beach_restaurant_ibiza', to: 'restaurants#beach_restaurant_ibiza'
+      get 'beach_club_ibiza', to: 'restaurants#beach_club_ibiza'
       get 'cafe_ibiza', to: 'restaurants#cafe_ibiza'
       get 'restaurant_formentera', to: 'restaurants#restaurant_formentera'
       get 'beach_restaurant_formentera', to: 'restaurants#beach_restaurant_formentera'
