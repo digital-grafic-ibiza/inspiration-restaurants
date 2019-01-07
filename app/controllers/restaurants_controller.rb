@@ -34,25 +34,24 @@ class RestaurantsController < ApplicationController
   def index_ibiza
     @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
     markers(@restaurants)
-    @filter_ibiza = filter_ibiza(@restaurants)
   end
 
   def restaurant_ibiza
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: 'restaurant')
+    restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
+    @restaurants = restaurants.where(category: "restaurant")
     markers(@restaurants)
-    @filter_ibiza_restaurants = filter_ibiza_restaurants(@restaurants)
   end
 
-  def beach_restaurant_ibiza
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: 'beach club')
+  def beach_club_ibiza
+    restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
+    @restaurants = restaurants.where(category: "beach club")
     markers(@restaurants)
-    @filter_ibiza_beach_clubs = filter_ibiza_beach_clubs(@restaurants)
   end
 
   def cafe_ibiza
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: 'cafe')
+    restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
+    @restaurants = restaurants.where(category: "cafe")
     markers(@restaurants)
-    @filter_ibiza_cafes = filter_ibiza_cafes(@restaurants)
   end
 
   def index_formentera
