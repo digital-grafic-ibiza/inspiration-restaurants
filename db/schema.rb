@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_12_27_191735) do
+ActiveRecord::Schema.define(version: 2019_01_07_183510) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_trgm"
@@ -64,7 +64,6 @@ ActiveRecord::Schema.define(version: 2018_12_27_191735) do
     t.string "twitter"
     t.boolean "featured"
     t.boolean "active"
-    t.string "price"
     t.integer "rating"
     t.float "longitude"
     t.float "latitude"
@@ -85,6 +84,7 @@ ActiveRecord::Schema.define(version: 2018_12_27_191735) do
     t.bigint "api_id"
     t.string "zipcode"
     t.string "municipal"
+    t.integer "price", default: 0
     t.index ["user_id"], name: "index_restaurants_on_user_id"
   end
 
