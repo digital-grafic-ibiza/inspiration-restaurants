@@ -1,15 +1,6 @@
 <div class="filterbar-wagon">
-  <div class="dropdown">
-    <button class="filterBtn btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-      Type Of Restaurant
-    </button>
-    <div class="dropdown-menu filterDropdown" aria-labelledby="dropdownMenuButton">
-      <%= link_to 'Restaurant', restaurant_ibiza_restaurants_path, class: 'btn btn-success', style: 'width: 240px;'%>
-      <%= link_to 'Beach Club', beach_club_ibiza_restaurants_path, class: 'btn btn-success', style: 'width: 240px;'%>
-      <%= link_to 'Cafe', cafe_ibiza_restaurants_path, class: 'btn btn-success', style: 'width: 240px;'%>
-    </div>
-  </div>
   <%= form_tag "/restaurants", method: :get do  %>
+  <%= select_tag :category, options_for_select([ "restaurant", "beach club", "cafe" ], params[:category]), include_blank: "Type Of Restaurant"%>
     <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: "Type Of Food"%>
     <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price" %>
     <%= select_tag :municipal, options_for_select([ "Ibiza", "Santa Eulalia del Río", "San José", "San Antonio Abad", "San Juan Bautista" ], params[:municipal]), include_blank: "Municipal"%>

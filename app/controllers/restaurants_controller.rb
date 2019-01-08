@@ -310,7 +310,7 @@ class RestaurantsController < ApplicationController
   end
 
   def filtering_params(params)
-    params.slice(:price, :keyword, :municipal, tag_list: [])
+    params.slice(:price, :keyword, :municipal, :category)
   end
 
   def restaurant_params
