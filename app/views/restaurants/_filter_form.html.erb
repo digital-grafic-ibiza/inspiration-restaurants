@@ -1,9 +1,24 @@
-<div class="filterbar-wagon">
-  <%= form_tag "/restaurants", method: :get do  %>
-  <%= select_tag :category, options_for_select([ "restaurant", "beach club", "cafe" ], params[:category]), include_blank: "Type Of Restaurant"%>
-    <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: "Type Of Food"%>
-    <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price" %>
-    <%= select_tag :municipal, options_for_select([ "Ibiza", "Santa Eulalia del Río", "San José", "San Antonio Abad", "San Juan Bautista" ], params[:municipal]), include_blank: "Municipal"%>
-    <%= submit_tag "Search" %>
-  <% end %>
-</div>
+<% if params[:island] == "Ibiza" %>
+  <div class="filterbar-wagon">
+    <%= form_tag "/restaurants", method: :get do  %>
+    <%= select_tag :island, options_for_select([ "Ibiza", "Formentera" ], params[:island]), include_blank: "Island"%>
+    <%= select_tag :category, options_for_select([ "restaurant", "beach club", "cafe" ], params[:category]), include_blank: "Type Of Restaurant"%>
+      <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: "Type Of Food"%>
+      <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price" %>
+      <%= select_tag :municipal, options_for_select([ "Ibiza", "Santa Eulalia del Río", "San José", "San Antonio Abad", "San Juan Bautista" ], params[:municipal]), include_blank: "Municipal"%>
+      <%= submit_tag "Search" %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="filterbar-wagon">
+    <%= form_tag "/restaurants", method: :get do  %>
+    <%= select_tag :island, options_for_select([ "Ibiza", "Formentera" ], params[:island]), include_blank: "Island"%>
+    <%= select_tag :category, options_for_select([ "restaurant", "beach club", "cafe" ], params[:category]), include_blank: "Type Of Restaurant"%>
+      <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: "Type Of Food"%>
+      <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price" %>
+      <%= select_tag :municipal, options_for_select([ "Es Caló de Sant Agustí", "San Francisco Javier", "La Savina", "Es Pujols / Sant Ferran de Ses Roques", "El Pilar de La Mola" ], params[:municipal]), include_blank: "Municipal"%>
+      <%= submit_tag "Search" %>
+    <% end %>
+  </div>
+<% end %>
+

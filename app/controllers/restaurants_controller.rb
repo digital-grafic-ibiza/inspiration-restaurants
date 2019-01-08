@@ -29,47 +29,6 @@ class RestaurantsController < ApplicationController
     end
   end
 
-  def index_ibiza
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
-    markers(@restaurants)
-  end
-
-  def restaurant_ibiza
-    restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
-    @restaurants = restaurants.where(category: "restaurant")
-    markers(@restaurants)
-  end
-
-  def beach_club_ibiza
-    restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
-    @restaurants = restaurants.where(category: "beach club")
-    markers(@restaurants)
-  end
-
-  def cafe_ibiza
-    restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
-    @restaurants = restaurants.where(category: "cafe")
-    markers(@restaurants)
-  end
-
-  def index_formentera
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera')
-    markers(@restaurants)
-    @filter_formentera = filter_formentera(@restaurants)
-  end
-
-  def restaurant_formentera
-
-  end
-
-  def beach_restaurant_formentera
-
-  end
-
-  def cafe_formentera
-
-  end
-
   def featured
     @restaurants = Restaurant.where(featured: true)
   end
@@ -143,174 +102,19 @@ class RestaurantsController < ApplicationController
     @restaurant = Restaurant.find(params[:id])
   end
 
-  def results_ibiza
-    if params[:query].present?
-      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: params[:query])
-      markers(@restaurants)
-    end
-  end
-
-  def results_formentera
-    if params[:query].present?
-      @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Formentera').where(category: params[:query])
-      markers(@restaurants)
-    end
-  end
-
   def markers(restaurants)
-    if @restaurants
-      @markers = @restaurants.map do |restaurant|
-        {
-         lng: restaurant.longitude,
-         lat: restaurant.latitude,
-         infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
-        }
-      end
-    elsif @restaurants_ibiza
-      @markers = @restaurants_ibiza.map do |restaurant|
-        {
-         lng: restaurant.longitude,
-         lat: restaurant.latitude,
-         infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
-        }
-      end
-    else
-       @markers = @restaurants_formentera.map do |restaurant|
-        {
-         lng: restaurant.longitude,
-         lat: restaurant.latitude,
-         infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
-        }
-      end
-    end
-  end
-
-  def filter_ibiza(restaurants)
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza')
-    if params[:tags].present? && params[:price] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:price].present? && params[:tags] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:municipal].present? && params[:tags] == "" && params[:price] == ""
-      @restaurants = @restaurants.where(municipal: params[:municipal])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price] == "" && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags] == "" && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present?
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    else
-      results_ibiza
-    end
-  end
-
-  def filter_ibiza_restaurants(restaurants)
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: 'restaurant')
-    if params[:tags].present? && params[:price] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:price].present? && params[:tags] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:municipal].present? && params[:tags] == "" && params[:price] == ""
-      @restaurants = @restaurants.where(municipal: params[:municipal])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price] == "" && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags] == "" && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present?
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    else
-      results_ibiza
-    end
-  end
-
-  def filter_ibiza_beach_clubs(restaurants)
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: 'beach club')
-    if params[:tags].present? && params[:price] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:price].present? && params[:tags] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:municipal].present? && params[:tags] == "" && params[:price] == ""
-      @restaurants = @restaurants.where(municipal: params[:municipal])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price] == "" && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags] == "" && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present?
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    else
-      results_ibiza
-    end
-  end
-
-  def filter_ibiza_cafes(restaurants)
-    @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).where(island: 'Ibiza').where(category: 'cafe')
-    if params[:tags].present? && params[:price] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:price].present? && params[:tags] == "" && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:municipal].present? && params[:tags] == "" && params[:price] == ""
-      @restaurants = @restaurants.where(municipal: params[:municipal])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal] == ""
-      @restaurants = @restaurants.where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price] == "" && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags] == "" && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price])
-      markers(@restaurants)
-    elsif params[:tags].present? && params[:price].present? && params[:municipal].present?
-      @restaurants = @restaurants.where(municipal: params[:municipal]).where(price: params[:price]).search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    elsif params[:tags].present?
-      @restaurants = @restaurants.search_by_name_city_or_island(params[:tags])
-      markers(@restaurants)
-    else
-      results_ibiza
+    @restaurants
+    @markers = @restaurants.map do |restaurant|
+      {
+       lng: restaurant.longitude,
+       lat: restaurant.latitude,
+       infoWindow: { content: render_to_string(partial: "/restaurants/map_window", locals: { restaurant: restaurant }) }
+      }
     end
   end
 
   def filtering_params(params)
-    params.slice(:price, :keyword, :municipal, :category)
+    params.slice(:price, :keyword, :municipal, :category, :island)
   end
 
   def restaurant_params

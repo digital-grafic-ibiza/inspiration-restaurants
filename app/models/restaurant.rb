@@ -13,6 +13,7 @@ class Restaurant < ApplicationRecord
   include Filterable
   enum price: [:cheap, :moderate, :expensive]
 
+  scope :island, -> (island) { where("island like ?", "%#{island}%") }
   scope :category, -> (category) { where("category like ?", "%#{category}%") }
   scope :price, -> (price) { where price: price }
   scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }

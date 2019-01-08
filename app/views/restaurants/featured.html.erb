@@ -6,8 +6,8 @@
 
 <div class="text-center">
   <form action="" class="form-inline">
-    <%= link_to 'Ibiza', index_ibiza_path, class: 'btn btn-lg btn-success', style: 'width: 240px;'%>
-    <%= link_to 'Formentera', index_formentera_path, class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
+    <%= link_to 'Ibiza', restaurants_path(island: "Ibiza"), class: 'btn btn-lg btn-success', style: 'width: 240px;'%>
+    <%= link_to 'Formentera', restaurants_path(island: "Formentera"), class: 'btn btn-lg btn-success', style: 'width: 240px;' %>
   </form>
 
 </div>
