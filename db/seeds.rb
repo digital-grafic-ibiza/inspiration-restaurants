@@ -20,6 +20,8 @@ Restaurant.all.each do |r|
 end
 puts 'Destroying restaurants'
 Restaurant.destroy_all
+puts 'Destroying categories'
+Category.destroy_all
 puts 'Destroying users'
 User.destroy_all
 puts 'Creating admin user'
@@ -27,11 +29,16 @@ user = User.first_or_initialize(email: "admin@admin.com", password: "admin1", fi
 user.avatar.attach(io: File.open("app/assets/images/avatar_owen.jpg"), filename: "avatar_owen.jpg")
 user.save
 
+puts 'Creating categories...'
+categories = ["Restaurant", "Beach Club", "Cafe"]
+categories.each do |category|
+  Category.create!(name: category)
+end
 
 puts 'Creating restaurants...'
 
 restaurants.each do |restaurant|
-  restaurants_without_images = Restaurant.new( user_id: user.id )
+  restaurants_without_images = Restaurant.new( user_id: user.id, category_id: Category.first.id )
   restaurants_without_images.name = restaurant["empresa"]
   restaurants_without_images.phone = restaurant["tel"]
   restaurants_without_images.email = restaurant["email_principal"]
@@ -46,7 +53,6 @@ restaurants.each do |restaurant|
   restaurants_without_images.city = restaurant["poblacion_principal"]
   restaurants_without_images.island = restaurant["isla"].capitalize
   restaurants_without_images.mobile = restaurant["movil_principal"]
-  restaurants_without_images.category = "restaurant"
   restaurants_without_images.longitude = restaurant["lon"]
   restaurants_without_images.latitude = restaurant["lat"]
   restaurants_without_images.featured = true
@@ -58,7 +64,7 @@ end
 puts 'Creating beach clubs...'
 
 beach_restaurants.each do |restaurant|
-  restaurants_without_images = Restaurant.new( user_id: user.id )
+  restaurants_without_images = Restaurant.new( user_id: user.id, category_id: Category.second.id  )
   restaurants_without_images.user_id = user.id
   restaurants_without_images.name = restaurant["empresa"]
   restaurants_without_images.phone = restaurant["tel"]
@@ -74,7 +80,6 @@ beach_restaurants.each do |restaurant|
   restaurants_without_images.city = restaurant["poblacion_principal"]
   restaurants_without_images.island = restaurant["isla"].capitalize
   restaurants_without_images.mobile = restaurant["movil_principal"]
-  restaurants_without_images.category = "beach club"
   restaurants_without_images.longitude = restaurant["lon"]
   restaurants_without_images.latitude = restaurant["lat"]
   restaurants_without_images.api_id = restaurant["id"]
@@ -85,7 +90,7 @@ end
 puts 'Creating cafes...'
 
 cafes.each do |restaurant|
-  restaurants_without_images = Restaurant.new( user_id: user.id )
+  restaurants_without_images = Restaurant.new( user_id: user.id, category_id: Category.third.id  )
   restaurants_without_images.user_id = user.id
   restaurants_without_images.name = restaurant["empresa"]
   restaurants_without_images.phone = restaurant["tel"]
@@ -101,7 +106,6 @@ cafes.each do |restaurant|
   restaurants_without_images.city = restaurant["poblacion_principal"]
   restaurants_without_images.island = restaurant["isla"].capitalize
   restaurants_without_images.mobile = restaurant["movil_principal"]
-  restaurants_without_images.category = "cafe"
   restaurants_without_images.longitude = restaurant["lon"]
   restaurants_without_images.latitude = restaurant["lat"]
   restaurants_without_images.api_id = restaurant["id"]
