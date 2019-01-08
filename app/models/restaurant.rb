@@ -10,12 +10,11 @@ class Restaurant < ApplicationRecord
   after_validation :reverse_geocode
   after_validation :save_city_zipcode, :assign_zipcode_to_municipal
 
-
+  include Filterable
   enum price: [:cheap, :moderate, :expensive]
 
   scope :price, -> (price) { where price: price }
   scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
-  scope :keyword, -> (keyword) { where("name like ?", "%#{keyword}%") }
 
   def save_city_zipcode
     self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
