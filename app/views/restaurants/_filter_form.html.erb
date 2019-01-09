@@ -1,35 +1,23 @@
 <% if params[:island] == "Ibiza" %>
   <div class="filterbar-wagon">
-    <div class="dropdown">
-      <button class="btn btn-success dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        Island
-      </button>
-      <div class="dropdown-menu filter-menu" aria-labelledby="dropdownMenuButton" style="color: #494949;">
-        <%= link_to restaurants_path(island: "Ibiza"), method: :get, class: "dropdown-item" do %>
-          Ibiza
-        <% end %>
-        <%= link_to restaurants_path(island: "Formentera"), method: :get, class: "dropdown-item" do %>
-          Formentera
-        <% end %>
-      </div>
-    </div>
     <%= form_tag "/restaurants", method: :get, class: "form-inline" do  %>
-    <%= select_tag :island, options_for_select([ "Ibiza", "Formentera" ], params[:island]), include_blank: "Island", class: "form-control"%>
-    <%= select_tag :category, options_for_select([ "restaurant", "beach club", "cafe" ], params[:category]), include_blank: "Type Of Restaurant", class: "form-control"%>
-      <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: "Type Of Food", class: "form-control"%>
-      <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price", class: "form-control" %>
-      <%= select_tag :municipal, options_for_select([ "Ibiza", "Santa Eulalia del Río", "San José", "San Antonio Abad", "San Juan Bautista" ], params[:municipal]), include_blank: "Municipal", class: "form-control"%>
+    <%= select_tag :island, options_for_select(Restaurant::ISLANDS, params[:island]), include_blank: "Island",
+      class: 'select2'%>
+    <%= select_tag :category, options_for_select(Category.all.map { |c| c.name}, params[:category]), include_blank: "Type Of Restaurant", class: 'select2'%>
+      <%= select_tag :tags, options_for_select(Tag.all.map {|t| t.name }), include_blank: "Type Of Food", class: 'select2'%>
+      <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price", class: 'select2' %>
+      <%= select_tag :municipal, options_for_select(Restaurant::MUNICIPALS_IBIZA, params[:municipal]), include_blank: "Municipal", class: 'select2'%>
       <%= submit_tag "Filter", class: "btn btn-success my-1" %>
     <% end %>
   </div>
 <% else %>
   <div class="filterbar-wagon">
     <%= form_tag "/restaurants", method: :get, class: "form-inline" do  %>
-    <%= select_tag :island, options_for_select([ "Ibiza", "Formentera" ], params[:island]), include_blank: "Island", class: "form-control"%>
-    <%= select_tag :category, options_for_select([ "restaurant", "beach club", "cafe" ], params[:category]), include_blank: "Type Of Restaurant", class: "form-control"%>
-      <%= select_tag :tags, options_for_select([ "steakhouse", "mexican", "italian", "indian", "chinese", "thai", "french", "seafood" ]), include_blank: "Type Of Food", class: "form-control"%>
-      <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price", class: "form-control" %>
-      <%= select_tag :municipal, options_for_select([ "Es Caló de Sant Agustí", "San Francisco Javier", "La Savina", "Es Pujols / Sant Ferran de Ses Roques", "El Pilar de La Mola" ], params[:municipal]), include_blank: "Municipal", class: "form-control"%>
+    <%= select_tag :island, options_for_select(Restaurant::ISLANDS, params[:island]), include_blank: "Island", class: 'select2'%>
+    <%= select_tag :category, options_for_select(Category.all.map { |c| c.name}, params[:category]), include_blank: "Type Of Restaurant", class: 'select2'%>
+      <%= select_tag :tags, options_for_select(Tag.all.map {|t| t.name }), include_blank: "Type Of Food", class: 'select2'%>
+      <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price", class: 'select2' %>
+      <%= select_tag :municipal, options_for_select(Restaurant::MUNICIPALS_FORMENTERA, params[:municipal]), include_blank: "Municipal", class: 'select2'%>
       <%= submit_tag "Filter", class: "btn btn-success my-1" %>
     <% end %>
   </div>

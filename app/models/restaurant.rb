@@ -15,7 +15,6 @@ class Restaurant < ApplicationRecord
   enum price: [:cheap, :moderate, :expensive]
 
   scope :island, -> (island) { where("island like ?", "%#{island}%") }
-  scope :category, -> (category) { where("category like ?", "%#{category}%") }
   scope :price, -> (price) { where price: price }
   scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
 
@@ -50,9 +49,12 @@ class Restaurant < ApplicationRecord
     end
   end
 
+  ISLANDS = ["Ibiza", "Formentera"]
+  MUNICIPALS_IBIZA = ["Ibiza", "Santa Eulalia del Río", "San José", "San Antonio Abad","San Juan Bautista"]
+  MUNICIPALS_FORMENTERA = ["Es Caló de Sant Agustí", "San Francisco Javier", "La Savina", "Es Pujols / Sant Ferran de Ses Roques", "El Pilar de La Mola"]
   # Validations
   validates :name, presence: true, length: { minimum: 2 }
-  validates :island, inclusion: { in: ["Ibiza", "Formentera"] }
+  validates :island, inclusion: { in: ISLANDS }
   validates :price, numericality: true
   validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
     message: "only allows url links" } , allow_blank: true, presence: false
