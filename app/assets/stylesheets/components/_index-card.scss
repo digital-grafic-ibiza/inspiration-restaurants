@@ -1,3 +1,20 @@
+.listing {
+  background: white;
+  position:relative;
+  .card-link {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    z-index: 2;
+    background: black;
+    opacity: 0;
+    &:hover {
+      opacity: 0.1;
+    }
+  }
+}
 .index-card {
   background-position: center;
   background-size: cover;
@@ -12,24 +29,25 @@
 .card-star {
   position: absolute;
   right: 25px;
-  top: 170px;
+  top: 7px;
   width: 40px;
   border-radius: 50%;
+  z-index: 4;
 }
 
-.card.highlight {
-  box-shadow: 0 0 0 1rem #469AE0;
+.listing.highlight {
+  box-shadow: 0 0 0 7px #4addd173;
 }
 
-.card-link {
-  position: absolute;
-  top: 15px;
-  bottom: 0px;
-  width: 94%;
-  z-index: 2;
-  background: black;
-  opacity: 0;
+
+.index-card-body {
+  padding-left: 15px;
+  margin-top: 15px 0px;
+  padding: 0px 15px;
+  color: #474747;
+  .fab {
+    font-size: 40px;
+    padding: 4px;
+  }
 }
-.card-link:hover {
-  opacity: 0.1;
-}
+

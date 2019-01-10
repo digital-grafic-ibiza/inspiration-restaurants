@@ -1,2 +1,5 @@
-<h3><%= restaurant.name %></h3>
-<p><%= restaurant.address.nil? ? restaurant.full_address : "" %></p>
+<div class="info-window">
+  <%= link_to restaurant_path(restaurant) do %>
+    <h3><%= restaurant.name %></h3>
+  <% end %>
+</div>

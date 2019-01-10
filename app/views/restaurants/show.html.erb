@@ -37,10 +37,10 @@
   <div class="row">
     <div class="col-sm-12">
       <% if @restaurant.images.last.present? %>
-        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.last) %>');height: 250px;">
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(@restaurant.images.last) %>');height: 400px;;">
         </div>
       <% else %>
-        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        <div class="index-card photo-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');height: 400px;">
         </div>
       <% end %>
     </div>

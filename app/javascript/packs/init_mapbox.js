@@ -42,11 +42,11 @@ const initMapbox = () => {
   const fitMapToMarkers = (map, markers) => {
     const bounds = new mapboxgl.LngLatBounds();
     markers.forEach(marker => bounds.extend([ marker.lng, marker.lat ]));
-    map.fitBounds(bounds, { padding: 70, maxZoom: 15 });
+    map.fitBounds(bounds, { padding: 70, maxZoom: 15, speed: 2.5 });
   };
 
   const openInfoWindow = (markers) => {
-    const cards = document.querySelectorAll('.card');
+    const cards = document.querySelectorAll('.listing');
     cards.forEach((card, index) => {
       card.addEventListener('mouseenter', () => {
         markers[index].togglePopup();
