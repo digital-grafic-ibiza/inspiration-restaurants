@@ -22,13 +22,6 @@
   <div class="listing" data-restaurant-id="<%= restaurant.id %>">
     <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('https://kitt.lewagon.com/placeholder/cities/shanghai');" >
     </div>
-    <div class="index-card-body">
-      <h2><%= restaurant.name %></h2>
-      <p><%= truncate(restaurant.description, length: 100) %></p>
-      <p><%= restaurant.price %>, <%= restaurant.municipal %>, <%= restaurant.category.name %></p>
-      <p><% restaurant.tag_list.each do |tag| %>
-        <%= link_to tag, tagged_path(tag: tag) %>
-      <% end %></p>
       <% if restaurant.votes_for.size > 0 %>
           <%= link_to(unvote_restaurant_path(restaurant), method: :put, class: "card-star") do %>
             <%= image_tag "favorite-unvote", alt: "favorite-unvote" %>
@@ -38,6 +31,17 @@
           <%= image_tag "favorite-vote", alt: "favorite-vote" %>
         <% end %>
       <% end %>
+    <div class="index-card-body">
+      <%= link_to restaurant_path(restaurant) do  %>
+        <h2><%= restaurant.name %></h2>
+      <% end %>
+      <p><%= truncate(restaurant.description, length: 100) %></p>
+      <p>
+        <%= restaurant.price %>, <%= restaurant.municipal %>, <%= restaurant.category.name %> <br>
+        <% restaurant.tag_list.each do |tag| %>
+        <%= link_to tag, tagged_path(tag: tag) %>
+      <% end %>
+      </p>
     </div>
     <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
   </div>

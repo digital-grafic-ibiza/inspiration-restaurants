@@ -76,6 +76,7 @@ ActiveRecord::Schema.define(version: 2019_01_08_195032) do
     t.text "description"
     t.string "website"
     t.string "city"
+    t.string "island"
     t.datetime "opening_hours_morning"
     t.datetime "closing_hours_morning"
     t.datetime "opening_hours_afternoon"
@@ -90,7 +91,6 @@ ActiveRecord::Schema.define(version: 2019_01_08_195032) do
     t.string "municipal"
     t.integer "price", default: 0
     t.bigint "category_id"
-    t.string "island"
     t.index ["category_id"], name: "index_restaurants_on_category_id"
     t.index ["user_id"], name: "index_restaurants_on_user_id"
   end
