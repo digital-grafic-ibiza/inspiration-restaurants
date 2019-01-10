@@ -3,7 +3,6 @@
     <div class="card-body">
       <h2><%= restaurant.name %></h2>
       <p><%= truncate(restaurant.description, length: 100) %></p>
-      <%= link_to 'See more', restaurant_path(restaurant) %>
       <p><% restaurant.tag_list.each do |tag| %>
         <%= link_to tag, tagged_path(tag: tag) %>
       <% end %></p>
@@ -17,6 +16,7 @@
         <% end %>
       <% end %>
     </div>
+    <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
   </div>
 <% else %>
   <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('https://kitt.lewagon.com/placeholder/cities/shanghai');" data-restaurant-id="<%= restaurant.id %>">
@@ -24,7 +24,6 @@
       <h2><%= restaurant.name %></h2>
       <p><%= truncate(restaurant.description, length: 100) %></p>
       <p><%= restaurant.price %>, <%= restaurant.municipal %>, <%= restaurant.category.name %></p>
-      <%= link_to 'See more', restaurant_path(restaurant) %>
       <p><% restaurant.tag_list.each do |tag| %>
         <%= link_to tag, tagged_path(tag: tag) %>
       <% end %></p>
@@ -38,5 +37,6 @@
         <% end %>
       <% end %>
     </div>
+    <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
   </div>
 <% end %>
