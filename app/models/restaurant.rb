@@ -14,7 +14,7 @@ class Restaurant < ApplicationRecord
   include Filterable
   enum price: [:cheap, :moderate, :expensive]
 
-  scope :island, -> (island) { where("island like ?", "%#{island}%") }
+  # scope :island, -> (island) { where("island like ?", "%#{island}%") }
   scope :price, -> (price) { where price: price }
   scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
 
@@ -28,7 +28,7 @@ class Restaurant < ApplicationRecord
       return self.municipal = "Ibiza"
     when "07840", "07849"
       return self.municipal = "Santa Eulalia del Río"
-    when "07817", "07818", "07829", "07830", "E-07830", "07839"
+    when "07817", "07818", "07829", "07830", "E-07830", "07839", "07850"
       return self.municipal = "San José"
     when "07820", "07816"
       return self.municipal = "San Antonio Abad"

@@ -18,9 +18,9 @@ class RestaurantsController < ApplicationController
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy, :vote, :unvote ]
 
   def index
-    @restaurants = Restaurant.filter(filtering_params(params))
+    @restaurants = Restaurant.filter(filtering_params(params)).where(island: params[:island])
     @category = Category.find_by(name: params[:category]) if params[:category].present?
-    @restaurants = @category.restaurants if @category.present?
+    @restaurants = @category.restaurants.where(island: params[:island]) if @category.present?
     @restaurants = @restaurants.tagged_with(params[:tags], :any => true) if params[:tags].present?
     @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query]) if params[:query].present?
     markers(@restaurants)
@@ -116,7 +116,7 @@ class RestaurantsController < ApplicationController
   end
 
   def filtering_params(params)
-    params.slice(:price, :keyword, :municipal, :island)
+    params.slice(:price, :municipal, :keyword)
   end
 
   def restaurant_params
