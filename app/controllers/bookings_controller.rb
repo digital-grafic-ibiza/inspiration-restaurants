@@ -3,7 +3,7 @@ class BookingsController < ApplicationController
   before_action :set_restaurant, only: [ :new, :create, :edit, :update ]
 
   def index
-    @bookings = Booking.all.order(:date)
+    @bookings = policy_scope(Booking).all.order(:date)
   end
 
   def show
@@ -11,13 +11,14 @@ class BookingsController < ApplicationController
 
   def new
     @booking = Booking.new
-    @restaurant = Restaurant.find(params[:restaurant_id])
+    authorize @booking
   end
 
   def create
     @booking = Booking.new(booking_params)
     @booking.user = current_user
     @booking.restaurant = Restaurant.find(params[:restaurant_id])
+    authorize @booking
     if @booking.save
       redirect_to profile_path
     else
@@ -45,6 +46,7 @@ class BookingsController < ApplicationController
 
   def set_booking
     @booking = Booking.find(params[:id])
+    authorize @booking
   end
 
   def set_restaurant

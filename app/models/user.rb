@@ -8,7 +8,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   acts_as_voter
 
-  validates :first_name, presence: true
-  validates :last_name, presence: true
-  validates :avatar, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg'], presence: true
+  # validates :first_name, presence: true
+  # validates :last_name, presence: true
+  # validates :avatar, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg'], presence: true
 end
