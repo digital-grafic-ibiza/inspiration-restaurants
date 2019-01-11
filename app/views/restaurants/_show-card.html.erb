@@ -33,7 +33,7 @@
     <p></p>
     <p> <strong>Price:</strong> <%= @restaurant.price %></p>
     <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
-    <p> <strong>Category:</strong> <%= @restaurant.category %></p>
+    <p> <strong>Category:</strong> <%= @restaurant.category.name %></p>
     <% if @restaurant.tag_list.present? %>
       <p><strong>Style: </strong> <% @restaurant.tag_list.each do |tag| %>
         <ul>
@@ -43,28 +43,37 @@
         </ul>
       <% end %></p>
     <% end %>
-    <h2>Opening and closing hours</h2>
-    <% range_morning = (@restaurant.opening_hours_morning...@restaurant.closing_hours_morning) %>
-    <% range_afternoon = (@restaurant.opening_hours_afternoon...@restaurant.closing_hours_afternoon) %>
-    <% unless @restaurant.opening_hours_morning.nil? || @restaurant.opening_hours_afternoon.nil? %>
-      <% if range_morning.include?(Time.now) || range_afternoon.include?(range_afternoon) %>
-        <h2><u><strong>Open</strong></u></h2>
-      <% else %>
-        <h2><u><strong>Closed</strong></u></h2>
+    <div class="open-closed">
+      <h2>Opening and closing hours</h2>
+      <% start_time_morning = @restaurant.opening_hours_morning %>
+      <% end_time_morning = @restaurant.closing_hours_morning %>
+      <% start_time_afternoon = @restaurant.opening_hours_afternoon %>
+      <% end_time_afternoon = @restaurant.closing_hours_afternoon %>
+      <% now = Time.now %>
+      <% unless @restaurant.opening_hours_morning.nil? || @restaurant.opening_hours_afternoon.nil? %>
+        <% if now.between?(start_time_morning, end_time_morning) || now.between?(start_time_afternoon, end_time_afternoon) %>
+          <div class="btn btn-success">
+            Open
+          </div>
+        <% else %>
+          <div class="btn btn-danger">
+            Closed
+          </div>
+        <% end %>
       <% end %>
-    <% end %>
-    <h3>Morning</h3>
-    <% if !@restaurant.opening_hours_morning.nil? %>
-      <p>Open <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_morning.strftime(" %l %M %p") %></p>
-    <% else %>
-      <p>Closed</p>
-    <% end %>
-    <h3>Afternoon</h3>
-    <% if !@restaurant.opening_hours_afternoon.nil? %>
-      <p>Open <%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_afternoon.strftime(" %l %M %p")%></p>
-    <% else %>
-      <p>Closed</p>
-    <% end %>
+      <h3>Morning</h3>
+      <% if !@restaurant.opening_hours_morning.nil? %>
+        <p>Open <%= @restaurant.opening_hours_morning.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_morning.strftime(" %l %M %p") %></p>
+      <% else %>
+        <p>Closed</p>
+      <% end %>
+      <h3>Afternoon</h3>
+      <% if !@restaurant.opening_hours_afternoon.nil? %>
+        <p>Open <%= @restaurant.opening_hours_afternoon.strftime(" %l %M %p") %> - <%= @restaurant.closing_hours_afternoon.strftime(" %l %M %p")%></p>
+      <% else %>
+        <p>Closed</p>
+      <% end %>
+    </div>
     <% if @restaurant.facebook.present? %>
       <% if @restaurant.facebook.match(/\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/) %>
         <%= link_to("#{@restaurant.facebook}", target: "_blank", rel: "nofollow") do %>

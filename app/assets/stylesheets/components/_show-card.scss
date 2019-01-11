@@ -31,3 +31,28 @@
   left: 310px;
   top: 4px;
 }
+
+.open-closed {
+  .btn-danger {
+    color: #fff;
+    background-color: #e9322d;
+    border-color: #dc1c17;
+  }
+  .btn-danger {
+    color: #fff;
+    background-color: #e9322d;
+    border-color: #dc1c17;
+    cursor: auto;
+  }
+  .btn-success {
+    color: #fff;
+    background-color: #44a756;
+    border-color: #44a756;
+  }
+  .btn-success:hover {
+    color: #fff;
+    background-color: #44a756;
+    border-color: #44a756;
+    cursor: auto;
+  }
+}

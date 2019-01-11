@@ -1,47 +1,49 @@
 <div class="container" style="margin-bottom: 200px;">
   <div class="row">
-    <div class="col-xs-6 col-sm-offset-3">
-      <div class="form-inputs">
-        <%= simple_form_for(@restaurant) do |f| %>
-          <% if @restaurant.errors.any? %>
-            <ul>
-              <% @restaurant.errors.full_messages.each do |message| %>
-              <li>
-                <%= message %>
-              </li>
-              <% end %>
-            </ul>
-          <% end %>
-          <%= f.input :name %>
-          <% if @restaurant.address.present? %>
-            <%= f.input :address %>
-          <% elsif @restaurant.full_address.present? %>
-            <%= f.input :latitude, as: :float %>
-            <%= f.input :longitude, as: :float %>
-          <% else %>
-            <%= f.input :address %>
-          <% end %>
-          <%= f.input :island, collection: ["Ibiza", "Formentera"], selected: "Ibiza"  %>
-          <%= f.input :phone %>
-          <%= f.input :email %>
-          <%= f.input :facebook %>
-          <%= f.input :instagram %>
-          <%= f.input :twitter %>
-          <%= f.input :website %>
-          <%= f.input :description %>
-          <%= f.input :tag_list, label: 'Style (multiple)', collection: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'], input_html: { style: "height: 210px;", multiple: true } %>
-          <%= f.input :price, collection: ['€', '€€', '€€€'], selected: '€' %>
-          <%= f.input :rating, collection: 1..5, selected: 1 %>
-          <%= f.input :featured, as: :boolean %>
-          <%= f.input :opening_hours_morning, as: :time, html5: true  %>
-          <%= f.input :closing_hours_morning, as: :time, html5: true  %>
-          <%= f.input :opening_hours_afternoon, as: :time, html5: true  %>
-          <%= f.input :closing_hours_afternoon, as: :time, html5: true  %>
-          <%= f.file_field :images, multiple: true %>
-      </div>
-      <div class="form-actions">
-          <%= f.submit class: "btn btn-success" %>
-          <%= link_to 'Back', restaurants_path, class: "btn btn-primary" %>
+    <div class="col-xs-12 col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-6 col-lg-offset-3">
+      <div class="form-login">
+        <div class="form-inputs">
+          <%= simple_form_for(@restaurant) do |f| %>
+            <% if @restaurant.errors.any? %>
+              <ul>
+                <% @restaurant.errors.full_messages.each do |message| %>
+                <li>
+                  <%= message %>
+                </li>
+                <% end %>
+              </ul>
+            <% end %>
+            <%= f.input :name %>
+            <% if @restaurant.address.present? %>
+              <%= f.input :address %>
+            <% elsif @restaurant.full_address.present? %>
+              <%= f.input :latitude, as: :float %>
+              <%= f.input :longitude, as: :float %>
+            <% else %>
+              <%= f.input :address %>
+            <% end %>
+            <%= f.input :island, collection: ["Ibiza", "Formentera"], selected: "Ibiza"  %>
+            <%= f.input :phone %>
+            <%= f.input :email %>
+            <%= f.input :facebook %>
+            <%= f.input :instagram %>
+            <%= f.input :twitter %>
+            <%= f.input :website %>
+            <%= f.input :description %>
+            <%= f.input :tag_list, label: 'Style (multiple)', collection: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'], input_html: { style: "height: 210px;", multiple: true } %>
+            <%= f.input :price, collection: ['cheap', 'moderate', 'expensive'], selected: '€' %>
+            <%= f.input :rating, collection: 1..5, selected: 1 %>
+            <%= f.input :featured, as: :boolean %>
+            <%= f.input :opening_hours_morning, as: :time, html5: true  %>
+            <%= f.input :closing_hours_morning, as: :time, html5: true  %>
+            <%= f.input :opening_hours_afternoon, as: :time, html5: true  %>
+            <%= f.input :closing_hours_afternoon, as: :time, html5: true  %>
+            <%= f.file_field :images, multiple: true %>
+        </div>
+        <div class="form-actions">
+            <%= f.submit class: "btn btn-success" %>
+            <%= link_to 'Back', restaurants_path, class: "btn btn-primary" %>
+        </div>
       </div>
     </div>
         <% end %>

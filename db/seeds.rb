@@ -20,6 +20,8 @@ Restaurant.all.each do |r|
 end
 puts 'Destroying restaurants'
 Restaurant.destroy_all
+puts 'Destroying categories'
+Category.destroy_all
 puts 'Destroying users'
 User.destroy_all
 puts 'Creating admin user'
@@ -27,120 +29,100 @@ user = User.first_or_initialize(email: "admin@admin.com", password: "admin1", fi
 user.avatar.attach(io: File.open("app/assets/images/avatar_owen.jpg"), filename: "avatar_owen.jpg")
 user.save
 
+puts 'Creating categories...'
+categories = ["Restaurant", "Beach Club", "Cafe"]
+categories.each do |category|
+  Category.create!(name: category)
+end
 
 puts 'Creating restaurants...'
 
 restaurants.each do |restaurant|
-  restaurants_without_images = Restaurant.create!(
-    user_id: user.id,
-    name: restaurant["empresa"],
-    # address: restaurant["direccion_principal"],
-    phone: restaurant["tel"],
-    email: restaurant["email_principal"],
-    facebook: restaurant['facebook'].gsub(/\s+/, ""),
-    instagram: restaurant['instagram'].gsub(/\s+/, ""),
-    twitter: restaurant['twitter'].gsub(/\s+/, ""),
-    active: restaurant["activo"],
-    price: ["€", "€€", "€€€"].sample,
-    rating: 4,
-    description: restaurant["descripcion"],
-    website: restaurant["web"].gsub(/\s+/, ""),
-    city: restaurant["poblacion_principal"],
-    island: restaurant["isla"].capitalize,
-    mobile: restaurant["movil_principal"],
-    category: "restaurant",
-    longitude: restaurant["lon"],
-    latitude: restaurant["lat"],
-    featured: true,
-    api_id: restaurant["id"],
-    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
-  )
-
-  # 4.times do
-  #   image = Dir.children("../../practice/images").sample
-  #   d = Dir.new("../../practice/images/")
-  #   path = d.path + image
-  #   restaurants_without_images.images.attach(
-  #     io: File.open(path),
-  #     filename: image
-  #   )
-  # end
+  restaurants_without_images = Restaurant.new( user_id: user.id, category_id: Category.first.id )
+  restaurants_without_images.name = restaurant["empresa"]
+  restaurants_without_images.phone = restaurant["tel"]
+  restaurants_without_images.email = restaurant["email_principal"]
+  restaurants_without_images.facebook = restaurant['facebook'].gsub(/\s+/, "")
+  restaurants_without_images.instagram = restaurant['instagram'].gsub(/\s+/, "")
+  restaurants_without_images.twitter = restaurant['twitter'].gsub(/\s+/, "")
+  restaurants_without_images.active = restaurant["activo"]
+  restaurants_without_images.price = rand(3)
+  restaurants_without_images.rating = 4
+  restaurants_without_images.description = restaurant["descripcion"]
+  restaurants_without_images.website = restaurant["web"].gsub(/\s+/, "")
+  restaurants_without_images.city = restaurant["poblacion_principal"]
+  restaurants_without_images.island = restaurant["isla"].capitalize
+  restaurants_without_images.mobile = restaurant["movil_principal"]
+  restaurants_without_images.longitude = restaurant["lon"]
+  restaurants_without_images.latitude = restaurant["lat"]
+  restaurants_without_images.featured = true
+  restaurants_without_images.api_id = restaurant["id"]
+  restaurants_without_images.tag_list.add(['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample)
+  restaurants_without_images.opening_hours_morning = DateTime.parse('9:00:00+00:00')
+  restaurants_without_images.closing_hours_morning = DateTime.parse('14:00:00+00:00')
+  restaurants_without_images.opening_hours_afternoon = DateTime.parse('19:00+00:00')
+  restaurants_without_images.closing_hours_afternoon = DateTime.parse('00:00+00:00')
+  restaurants_without_images.save
 end
 
 puts 'Creating beach clubs...'
 
 beach_restaurants.each do |restaurant|
-  restaurants_without_images = Restaurant.create!(
-    user_id: user.id,
-    name: restaurant["empresa"],
-    # address: restaurant["direccion_principal"],
-    phone: restaurant["tel"],
-    email: restaurant["email_principal"],
-    facebook: restaurant['facebook'].gsub(/\s+/, ""),
-    instagram: restaurant['instagram'].gsub(/\s+/, ""),
-    twitter: restaurant['twitter'].gsub(/\s+/, ""),
-    active: restaurant["activo"],
-    price: ["€", "€€", "€€€"].sample,
-    rating: 4,
-    description: restaurant["descripcion"],
-    website: restaurant["web"].gsub(/\s+/, ""),
-    city: restaurant["poblacion_principal"],
-    island: restaurant["isla"].capitalize,
-    mobile: restaurant["movil_principal"],
-    category: "beach club",
-    longitude: restaurant["lon"],
-    latitude: restaurant["lat"],
-    api_id: restaurant["id"],
-    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
-  )
-
-  # 4.times do
-  #   image = Dir.children("../../practice/images").sample
-  #   d = Dir.new("../../practice/images/")
-  #   path = d.path + image
-  #   restaurants_without_images.images.attach(
-  #     io: File.open(path),
-  #     filename: image
-  #   )
-  # end
+  restaurants_without_images = Restaurant.new( user_id: user.id, category_id: Category.second.id  )
+  restaurants_without_images.user_id = user.id
+  restaurants_without_images.name = restaurant["empresa"]
+  restaurants_without_images.phone = restaurant["tel"]
+  restaurants_without_images.email = restaurant["email_principal"]
+  restaurants_without_images.facebook = restaurant['facebook'].gsub(/\s+/, "")
+  restaurants_without_images.instagram = restaurant['instagram'].gsub(/\s+/, "")
+  restaurants_without_images.twitter = restaurant['twitter'].gsub(/\s+/, "")
+  restaurants_without_images.active = restaurant["activo"]
+  restaurants_without_images.price = rand(3)
+  restaurants_without_images.rating = 4
+  restaurants_without_images.description = restaurant["descripcion"]
+  restaurants_without_images.website = restaurant["web"].gsub(/\s+/, "")
+  restaurants_without_images.city = restaurant["poblacion_principal"]
+  restaurants_without_images.island = restaurant["isla"].capitalize
+  restaurants_without_images.mobile = restaurant["movil_principal"]
+  restaurants_without_images.longitude = restaurant["lon"]
+  restaurants_without_images.latitude = restaurant["lat"]
+  restaurants_without_images.api_id = restaurant["id"]
+  restaurants_without_images.tag_list.add(['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample)
+  restaurants_without_images.opening_hours_morning = DateTime.parse('9:00:00+00:00')
+  restaurants_without_images.closing_hours_morning = DateTime.parse('14:00:00+00:00')
+  restaurants_without_images.opening_hours_afternoon = DateTime.parse('19:00+00:00')
+  restaurants_without_images.closing_hours_afternoon = DateTime.parse('00:00+00:00')
+  restaurants_without_images.save
 end
 
 puts 'Creating cafes...'
 
 cafes.each do |restaurant|
-  restaurants_without_images = Restaurant.create!(
-    user_id: user.id,
-    name: restaurant["empresa"],
-    # address: restaurant["direccion_principal"],
-    phone: restaurant["tel"],
-    email: restaurant["email_principal"],
-    facebook: restaurant['facebook'].gsub(/\s+/, ""),
-    instagram: restaurant['instagram'].gsub(/\s+/, ""),
-    twitter: restaurant['twitter'].gsub(/\s+/, ""),
-    active: restaurant["activo"],
-    price: ["€", "€€", "€€€"].sample,
-    rating: 4,
-    description: restaurant["descripcion"],
-    website: restaurant["web"].gsub(/\s+/, ""),
-    city: restaurant["poblacion_principal"],
-    island: restaurant["isla"].capitalize,
-    mobile: restaurant["movil_principal"],
-    category: "cafe",
-    longitude: restaurant["lon"],
-    latitude: restaurant["lat"],
-    api_id: restaurant["id"],
-    tag_list: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample
-  )
-
-  # 4.times do
-  #   image = Dir.children("../../practice/images").sample
-  #   d = Dir.new("../../practice/images/")
-  #   path = d.path + image
-  #   restaurants_without_images.images.attach(
-  #     io: File.open(path),
-  #     filename: image
-  #   )
-  # end
+  restaurants_without_images = Restaurant.new( user_id: user.id, category_id: Category.third.id  )
+  restaurants_without_images.user_id = user.id
+  restaurants_without_images.name = restaurant["empresa"]
+  restaurants_without_images.phone = restaurant["tel"]
+  restaurants_without_images.email = restaurant["email_principal"]
+  restaurants_without_images.facebook = restaurant['facebook'].gsub(/\s+/, "")
+  restaurants_without_images.instagram = restaurant['instagram'].gsub(/\s+/, "")
+  restaurants_without_images.twitter = restaurant['twitter'].gsub(/\s+/, "")
+  restaurants_without_images.active = restaurant["activo"]
+  restaurants_without_images.price = rand(3)
+  restaurants_without_images.rating = 4
+  restaurants_without_images.description = restaurant["descripcion"]
+  restaurants_without_images.website = restaurant["web"].gsub(/\s+/, "")
+  restaurants_without_images.city = restaurant["poblacion_principal"]
+  restaurants_without_images.island = restaurant["isla"].capitalize
+  restaurants_without_images.mobile = restaurant["movil_principal"]
+  restaurants_without_images.longitude = restaurant["lon"]
+  restaurants_without_images.latitude = restaurant["lat"]
+  restaurants_without_images.api_id = restaurant["id"]
+  restaurants_without_images.tag_list.add(['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample)
+  restaurants_without_images.opening_hours_morning = DateTime.parse('9:00:00+00:00')
+  restaurants_without_images.closing_hours_morning = DateTime.parse('14:00:00+00:00')
+  restaurants_without_images.opening_hours_afternoon = DateTime.parse('19:00+00:00')
+  restaurants_without_images.closing_hours_afternoon = DateTime.parse('00:00+00:00')
+  restaurants_without_images.save
 end
 
 
