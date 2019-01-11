@@ -18,8 +18,6 @@ class UpdateRestaurantJob < ApplicationJob
       instagram: ad['instagram'].gsub(/\s+/, ""),
       twitter: ad['twitter'].gsub(/\s+/, ""),
       active: ad["activo"],
-      price: "€",
-      rating: 4,
       description: ad["descripcion"],
       website: ad["web"].gsub(/\s+/, ""),
       city: ad["poblacion_principal"],

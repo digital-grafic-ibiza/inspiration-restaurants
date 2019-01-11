@@ -31,7 +31,7 @@
             <%= f.input :website %>
             <%= f.input :description %>
             <%= f.input :tag_list, label: 'Style (multiple)', collection: ['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'], input_html: { style: "height: 210px;", multiple: true } %>
-            <%= f.input :price, collection: ['€', '€€', '€€€'], selected: '€' %>
+            <%= f.input :price, collection: ['cheap', 'moderate', 'expensive'], selected: '€' %>
             <%= f.input :rating, collection: 1..5, selected: 1 %>
             <%= f.input :featured, as: :boolean %>
             <%= f.input :opening_hours_morning, as: :time, html5: true  %>
