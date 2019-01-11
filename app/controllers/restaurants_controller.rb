@@ -18,7 +18,7 @@ class RestaurantsController < ApplicationController
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy, :vote, :unvote ]
 
   def index
-    @restaurants = Restaurant.filter(filtering_params(params)).where(island: params[:island])
+    @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
     @category = Category.find_by(name: params[:category]) if params[:category].present?
     @restaurants = @category.restaurants.where(island: params[:island]) if @category.present?
     @restaurants = @restaurants.tagged_with(params[:tags], :any => true) if params[:tags].present?
@@ -32,12 +32,12 @@ class RestaurantsController < ApplicationController
   end
 
   def featured
-    @restaurants = Restaurant.where(featured: true)
+    @restaurants = policy_scope(Restaurant).where(featured: true)
   end
 
   def tagged
     if params[:tag].present?
-      @restaurants = Restaurant.tagged_with(params[:tag])
+      @restaurants = policy_scope(Restaurant).tagged_with(params[:tag])
       markers(@restaurants)
     else
       @filter = filter(@restaurants)
@@ -70,10 +70,12 @@ class RestaurantsController < ApplicationController
 
   def new
     @restaurant = Restaurant.new
+    authorize @restaurant
   end
 
   def create
     @restaurant = Restaurant.new(restaurant_params)
+    authorize @restaurant
     @restaurant.user = current_user
     if @restaurant.save
       redirect_to restaurant_path(@restaurant)
@@ -95,13 +97,14 @@ class RestaurantsController < ApplicationController
 
   def destroy
     @restaurant.destroy
-    redirect_to restaurants_path
+    redirect_to root_path
   end
 
   private
 
   def set_restaurant
     @restaurant = Restaurant.find(params[:id])
+    authorize @restaurant
   end
 
   def markers(restaurants)
@@ -146,6 +149,7 @@ class RestaurantsController < ApplicationController
       :opening_hours_afternoon,
       :closing_hours_afternoon,
       :municipal,
+      :category_id,
       tag_list: [],
       images: []
       )

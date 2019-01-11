@@ -109,17 +109,23 @@
     <% end %>
     <div style="padding: 10px 0px;">
       <button class="btn btn-success">
-        <h3 style="margin-top:12.5px;"><%= link_to 'Make Reservation', new_restaurant_booking_path(@restaurant) %>
-      </h3>
-      </button>
-      <button class="btn btn-primary">
-        <h3 style="margin-top:12.5px;"><%= link_to "Edit restaurant", edit_restaurant_path(@restaurant) %>
+        <h3 style="margin-top:12.5px;">
+          <%= link_to 'Make Reservation', new_restaurant_booking_path(@restaurant) %>
         </h3>
       </button>
-      <button class="btn btn-danger">
-        <h3 style="margin-top:12.5px;"><%= link_to "Remove restaurant", restaurant_path(@restaurant), method: :delete, data: { confirm: "Are you sure?" } %>
-        </h3>
-      </button>
+      <% if policy(@restaurant).edit? %>
+        <button class="btn btn-primary">
+          <h3 style="margin-top:12.5px;">
+            <%= link_to "Edit restaurant", edit_restaurant_path(@restaurant) %>
+          </h3>
+        </button>
+      <% end %>
+      <% if policy(@restaurant).destroy? %>
+        <button class="btn btn-danger">
+          <h3 style="margin-top:12.5px;"><%= link_to "Remove restaurant", restaurant_path(@restaurant), method: :delete, data: { confirm: "Are you sure?" } %>
+          </h3>
+        </button>
+      <% end %>
     </div>
   </div>
 </div>

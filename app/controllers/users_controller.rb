@@ -10,6 +10,7 @@ class UsersController < ApplicationController
   end
 
   def profile
+    authorize User
     @user = current_user
   end
 
