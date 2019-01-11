@@ -58,6 +58,10 @@ restaurants.each do |restaurant|
   restaurants_without_images.featured = true
   restaurants_without_images.api_id = restaurant["id"]
   restaurants_without_images.tag_list.add(['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample)
+  restaurants_without_images.opening_hours_morning = DateTime.parse('9:00:00+00:00')
+  restaurants_without_images.closing_hours_morning = DateTime.parse('14:00:00+00:00')
+  restaurants_without_images.opening_hours_afternoon = DateTime.parse('19:00+00:00')
+  restaurants_without_images.closing_hours_afternoon = DateTime.parse('00:00+00:00')
   restaurants_without_images.save
 end
 
@@ -84,6 +88,10 @@ beach_restaurants.each do |restaurant|
   restaurants_without_images.latitude = restaurant["lat"]
   restaurants_without_images.api_id = restaurant["id"]
   restaurants_without_images.tag_list.add(['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample)
+  restaurants_without_images.opening_hours_morning = DateTime.parse('9:00:00+00:00')
+  restaurants_without_images.closing_hours_morning = DateTime.parse('14:00:00+00:00')
+  restaurants_without_images.opening_hours_afternoon = DateTime.parse('19:00+00:00')
+  restaurants_without_images.closing_hours_afternoon = DateTime.parse('00:00+00:00')
   restaurants_without_images.save
 end
 
@@ -110,6 +118,10 @@ cafes.each do |restaurant|
   restaurants_without_images.latitude = restaurant["lat"]
   restaurants_without_images.api_id = restaurant["id"]
   restaurants_without_images.tag_list.add(['Steakhouse', 'Mexican', 'Italian', 'Indian', 'Chinese', 'Thai', 'French', 'Seafood'].sample)
+  restaurants_without_images.opening_hours_morning = DateTime.parse('9:00:00+00:00')
+  restaurants_without_images.closing_hours_morning = DateTime.parse('14:00:00+00:00')
+  restaurants_without_images.opening_hours_afternoon = DateTime.parse('19:00+00:00')
+  restaurants_without_images.closing_hours_afternoon = DateTime.parse('00:00+00:00')
   restaurants_without_images.save
 end
 
