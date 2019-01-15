@@ -22,22 +22,18 @@
       <% end %>
       <p><%= truncate(restaurant.description, length: 100) %></p>
       <p>
+        <%= restaurant.category.name %> <br>
+        <% restaurant.tag_list.each do |tag| %>
+          <%= link_to tag, tagged_path(tag: tag) %>
+        <% end %> <br>
+        <%= restaurant.municipal %> <br>
         <% if restaurant.price == "cheap" %>
-          <%= restaurant.category.name %> <br>
-          <%= restaurant.municipal %> <br>
-          € <br>
+          €
         <% elsif restaurant.price == "moderate" %>
-          <%= restaurant.category.name %> <br>
-          <%= restaurant.municipal %> <br>
-          €€ <br>
+          €€
         <% else %>
-          <%= restaurant.category.name %> <br>
-          <%= restaurant.municipal %> <br>
           €€€
         <% end %>
-        <% restaurant.tag_list.each do |tag| %>
-        <%= link_to tag, tagged_path(tag: tag) %>
-      <% end %>
       </p>
     </div>
   </div>
