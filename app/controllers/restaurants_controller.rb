@@ -36,11 +36,12 @@ class RestaurantsController < ApplicationController
   end
 
   def tagged
+    @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
     if params[:tag].present?
       @restaurants = policy_scope(Restaurant).tagged_with(params[:tag])
       markers(@restaurants)
     else
-      @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
+      @restaurants
     end
   end
 
