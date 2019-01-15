@@ -40,18 +40,16 @@ class RestaurantsController < ApplicationController
       @restaurants = policy_scope(Restaurant).tagged_with(params[:tag])
       markers(@restaurants)
     else
-      @filter = filter(@restaurants)
-      if @filter.nil? || @filter.blank?
-        render :no_results
-      else
-        @filter
-      end
+      @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
     end
   end
 
   def vote
     @restaurant.liked_by current_user
-    redirect_back fallback_location: root_path
+    respond_to do |format|
+      format.html { redirect_to root_path }
+      format.js  # <-- will render `app/views/restaurants/vote.js.erb`
+    end
   end
 
   def unvote
