@@ -61,10 +61,18 @@
   margin-top: 15px 0px;
   padding: 0px 15px;
   color: #474747;
-  padding-bottom: 1px;
+  height: 240px;
   .fab {
     font-size: 40px;
     padding: 4px;
   }
 }
+
+
+@media only screen and (min-width: 1400px) {
+  .index-container {
+    width: 1400px;
+  }
+}
+
 

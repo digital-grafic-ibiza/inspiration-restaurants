@@ -8,11 +8,11 @@
     <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
     </div>
     <% if restaurant.votes_for.size > 0 %>
-        <%= link_to(unvote_restaurant_path(restaurant), method: :put, remote: true, id: "card-star") do %>
+        <%= link_to(unvote_restaurant_path(restaurant), method: :put, id: "card-star") do %>
           <i class="fas fa-star"></i>
         <% end %>
     <% else %>
-      <%= link_to(vote_restaurant_path(restaurant), method: :put, remote: true, id: "card-star") do %>
+      <%= link_to(vote_restaurant_path(restaurant), method: :put, id: "card-star") do %>
        <i class="far fa-star"></i>
       <% end %>
     <% end %>

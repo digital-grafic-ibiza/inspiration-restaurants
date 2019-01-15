@@ -46,10 +46,7 @@ class RestaurantsController < ApplicationController
 
   def vote
     @restaurant.liked_by current_user
-    respond_to do |format|
-      format.html { redirect_to root_path }
-      format.js  # <-- will render `app/views/restaurants/vote.js.erb`
-    end
+    redirect_back fallback_location: root_path
   end
 
   def unvote
