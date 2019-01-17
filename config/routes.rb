@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   get 'index_formentera', to: "restaurants#index_formentera", as: :index_formentera
   get '/profile', to: 'users#profile', as: :profile
   devise_for :users
+  put  '/restaurants/:restaurant_id/stars/', to: "stars#update", as: :restaurant_star
 
   require "sidekiq/web"
   authenticate :user, lambda { |u| u.admin } do

@@ -45,16 +45,6 @@ class RestaurantsController < ApplicationController
     end
   end
 
-  def vote
-    @restaurant.liked_by current_user
-    redirect_back fallback_location: root_path
-  end
-
-  def unvote
-    @restaurant.unliked_by current_user
-    redirect_back fallback_location: root_path
-  end
-
   def show
     @related_restaurants = @restaurant.find_related_tags
     @markers = [{
