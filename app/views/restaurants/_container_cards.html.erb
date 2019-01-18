@@ -1,12 +1,14 @@
 <% if @restaurants.present? %>
   <%= render 'filter_form' %>
   <div class="container index-container content">
-    <div class="row">
-      <% @restaurants.uniq(&:name).each do |r| %>
-      <div class="col-sm-12">
-        <%= render 'index-card', restaurant: r %>
+    <div class="container-cards">
+      <div class="row">
+        <% @restaurants.uniq(&:name).each do |r| %>
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+          <%= render 'index-card', restaurant: r %>
+        </div>
+        <% end %>
       </div>
-      <% end %>
     </div>
     <%= render 'shared/map' %>
   </div>

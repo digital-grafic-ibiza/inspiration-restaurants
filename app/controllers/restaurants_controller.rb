@@ -36,27 +36,13 @@ class RestaurantsController < ApplicationController
   end
 
   def tagged
+    @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
     if params[:tag].present?
       @restaurants = policy_scope(Restaurant).tagged_with(params[:tag])
       markers(@restaurants)
     else
-      @filter = filter(@restaurants)
-      if @filter.nil? || @filter.blank?
-        render :no_results
-      else
-        @filter
-      end
+      @restaurants
     end
-  end
-
-  def vote
-    @restaurant.liked_by current_user
-    redirect_back fallback_location: root_path
-  end
-
-  def unvote
-    @restaurant.unliked_by current_user
-    redirect_back fallback_location: root_path
   end
 
   def show

@@ -18,7 +18,7 @@ class Restaurant < ApplicationRecord
   scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
 
   def save_city_zipcode
-    self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"] if self.zipcode.present?
+    self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
   end
 
   def assign_zipcode_to_municipal
