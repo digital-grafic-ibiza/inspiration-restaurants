@@ -1,0 +1,11 @@
+
+var favoritesContainer = document.getElementById('FavoritesContainer');
+// 1. select the correct review we want to remove
+var favoriteToRemove = document.querySelector("[data-restaurant-id='<%= @restaurant.id %>']");
+
+<% if current_user.votes.up.votables.present? %>
+  // 2. remove from DOM
+  favoriteToRemove.remove();
+<% else %>
+  favoritesContainer.innerHTML = '<h1 class="text-center">This list is empty.</h1>'
+<% end %>

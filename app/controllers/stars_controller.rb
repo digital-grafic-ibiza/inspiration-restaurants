@@ -17,6 +17,11 @@ class StarsController < ApplicationController
     end
   end
 
+  def destroy
+    @restaurant.unliked_by current_user
+  end
+
+
   private
 
   def set_restaurant

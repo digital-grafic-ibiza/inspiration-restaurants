@@ -33,10 +33,10 @@
 </div>
 <!-- Tab content - Favorites -->
 <div id="Favorites" class="product-wrapper tabcontent">
-  <div class="container">
+  <div id="FavoritesContainer" class="container">
     <% if current_user.votes.up.votables.present? %>
       <% current_user.votes.up.votables.uniq(&:name).each do |restaurant| %>
-        <div class="product">
+        <div data-restaurant-id="<%= restaurant.id %>" class="product">
           <!-- You product code here -->
           <% if restaurant.images.present? %>
             <img src="<%= rails_blob_url(restaurant.images.first) %>" alt="kudoz" class="product-image">
@@ -47,7 +47,7 @@
             <h3><%= restaurant.name %></h3>
             <p><%= restaurant.description %></p>
             <p><%= link_to 'See more', restaurant_path(restaurant) %></p>
-            <p><%= link_to "Remove", unvote_restaurant_path(restaurant), method: :put %></p>
+            <p><%= link_to "Remove", restaurant_unstar_path(restaurant), method: :delete, remote: true %></p>
           </div>
         </div>
       <% end %>
