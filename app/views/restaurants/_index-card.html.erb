@@ -7,15 +7,23 @@
 <% end %>
     <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
     </div>
-      <% if user_signed_in? %>
-        <%= link_to(restaurant_star_path(restaurant), method: :put, id: "card-star", class: "card-star-index", remote: true) do %>
-          <% if restaurant.votes_for.size > 0 %>
-            <i id="star_<%= restaurant.id %>" class="fas fa-star"></i>
-          <% else %>
-            <i id="star_<%= restaurant.id %>" class="far fa-star"></i>
-          <% end %>
+      <div class="card-star-index">
+        <% if user_signed_in? %>
+          <div>
+            <%= link_to(restaurant_star_path(restaurant), method: :put, id: "card-star", remote: true) do %>
+              <% if current_user.voted_for? restaurant %>
+                <i id="star_<%= restaurant.id %>" class="fas fa-star"></i>
+              <% else %>
+                <i id="star_<%= restaurant.id %>" class="far fa-star"></i>
+              <% end %>
+            <% end %>
+            <div id="votes_<%= restaurant.id %>" class="vote-count">
+              <%= restaurant.votes_for.count %>
+            </div>
+          </div>
         <% end %>
-      <% end %>
+
+      </div>
     <div class="index-card-body">
       <%= link_to restaurant_path(restaurant) do  %>
         <h2><%= restaurant.name %></h2>

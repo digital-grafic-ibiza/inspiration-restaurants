@@ -1,8 +1,11 @@
 cardStar = document.getElementById("star_<%= @restaurant.id %>");
+voteCount = document.getElementById("votes_<%= @restaurant.id %>")
 
 if (cardStar.classList.contains('far')) {
   cardStar.classList.remove('far');cardStar.classList.add('fas');
+  voteCount.innerHTML = '<%= @restaurant.votes_for.count %>';
 } else {
   cardStar.classList.remove('fas');cardStar.classList.add('far');
+  voteCount.innerHTML = '<%= @restaurant.votes_for.count %>';
 }
 

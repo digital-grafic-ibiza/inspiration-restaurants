@@ -1,8 +1,9 @@
 class StarsController < ApplicationController
   before_action :set_restaurant
+  skip_after_action :verify_authorized, only: [:update, :destroy]
 
   def update
-    if @restaurant.votes_for.size > 0
+    if current_user.voted_for? @restaurant
       @restaurant.unliked_by current_user
       respond_to do |format|
         format.html { redirect_back fallback_location: root_path }
@@ -26,7 +27,6 @@ class StarsController < ApplicationController
 
   def set_restaurant
     @restaurant = Restaurant.find(params[:restaurant_id])
-    authorize @restaurant
   end
 
 end

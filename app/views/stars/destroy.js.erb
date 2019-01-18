@@ -1,4 +1,5 @@
-
+var tabsFavorites = document.getElementById('tabFavorites');
+var countFavorites = tabsFavorites.getElementsByTagName('p')[0]
 var favoritesContainer = document.getElementById('FavoritesContainer');
 // 1. select the correct review we want to remove
 var favoriteToRemove = document.querySelector("[data-restaurant-id='<%= @restaurant.id %>']");
@@ -6,6 +7,8 @@ var favoriteToRemove = document.querySelector("[data-restaurant-id='<%= @restaur
 <% if current_user.votes.up.votables.present? %>
   // 2. remove from DOM
   favoriteToRemove.remove();
+  countFavorites.innerHTML = "<%= current_user.find_voted_items.count %>"
 <% else %>
   favoritesContainer.innerHTML = '<h1 class="text-center">This list is empty.</h1>'
+  countFavorites.innerHTML = "<%= current_user.find_voted_items.count %>"
 <% end %>
