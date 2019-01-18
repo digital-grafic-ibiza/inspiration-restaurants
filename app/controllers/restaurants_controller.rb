@@ -15,7 +15,7 @@ class RestaurantsController < ApplicationController
     :index_ibiza,
     :index_formentera
   ]
-  before_action :set_restaurant, only: [ :show, :edit, :update, :destroy, :vote, :unvote ]
+  before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])

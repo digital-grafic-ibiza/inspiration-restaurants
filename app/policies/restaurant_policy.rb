@@ -9,14 +9,6 @@ class RestaurantPolicy < ApplicationPolicy
     true
   end
 
-  def vote?
-    true
-  end
-
-  def unvote?
-    true
-  end
-
   def create?
     user.admin
   end
