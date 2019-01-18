@@ -1,17 +1,13 @@
 <div class="card show-card">
   <div class="card-body">
     <% if user_signed_in? %>
-      <h2 class="add-favorite">Add to favorites:
-      <% if @restaurant.votes_for.size > 0 %>
-          <%= link_to(unvote_restaurant_path(@restaurant), method: :put) do %>
-            <%= image_tag "favorite-unvote", alt: "favorite-unvote", class: "show-card-star" %>
-          <% end %>
-      <% else %>
-        <%= link_to(vote_restaurant_path(@restaurant), method: :put) do %>
-          <%= image_tag "favorite-vote", alt: "favorite-vote", class: "show-card-star" %>
+      <%= link_to(restaurant_star_path(@restaurant), method: :put, id: "card-star", class: "card-star-show", remote: true) do %>
+        <% if @restaurant.votes_for.size > 0 %>
+          <i id="star_<%= @restaurant.id %>" class="fas fa-star"></i>
+        <% else %>
+          <i id="star_<%= @restaurant.id %>" class="far fa-star"></i>
         <% end %>
       <% end %>
-      </h2>
     <% end %>
     <h2><%= @restaurant.name %></h2>
     <p><%= @restaurant.description %></p>
