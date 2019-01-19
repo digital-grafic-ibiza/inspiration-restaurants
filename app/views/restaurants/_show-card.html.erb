@@ -21,12 +21,8 @@
       <br>
         <%= @restaurant.email.nil? ? "" : mail_to(@restaurant.email)%>
       <br>
-       <%= @restaurant.website.nil? ? "" : link_to(@restaurant.website, "#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
+       <%= @restaurant.website.nil? ? "" : link_to("#{@restaurant.website}", "http://#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
     </p>
-    <p></p>
-    <p></p>
-    <p></p>
-    <p></p>
     <p> <strong>Price:</strong> <%= @restaurant.price %></p>
     <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
     <p> <strong>Category:</strong> <%= @restaurant.category.name %></p>
