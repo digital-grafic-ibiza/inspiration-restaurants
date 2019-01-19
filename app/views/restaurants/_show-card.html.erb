@@ -37,11 +37,11 @@
     <% end %>
     <div class="open-closed">
       <h2>Opening and closing hours</h2>
-      <% start_time_morning = @restaurant.opening_hours_morning %>
-      <% end_time_morning = @restaurant.closing_hours_morning %>
-      <% start_time_afternoon = @restaurant.opening_hours_afternoon %>
-      <% end_time_afternoon = @restaurant.closing_hours_afternoon %>
-      <% now = Time.now %>
+      <% start_time_morning = @restaurant.opening_hours_morning.strftime("%I:%M%p") %>
+      <% end_time_morning = @restaurant.closing_hours_morning.strftime("%I:%M%p") %>
+      <% start_time_afternoon = @restaurant.opening_hours_afternoon.strftime("%I:%M%p") %>
+      <% end_time_afternoon = @restaurant.closing_hours_afternoon.strftime("%I:%M%p") %>
+      <% now = Time.now.strftime("%I:%M%p") %>
       <% unless @restaurant.opening_hours_morning.nil? || @restaurant.opening_hours_afternoon.nil? %>
         <% if now.between?(start_time_morning, end_time_morning) || now.between?(start_time_afternoon, end_time_afternoon) %>
           <div class="btn btn-success">
