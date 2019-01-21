@@ -19,9 +19,11 @@ class RestaurantsController < ApplicationController
 
   def index
     @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
+    @restaurants = @restaurants.where(municipal: params[:municipal]) if params[:municipal].present?
     @category = Category.find_by(name: params[:category]) if params[:category].present?
-    @restaurants = @category.restaurants.where(island: params[:island]) if @category.present?
+    @restaurants = @category.restaurants.where(island: params[:island]).where(municipal: params[:municipal]) if @category.present?
     @restaurants = @restaurants.tagged_with(params[:tags], :any => true) if params[:tags].present?
+    @restaurants = @restaurants.where(price: params[:price]) if params[:price].present?
     @restaurants = Restaurant.where.not(latitude: nil, longitude: nil).search_by_name_city_or_island(params[:query]) if params[:query].present?
     markers(@restaurants)
     if @restaurants.present?
@@ -105,7 +107,7 @@ class RestaurantsController < ApplicationController
   end
 
   def filtering_params(params)
-    params.slice(:price, :municipal, :keyword)
+    params.slice(:keyword)
   end
 
   def restaurant_params

@@ -14,8 +14,8 @@ class Restaurant < ApplicationRecord
   include Filterable
   enum price: [:cheap, :moderate, :expensive]
 
-  scope :price, -> (price) { where price: price }
-  scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
+  # scope :price, -> (price) { where price: price }
+  # scope :municipal, -> (municipal) { where("municipal like ?", "%#{municipal}%") }
 
   def save_city_zipcode
     self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
