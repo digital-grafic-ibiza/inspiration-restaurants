@@ -1,9 +1,16 @@
-<div class="card body">
-  <%= render 'restaurants/featured/body-card'%>
+<div class="container">
+  <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+    <% if restaurants.first.images.present? %>
+      <div class="card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(restaurants.first.images.first) %>');">
+    <% else %>
+      <div class="card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+    <% end %>
+        <div class="card-description">
+          <h2><%= restaurants.first.name %></h2>
+          <% restaurants.first.tag_list.each do |tag| %>
+            <%= link_to tag, tagged_path(tag: tag) %>
+          <% end %>
+        </div>
+        <%= link_to "" ,restaurant_path(restaurants.first), class: "card-link" %>
+      </div>
 </div>
-<%= render 'restaurants/featured/photo-card'%>
-<%= render 'restaurants/featured/small-card-a'%>
-<%= render 'restaurants/featured/small-card-b'%>
-<%= render 'restaurants/featured/small-card-c'%>
-
-
