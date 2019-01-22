@@ -4,9 +4,6 @@ import "../utils/direct_uploads.js";
 
 ActiveStorage.start();
 
-import { dragCard } from '../components/drag_card';
-dragCard();
-
 import { initMapbox } from './init_mapbox'
 initMapbox();
 
