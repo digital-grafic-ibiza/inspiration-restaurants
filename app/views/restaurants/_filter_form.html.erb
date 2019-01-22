@@ -1,24 +1,24 @@
 <% if params[:island] == "Ibiza" %>
   <div class="filterbar-wagon">
-    <%= form_tag "/restaurants", method: :get, class: "form-inline" do  %>
+    <%= form_tag "/restaurants", method: :get, class: "form-inline", id: "filter-form" do  %>
     <%= select_tag :island, options_for_select(Restaurant::ISLANDS, params[:island]), include_blank: "Island",
-      class: 'select2'%>
+      class: 'select2', style: "width: 140px;" %>
     <%= select_tag :municipal, options_for_select(Restaurant::MUNICIPALS_IBIZA, params[:municipal]), include_blank: "Municipal", class: 'select2'%>
     <%= select_tag :category, options_for_select(Category.all.map { |c| c.name}, params[:category]), include_blank: "Type Of Restaurant", class: 'select2'%>
     <%= select_tag :tags, options_for_select(Tag.all.map {|t| t.name }, params[:tags]), include_blank: "Type Of Food", class: 'select2'%>
     <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price", class: 'select2' %>
-    <%= submit_tag "Filter", class: "btn btn-success my-1" %>
+    <%= submit_tag "Filter", class: "btn btn-primary my-1" %>
     <% end %>
   </div>
 <% else %>
   <div class="filterbar-wagon">
     <%= form_tag "/restaurants", method: :get, class: "form-inline" do  %>
-    <%= select_tag :island, options_for_select(Restaurant::ISLANDS, params[:island]), include_blank: "Island", class: 'select2'%>
+    <%= select_tag :island, options_for_select(Restaurant::ISLANDS, params[:island]), include_blank: "Island", class: 'select2', style: "width: 140px;" %>
     <%= select_tag :municipal, options_for_select(Restaurant::MUNICIPALS_FORMENTERA, params[:municipal]), include_blank: "Municipal", class: 'select2'%>
     <%= select_tag :category, options_for_select(Category.all.map { |c| c.name}, params[:category]), include_blank: "Type Of Restaurant", class: 'select2'%>
     <%= select_tag :tags, options_for_select(Tag.all.map {|t| t.name }, params[:tags]), include_blank: "Type Of Food", class: 'select2'%>
     <%= select_tag :price, options_for_select(Restaurant.prices.to_a, params[:price]), include_blank: "Price", class: 'select2' %>
-    <%= submit_tag "Filter", class: "btn btn-success my-1" %>
+    <%= submit_tag "Filter", class: "btn btn-primary my-1" %>
     <% end %>
   </div>
 <% end %>
