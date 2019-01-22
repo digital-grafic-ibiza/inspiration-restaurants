@@ -32,3 +32,25 @@
     display: none;
   }
 }
+
+#filter-form {
+  overflow: hidden;
+  z-index: 5;
+}
+
+.sticky {
+  position: fixed;
+  top: 0;
+  width: 100%
+}
+
+@media only screen and (max-width: 360px) {
+  #filter-form > span {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  #filter-form {
+    height: 100%;
+  }
+}
