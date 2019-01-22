@@ -18,7 +18,7 @@ class RestaurantsController < ApplicationController
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @restaurants = policy_scope(Restaurant).filter(filtering_params(params)).where(island: params[:island])
+    @restaurants = policy_scope(Restaurant).where(island: params[:island])
     @restaurants = @restaurants.where(municipal: params[:municipal]) if params[:municipal].present?
     @category = Category.find_by(name: params[:category]) if params[:category].present?
     @restaurants = @category.restaurants.where(island: params[:island]).where(municipal: params[:municipal]) if @category.present?

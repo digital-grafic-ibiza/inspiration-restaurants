@@ -1,47 +1,51 @@
-<% if restaurant.images.present? %>
-  <div class="listing" data-restaurant-id="<%= restaurant.id %>">
-    <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('<%= rails_blob_url(restaurant.images.first) %>');" >
-<% else %>
-  <div class="listing" data-restaurant-id="<%= restaurant.id %>">
-    <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('https://kitt.lewagon.com/placeholder/cities/shanghai');" >
-<% end %>
-    <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
-    </div>
-      <div class="card-star-index">
-        <% if user_signed_in? %>
-          <div>
-            <%= link_to(restaurant_star_path(restaurant), method: :put, id: "card-star", remote: true) do %>
-              <% if current_user.voted_for? restaurant %>
-                <i id="star_<%= restaurant.id %>" class="fas fa-star"></i>
-              <% else %>
-                <i id="star_<%= restaurant.id %>" class="far fa-star"></i>
-              <% end %>
+<% restaurants.uniq(&:name).each do |restaurant| %>
+  <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+    <% if restaurant.images.present? %>
+      <div class="listing" data-restaurant-id="<%= restaurant.id %>">
+        <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('<%= rails_blob_url(restaurant.images.first) %>');" >
+    <% else %>
+      <div class="listing" data-restaurant-id="<%= restaurant.id %>">
+        <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('https://kitt.lewagon.com/placeholder/cities/shanghai');" >
+    <% end %>
+        <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
+        </div>
+          <div class="card-star-index">
+            <% if user_signed_in? %>
+              <div>
+                <%= link_to(restaurant_star_path(restaurant), method: :put, id: "card-star", remote: true) do %>
+                  <% if current_user.voted_for? restaurant %>
+                    <i id="star_<%= restaurant.id %>" class="fas fa-star"></i>
+                  <% else %>
+                    <i id="star_<%= restaurant.id %>" class="far fa-star"></i>
+                  <% end %>
+                <% end %>
+                <div id="votes_<%= restaurant.id %>" class="vote-count">
+                  <%= restaurant.votes_for.count %>
+                </div>
+              </div>
             <% end %>
-            <div id="votes_<%= restaurant.id %>" class="vote-count">
-              <%= restaurant.votes_for.count %>
-            </div>
-          </div>
-        <% end %>
 
+          </div>
+        <div class="index-card-body">
+          <%= link_to restaurant_path(restaurant) do  %>
+            <h2><%= restaurant.name %></h2>
+          <% end %>
+          <p><%= truncate(restaurant.description, length: 100) %></p>
+          <p>
+            <%= restaurant.category.name %> <br>
+            <% restaurant.tag_list.each do |tag| %>
+              <%= link_to tag, tagged_path(tag: tag) %>
+            <% end %> <br>
+            <%= restaurant.municipal %> <br>
+            <% if restaurant.price == "cheap" %>
+              €
+            <% elsif restaurant.price == "moderate" %>
+              €€
+            <% else %>
+              €€€
+            <% end %>
+          </p>
+        </div>
       </div>
-    <div class="index-card-body">
-      <%= link_to restaurant_path(restaurant) do  %>
-        <h2><%= restaurant.name %></h2>
-      <% end %>
-      <p><%= truncate(restaurant.description, length: 100) %></p>
-      <p>
-        <%= restaurant.category.name %> <br>
-        <% restaurant.tag_list.each do |tag| %>
-          <%= link_to tag, tagged_path(tag: tag) %>
-        <% end %> <br>
-        <%= restaurant.municipal %> <br>
-        <% if restaurant.price == "cheap" %>
-          €
-        <% elsif restaurant.price == "moderate" %>
-          €€
-        <% else %>
-          €€€
-        <% end %>
-      </p>
-    </div>
   </div>
+<% end %>
