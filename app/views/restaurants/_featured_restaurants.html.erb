@@ -1,9 +1,84 @@
-<div class="card body">
-  <%= render 'restaurants/featured/body-card'%>
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+      <div class="card featuredCard">
+      <% if restaurants.first.images.present? %>
+        <div class="featuredCardPhoto" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(restaurants.first.images.first) %>');">
+        </div>
+      <% else %>
+        <div class="featuredCardPhoto" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        </div>
+      <% end %>
+        <div class="featuredCardDescription">
+          <div>
+            <%= link_to restaurant_path(restaurants.first) do %>
+              <h2><%= restaurants.first.name %></h2>
+            <% end %>
+            <p><%= truncate(restaurants.first.description, length: 100) %></p>
+            <p>
+              <%= restaurants.first.category.name %> | <% restaurants.first.tag_list.each do |tag| %>
+                <%= link_to tag, tagged_path(tag: tag) %>
+              <% end %> | <%= restaurants.first.municipal %>
+            </p>
+          </div>
+        </div>
+        <%= link_to "" ,restaurant_path(restaurants.first), class: "featuredCardLink" %>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-sm-offset-2">
+      <div class="card smallCard">
+        <% if restaurants.second.images.present? %>
+          <div class="smallCardPhoto" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(restaurants.second.images.first) %>');">
+        <% else %>
+          <div class="smallCardPhoto" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        <% end %>
+        </div>
+        <div class="smallCardDescription">
+          <div>
+            <%= link_to restaurant_path(restaurants.second) do  %>
+              <h2><%= restaurants.second.name %></h2>
+            <% end %>
+            <p><%= truncate(restaurants.second.description, length: 50) %></p>
+            <p>
+              <%= restaurants.second.category.name %> | <% restaurants.second.tag_list.each do |tag| %>
+                <%= link_to tag, tagged_path(tag: tag) %>
+              <% end %> | <%= restaurants.second.municipal %>
+            </p>
+          </div>
+        </div>
+        <%= link_to "" ,restaurant_path(restaurants.second), class: "smallCardLink" %>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4">
+      <div class="card smallCard">
+        <% if restaurants.third.images.present? %>
+          <div class="smallCardPhoto" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('<%= rails_blob_url(restaurants.third.images.first) %>');">
+        <% else %>
+          <div class="smallCardPhoto" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://kitt.lewagon.com/placeholder/cities/shanghai');">
+        <% end %>
+        </div>
+        <div class="smallCardDescription">
+          <div>
+            <%= link_to restaurant_path(restaurants.third) do  %>
+              <h2><%= restaurants.third.name %></h2>
+            <% end %>
+              <p><%= truncate(restaurants.third.description, length: 50) %></p>
+              <p>
+                <%= restaurants.third.category.name %> | <% restaurants.third.tag_list.each do |tag| %>
+                  <%= link_to tag, tagged_path(tag: tag) %>
+                <% end %> | <%= restaurants.third.municipal %>
+              </p>
+
+          </div>
+        </div>
+        <%= link_to "" ,restaurant_path(restaurants.third), class: "smallCardLink" %>
+      </div>
+    </div>
+
+  </div>
 </div>
-<%= render 'restaurants/featured/photo-card'%>
-<%= render 'restaurants/featured/small-card-a'%>
-<%= render 'restaurants/featured/small-card-b'%>
-<%= render 'restaurants/featured/small-card-c'%>
-
-
