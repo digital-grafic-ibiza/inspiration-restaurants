@@ -68,6 +68,7 @@ ul.dashed > li::before {
 html, body {
   height: 100%;
   margin: 0;
+  line-height: 1.2em;
 }
 .wrapper {
   min-height: 100%;
@@ -83,4 +84,22 @@ html, body {
 
 .container {
   margin-bottom: 50px;
+}
+
+@media only screen and (max-width: 360px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  p {
+    font-size: 8px;
+  }
+
+  a {
+    font-size: 8px;
+  }
 }
