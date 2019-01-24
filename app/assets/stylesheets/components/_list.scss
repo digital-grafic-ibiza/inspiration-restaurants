@@ -63,3 +63,24 @@
   color: #555555;
   margin-bottom: 0;
 }
+
+@media only screen and (max-width: 500px) {
+  .product {
+    justify-content: center;
+    flex-direction: column;
+    .product-image {
+      border-radius: 10px;
+      margin-right: 0px;
+      width: 290px;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+@media only screen and (max-width: 320px) {
+  .product {
+    .product-image {
+      width: 260px;
+    }
+  }
+}

@@ -60,7 +60,34 @@
   width: 100%
 }
 
-@media only screen and (max-width: 360px) {
+@media only screen and (max-width: 500px) {
+  .filterItem {
+    padding-bottom: 5px;
+  }
+
+  #filterFormContainer {
+    height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+  }
+
+  #filterForm {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media only screen and (min-width: 640px) {
+  #filterFormContainer {
+    height: 100px;
+  }
+}
+
+@media only screen and (max-width: 568px) {
+  #filterFormContainer {
+    height: 150px;
+  }
+
   .filterItem {
     padding-bottom: 5px;
   }

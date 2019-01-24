@@ -1,5 +1,5 @@
 const sticky = () => {
-  if (screen.width > 360) {
+  if (screen.width > 568) {
      // When the user scrolls the page, execute myFunction
     window.onscroll = function() {myFunction()};
      // Get the filter-form

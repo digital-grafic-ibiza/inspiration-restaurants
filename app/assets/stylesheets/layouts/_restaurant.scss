@@ -95,11 +95,37 @@ html, body {
     font-size: 16px;
   }
 
+  h3 {
+    font-size: 8px;
+  }
+
   p {
     font-size: 8px;
   }
 
   a {
     font-size: 8px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 12px;
+  }
+
+  p {
+    font-size: 12px;
+  }
+
+  a {
+    font-size: 12px;
   }
 }
