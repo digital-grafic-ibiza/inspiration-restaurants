@@ -12,19 +12,23 @@
   background: white;
   transition: all 0.3s ease;
   height: 70px;
-  padding: 0px 30px;
+  padding: 10px 30px;
   display: flex;
   align-items: center;
   border-top: 1px solid #c8c8c8c2;
 }
 
-#filter-form > span > span > span {
-  background: #4addd1;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
+
+
+#filterFormContainer {
+  .select2-container--default .select2-selection--single {
+    background: #4addd1;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+  }
   .select2-selection__rendered {
     color: white;
   }
@@ -33,10 +37,21 @@
   }
 }
 
-#filter-form {
+.select2-container--open .select2-dropdown--below {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  z-index: 5;
+}
+
+#filterFormContainer {
   overflow: hidden;
   z-index: 5;
   transition: all 0.3s ease;
+}
+
+.filterItem {
+  display: inline-block;
 }
 
 .sticky {
@@ -46,12 +61,18 @@
 }
 
 @media only screen and (max-width: 360px) {
-  #filter-form > span {
-    width: 100%;
-    margin-bottom: 2px;
+  .filterItem {
+    padding-bottom: 5px;
   }
 
-  #filter-form {
+  #filterFormContainer {
     height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+  }
+
+  #filterForm {
+    display: flex;
+    flex-direction: column;
   }
 }
