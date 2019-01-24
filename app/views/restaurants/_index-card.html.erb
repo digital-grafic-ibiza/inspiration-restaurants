@@ -5,7 +5,7 @@
         <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('<%= rails_blob_url(restaurant.images.first) %>');" >
     <% else %>
       <div class="listing" data-restaurant-id="<%= restaurant.id %>">
-        <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('https://kitt.lewagon.com/placeholder/cities/shanghai');" >
+        <div class="card index-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)),url('https://source.unsplash.com/LR559Dcst70/1600x900');" >
     <% end %>
         <%= link_to "", restaurant_path(restaurant), class: "card-link" %>
         </div>
