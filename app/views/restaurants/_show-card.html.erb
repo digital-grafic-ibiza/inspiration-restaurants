@@ -39,8 +39,10 @@
       <h2>Opening and closing hours</h2>
       <% start_time_morning = @restaurant.opening_hours_morning.hour %>
       <% end_time_morning = @restaurant.closing_hours_morning.hour %>
+      <% end_time_morning += 24 if end_time_morning <= start_time_morning %>
       <% start_time_afternoon = @restaurant.opening_hours_afternoon.hour %>
-      <% end_time_afternoon = @restaurant.closing_hours_afternoon.hour == 0 ? @restaurant.closing_hours_afternoon.hour + 24 : @restaurant.closing_hours_afternoon.hour %>
+      <% end_time_afternoon = @restaurant.closing_hours_afternoon.hour %>
+      <% end_time_afternoon += 24 if end_time_afternoon <= start_time_afternoon %>
       <% now = Time.now.hour %>
       <% unless @restaurant.opening_hours_morning.nil? || @restaurant.opening_hours_afternoon.nil? %>
         <% if (start_time_morning...end_time_morning).include?(now) || (start_time_afternoon...end_time_afternoon).include?(now) %>
