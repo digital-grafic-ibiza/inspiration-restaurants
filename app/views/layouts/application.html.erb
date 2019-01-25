@@ -11,6 +11,8 @@
     <%= stylesheet_pack_tag 'application', media: 'all' %> <!-- Uncomment if you import CSS in app/javascript/packs/application.js -->
   </head>
   <body>
+    <%= render 'shared/login_modal' %>
+    <%= render 'shared/sign_up_modal' %>
     <main id="wrapper" class="wrapper">
       <%= render 'shared/navbar' %>
       <%= render 'shared/flashes' %>
