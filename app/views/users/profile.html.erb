@@ -44,7 +44,7 @@
           <% if restaurant.images.present? %>
             <img src="<%= rails_blob_url(restaurant.images.first) %>" alt="kudoz" class="product-image">
           <% else %>
-            <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+            <img src="https://source.unsplash.com/LR559Dcst70/1600x900" alt="kudoz" class="product-image">
           <% end %>
           <div class="product-body">
             <h3><%= restaurant.name %></h3>
@@ -69,14 +69,13 @@
           <% if booking.restaurant.images.present? %>
             <img src="<%= rails_blob_url(booking.restaurant.images.first) %>" alt="kudoz" class="product-image">
           <% else %>
-            <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+            <img src="https://source.unsplash.com/LR559Dcst70/1600x900" alt="kudoz" class="product-image">
           <% end %>
           <div class="product-body">
             <h3><%= booking.restaurant.name %></h3>
             <p>Name: <%= booking.full_name %></p>
             <p>Email: <%= booking.email %></p>
-            <p>Date: <%= booking.date.strftime("%A, %b %e, %Y") %></p>
-            <p>Time: <%= booking.time.strftime(" %l:%M %p") %></p>
+            <p>Date: <%= booking.date.strftime("%A, %e %B %Y, %l:%M %p") %></p>
             <p>Number Of Persons: <%= booking.number_of_persons %></p>
             <p>Special Requests: <%= booking.special_requests %></p>
             <p><%= link_to 'See Restaurant', restaurant_path(booking.restaurant) %></p>
@@ -100,7 +99,7 @@
           <% if booking.restaurant.images.present? %>
             <img src="<%= rails_blob_url(booking.restaurant.images.first) %>" alt="kudoz" class="product-image">
           <% else %>
-            <img src="https://kitt.lewagon.com/placeholder/cities/shanghai" alt="kudoz" class="product-image">
+            <img src="https://source.unsplash.com/LR559Dcst70/1600x900" alt="kudoz" class="product-image">
           <% end %>
           <div class="product-body">
             <h3><%= booking.restaurant.name %></h3>

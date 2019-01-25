@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_01_08_195032) do
+ActiveRecord::Schema.define(version: 2019_01_25_175254) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_trgm"
@@ -42,7 +42,6 @@ ActiveRecord::Schema.define(version: 2019_01_08_195032) do
     t.string "full_name"
     t.string "email"
     t.datetime "date"
-    t.datetime "time"
     t.integer "number_of_persons"
     t.string "phone_number"
     t.text "special_requests"
