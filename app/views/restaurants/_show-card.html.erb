@@ -24,7 +24,6 @@
        <%= @restaurant.website.nil? ? "" : link_to("#{@restaurant.website}", "http://#{@restaurant.website}", target: "_blank", rel: "nofollow")%>
     </p>
     <p> <strong>Price:</strong> <%= @restaurant.price %></p>
-    <p> <strong>Rating:</strong>  <%= @restaurant.rating %></p>
     <p> <strong>Category:</strong> <%= @restaurant.category.name %></p>
     <% if @restaurant.tag_list.present? %>
       <p><strong>Style: </strong> <% @restaurant.tag_list.each do |tag| %>

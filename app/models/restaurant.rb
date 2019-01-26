@@ -50,14 +50,13 @@ class Restaurant < ApplicationRecord
   MUNICIPALS_IBIZA = ["Ibiza", "Santa Eulalia del Río", "San José", "San Antonio Abad","San Juan Bautista"]
   MUNICIPALS_FORMENTERA = ["Es Caló de Sant Agustí", "San Francisco Javier", "La Savina", "Es Pujols / Sant Ferran de Ses Roques", "El Pilar de La Mola"]
   # Validations
-  # validates :name, presence: true, length: { minimum: 2 }
-  # validates :island, inclusion: { in: ISLANDS }
-  # validates :price, inclusion: { in: PRICES }
-  # validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
-  #   message: "only allows url links" } , allow_blank: true, presence: false
-  # validates :rating, inclusion: { in: [1, 2, 3, 4, 5] }
-  # validates :description, presence: true, allow_blank: false
-  # validates :images, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg'], allow_blank: true, presence: false
+  validates :name, presence: true, length: { minimum: 2 }
+  validates :island, inclusion: { in: ISLANDS }
+  validates :price, inclusion: { in: PRICES }
+  validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
+    message: "only allows url links" } , allow_blank: true, presence: false
+  validates :description, presence: true, allow_blank: false
+  validates :images, attached: true, content_type: ['image/png', 'image/jpg', 'image/jpeg'], allow_blank: true, presence: false
 
   include PgSearch
   pg_search_scope :search_by_name_city_or_island,

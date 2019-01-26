@@ -47,7 +47,6 @@ restaurants.each do |restaurant|
   restaurants_without_images.twitter = restaurant['twitter'].gsub(/\s+/, "")
   restaurants_without_images.active = restaurant["activo"]
   restaurants_without_images.price = rand(3)
-  restaurants_without_images.rating = 4
   restaurants_without_images.description = restaurant["descripcion"]
   restaurants_without_images.website = restaurant["web"].gsub(/\s+/, "")
   restaurants_without_images.city = restaurant["poblacion_principal"]
@@ -78,7 +77,6 @@ beach_restaurants.each do |restaurant|
   restaurants_without_images.twitter = restaurant['twitter'].gsub(/\s+/, "")
   restaurants_without_images.active = restaurant["activo"]
   restaurants_without_images.price = rand(3)
-  restaurants_without_images.rating = 4
   restaurants_without_images.description = restaurant["descripcion"]
   restaurants_without_images.website = restaurant["web"].gsub(/\s+/, "")
   restaurants_without_images.city = restaurant["poblacion_principal"]
@@ -108,7 +106,6 @@ cafes.each do |restaurant|
   restaurants_without_images.twitter = restaurant['twitter'].gsub(/\s+/, "")
   restaurants_without_images.active = restaurant["activo"]
   restaurants_without_images.price = rand(3)
-  restaurants_without_images.rating = 4
   restaurants_without_images.description = restaurant["descripcion"]
   restaurants_without_images.website = restaurant["web"].gsub(/\s+/, "")
   restaurants_without_images.city = restaurant["poblacion_principal"]

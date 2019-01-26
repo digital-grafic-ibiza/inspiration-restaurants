@@ -6,7 +6,6 @@ class Booking < ApplicationRecord
   validates :full_name, presence: true
   validates :date, presence: true
   validate :date, :time_cannot_be_in_the_past
-  # validate :time, :time_cannot_be_in_the_past
   validates :number_of_persons, presence: true
   validates :phone_number, presence: true
 
