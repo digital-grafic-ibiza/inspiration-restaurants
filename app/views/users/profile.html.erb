@@ -106,7 +106,6 @@
             <p>Name: <%= booking.full_name %></p>
             <p>Email: <%= booking.email %></p>
             <p>Date: <%= booking.date.strftime("%A, %b %e, %Y") %></p>
-            <p>Time: <%= booking.time.strftime(" %l:%M %p") %></p>
             <p>Number Of Persons: <%= booking.number_of_persons %></p>
             <p>Special Requests: <%= booking.special_requests %></p>
             <p><%= link_to 'See Restaurant', restaurant_path(booking.restaurant) %></p>
