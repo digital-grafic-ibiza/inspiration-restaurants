@@ -105,7 +105,7 @@
             <h3><%= booking.restaurant.name %></h3>
             <p>Name: <%= booking.full_name %></p>
             <p>Email: <%= booking.email %></p>
-            <p>Date: <%= booking.date.strftime("%A, %b %e, %Y") %></p>
+            <p>Date: <%= booking.date.strftime("%A, %e %B %Y, %l:%M %p") %></p>
             <p>Number Of Persons: <%= booking.number_of_persons %></p>
             <p>Special Requests: <%= booking.special_requests %></p>
             <p><%= link_to 'See Restaurant', restaurant_path(booking.restaurant) %></p>
