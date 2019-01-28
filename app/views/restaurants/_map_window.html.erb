@@ -1,5 +1,30 @@
-<div class="info-window">
-  <%= link_to restaurant_path(restaurant) do %>
-    <h3><%= restaurant.name %></h3>
+<div class="card cardInfoWindow">
+  <%= link_to restaurant_path(restaurant) do  %>
+  <%= image_tag "https://source.unsplash.com/LR559Dcst70/1600x900", alt: "", class: "card-img-top" %>
   <% end %>
+  <div class="card-body">
+    <div class="info-window">
+      <%= link_to restaurant_path(restaurant) do %>
+        <h3 class="card-title" >
+          <%= restaurant.name %>
+        </h3>
+      <% end %>
+      <p class="card-text">
+        <%= truncate(restaurant.description, length: 50) %> <br>
+        <% restaurant.tag_list.each do |tag| %>
+          <%= link_to tag, tagged_path(tag: tag) %>
+        <% end %> <br>
+        <%= restaurant.municipal %> <br>
+        <% if restaurant.price == "cheap" %>
+          €
+        <% elsif restaurant.price == "moderate" %>
+          €€
+        <% else %>
+          €€€
+        <% end %>
+      </p>
+    </div>
+  </div>
 </div>
+
+
