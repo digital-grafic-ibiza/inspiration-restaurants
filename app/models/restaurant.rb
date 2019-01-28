@@ -53,7 +53,6 @@ class Restaurant < ApplicationRecord
   validates :name, presence: true, length: { minimum: 2 }
   validates :island, inclusion: { in: ISLANDS }
   validates :price, inclusion: { in: PRICES }
-  validates :address, presence: true
   validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
     message: "only allows url links" } , allow_blank: true, presence: false
   validates :description, presence: true, allow_blank: false
