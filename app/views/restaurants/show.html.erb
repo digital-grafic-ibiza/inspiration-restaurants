@@ -14,9 +14,9 @@
     </div>
 
     <!-- The Modal/Lightbox -->
-    <div id="myModal" class="modal">
-      <span class="close cursor" onclick="closeModal()">&times;</span>
-      <div class="modal-content">
+    <div id="myModal" class="modalPhoto">
+      <span class="closeModal cursor" onclick="closeModal()">&times;</span>
+      <div class="modal-inside">
 
         <% @restaurant.images.limit(3).each do |image| %>
           <div class="mySlides">
@@ -127,9 +127,9 @@
     </div>
 
     <!-- The Modal/Lightbox -->
-    <div id="myModal" class="modal">
-      <span class="close cursor" onclick="closeModal()">&times;</span>
-      <div class="modal-content">
+    <div id="myModal" class="modalPhoto">
+      <span class="closeModal cursor" onclick="closeModal()">&times;</span>
+      <div class="modal-inside">
 
         <div class="mySlides">
           <!-- <div class="numbertext">1 / 4</div> -->
@@ -138,12 +138,12 @@
 
         <div class="mySlides">
           <!-- <div class="numbertext">2 / 4</div> -->
-          <%= image_tag('https://source.unsplash.com/zBONkjGFGko/1600x900', style: "width:100%;") %>
+          <%= image_tag('https://source.unsplash.com/1SPu0KT-Ejg/1600x900', style: "width:100%;") %>
         </div>
 
         <div class="mySlides">
           <!-- <div class="numbertext">3 / 4</div> -->
-          <%= image_tag('https://source.unsplash.com/zBONkjGFGko/1600x900', style: "width:100%;") %>
+          <%= image_tag('https://source.unsplash.com/MNtag_eXMKw/1600x900', style: "width:100%;") %>
         </div>
 
         <!-- Next/previous controls -->

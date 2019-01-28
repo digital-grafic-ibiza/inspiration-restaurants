@@ -15,7 +15,7 @@
 }
 
 /* The Modal (background) */
-.modal {
+.modalPhoto {
   display: none;
   position: fixed;
   z-index: 1;
@@ -29,7 +29,7 @@
 }
 
 /* Modal Content */
-.modal-content {
+.modal-inside {
   position: relative;
   background-color: transparent;
   margin: auto;
@@ -39,7 +39,7 @@
 }
 
 /* The Close Button */
-.close {
+.closeModal {
   color: white;
   position: absolute;
   top: 10px;
