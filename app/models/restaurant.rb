@@ -15,7 +15,7 @@ class Restaurant < ApplicationRecord
   enum price: [:cheap, :moderate, :expensive]
 
   def save_city_zipcode
-    self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"]
+    self.zipcode = Geocoder.search([self.latitude, self.longitude]).first.data["address"]["postcode"] if self.latitude.present? && self.longitude.present?
   end
 
   def assign_zipcode_to_municipal
@@ -53,6 +53,7 @@ class Restaurant < ApplicationRecord
   validates :name, presence: true, length: { minimum: 2 }
   validates :island, inclusion: { in: ISLANDS }
   validates :price, inclusion: { in: PRICES }
+  validates :address, presence: true
   validates :website, format: { with: /\A(http|ftp|https)?(\:\/\/)?[\w-]+(\.[\w-]+)+([\w.,@?^!=%&amp;:\/~+#-]*[\w@?^=%&amp;\/~+#-])+$\z/,
     message: "only allows url links" } , allow_blank: true, presence: false
   validates :description, presence: true, allow_blank: false
