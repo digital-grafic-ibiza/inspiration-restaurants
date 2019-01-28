@@ -15,8 +15,11 @@
 }
 
 .photo-card {
-  height: 175px;
+  height: 200px;
   margin-top: 10px;
+  &:hover {
+
+  }
 }
 
 .show-card-star {

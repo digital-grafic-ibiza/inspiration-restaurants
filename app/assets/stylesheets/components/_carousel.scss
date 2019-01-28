@@ -1,0 +1,26 @@
+.carousel-inner .item,
+.carousel-inner .item.active,
+.carousel-inner .item img {
+  margin: auto;
+  padding: 0px;
+}
+
+.carouselContainer {
+  margin-top: 15px;
+}
+
+.carousel-inner .item,
+.carousel-inner .item.active,
+.carousel-inner .item {
+  height: 50vh;
+  border-radius: 3% 3% 0% 0%;
+}
+
+.carousel-inner {
+  border-radius: 3% 3% 0% 0%;
+}
+
+.carousel-control {
+  border-radius: 3% 3% 0% 0%;
+  background-image: none !important;
+}
