@@ -7,7 +7,7 @@
             <%= render 'layouts/error_messages', object: f.object %>
             <%= f.input :full_name, input_html: {value: current_user.first_name + " " + current_user.last_name }, as: :hidden %>
             <%= f.input :email, input_html: { value: current_user.email }, as: :hidden %>
-            <%= f.input :date, as: :string, input_html: { class: "datepicker" } %>
+            <%= f.input :date, label: "Date and time", as: :string, input_html: { class: "datepicker" } %>
             <%= f.input :number_of_persons %>
             <%= f.input :phone_number, as: :tel %>
             <%= f.input :special_requests %>
