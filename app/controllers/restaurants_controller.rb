@@ -1,19 +1,9 @@
 class RestaurantsController < ApplicationController
   skip_before_action :authenticate_user!, only: [
     :index,
-    :show,
     :featured,
-    :ibiza,
-    :formentera,
-    :restaurant_ibiza,
-    :beach_restaurant_ibiza,
-    :cafe_ibiza,
-    :restaurant_formentera,
-    :beach_restaurant_formentera,
-    :cafe_formentera,
     :tagged,
-    :index_ibiza,
-    :index_formentera
+    :show
   ]
   before_action :set_restaurant, only: [ :show, :edit, :update, :destroy ]
 
