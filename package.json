@@ -4,7 +4,7 @@
   "dependencies": {
     "@rails/webpacker": "3.5",
     "activestorage": "^5.2.1",
-    "bootstrap": "3",
+    "bootstrap": "^3.4.0",
     "flatpickr": "^4.5.2",
     "jquery": "^3.3.1",
     "mapbox-gl": "^0.52.0-beta.1",
@@ -12,6 +12,6 @@
     "select2": "^4.0.6-rc.1"
   },
   "devDependencies": {
-    "webpack-dev-server": "2.11.2"
+    "webpack-dev-server": "^3.1.11"
   }
 }
