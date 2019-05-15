@@ -10,7 +10,7 @@ gem 'rails', '~> 5.2', '>= 5.2.2.1'
 gem 'redis'
 
 gem 'autoprefixer-rails'
-gem 'bootstrap-sass', '~> 3.3.7'
+gem "bootstrap-sass", ">= 3.4.1"
 gem 'font-awesome-sass', '~> 5.5.0.1'
 gem 'sassc-rails'
 gem 'simple_form'
